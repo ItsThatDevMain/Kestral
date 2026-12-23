@@ -1,0 +1,12 @@
+__pycache__/
+node_modules/
+.wrangler/
+.dev.vars
+
+# Android build
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+*.apk
