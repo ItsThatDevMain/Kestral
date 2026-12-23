@@ -27,7 +27,7 @@ SHOTS = [  # (file name, page, virtual milliseconds to let it run[, window size]
     ("5-game-mods", "app/index.html?screen=game", 5000),
     ("6-game-versions", "app/index.html?screen=game&tab=versions", 5000),
     ("7-installing", "app/index.html?screen=game&start=1&holdjob=1", 5000),
-    ("8-website", "index.html", 5000, "1280,2000"),
+    ("8-website", "index.html", 5000, "1280,1800"),
 ]
 
 

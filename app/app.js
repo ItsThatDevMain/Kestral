@@ -7,7 +7,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const svg = p => '<svg class="i" viewBox="0 0 24 24">' + p + "</svg>";
 const ic = {
-  bolt: svg('<path d="M13 2.5L4.5 13.5H11l-1 8L19.5 10H13z"/>'),
+  power: svg('<path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/>'),
   shield: svg('<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/>'),
   check: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
   play: svg('<path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/>'),
@@ -58,10 +58,12 @@ const chosen = {};
 const save = () => { try { localStorage.setItem("kestrel.installed", JSON.stringify(installed)); } catch(e){} };
 const size = n => n == null ? "" : n >= 1048576 ? (n/1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n/1024)) + " KB";
 const base = p => String(p || "").split("/").pop();
-const source = () => CFG.repo ? "github.com/" + CFG.repo : "Local preview";
+const repoSet = !!(CFG.repo && !/YOUR_GITHUB_USER/.test(CFG.repo));
+const source = () => repoSet ? "github.com/" + CFG.repo : "Local preview";
 const game = id => M && M.games.find(g => g.id === id);
 const ver = g => g.versions[chosen[g.id] || 0];
 const hasUpdate = g => installed[g.id] && installed[g.id] !== g.versions[0].version;
+// A pack is a zip with a run.sh in it. Source code and docs inside the zip are not shown.
 const NOISE = /\.(c|cc|cpp|h|hpp|txt|md|mk|cmake|gradle)$|(^|\/)(build\.sh|license|notice[^\/]*)$/i;
 const mods = v => (v.files || []).filter(f => !NOISE.test(f.name));
 const entry = v => v.entry || (v.files || []).map(f => f.name).filter(n => /(^|\/)run\.sh$/.test(n)).sort((a,b) => a.split("/").length - b.split("/").length)[0] || "";
@@ -69,18 +71,18 @@ const role = n => /(^|\/)run\.sh$/.test(n) ? "Start script" : /\.so$/.test(n) ? 
 
 function fit(){
   const vw = innerWidth || document.documentElement.clientWidth, vh = innerHeight || document.documentElement.clientHeight;
-  if (!vw || !vh) return;
-  const s = Math.max(.5, Math.min(vh / 720, vw / 1000));
+  if (!vw || !vh) return;                       // a WebView can report 0 before its first layout
+  const s = Math.max(.5, Math.min(vh / 720, vw / 1000));   // never narrower than 1000 design px
   const st = stage.style;
   st.setProperty("--s", s); st.setProperty("--w", (vw / s) + "px"); st.setProperty("--h", (vh / s) + "px");
 }
 addEventListener("resize", fit); addEventListener("orientationchange", fit); addEventListener("load", fit);
 if (window.visualViewport) visualViewport.addEventListener("resize", fit);
-fit(); setTimeout(fit, 120); setTimeout(fit, 600);
+fit(); setTimeout(fit, 120); setTimeout(fit, 600);   // WebViews settle their size a moment after start
 
 async function loadManifest(){
   const local = new URL("../games.json", location.href).href;
-  const remote = CFG.repo ? "https://raw.githubusercontent.com/" + CFG.repo + "/" + CFG.branch + "/games.json" : null;
+  const remote = repoSet ? "https://raw.githubusercontent.com/" + CFG.repo + "/" + CFG.branch + "/games.json" : null;
   const dev = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   for (const u of (dev ? [local, remote] : [remote, local]).filter(Boolean)){
     try {
@@ -94,32 +96,36 @@ async function loadManifest(){
   }
   throw new Error("Could not load games.json");
 }
+// Versions can be added or deleted between loads, so a picked position from the old list is dropped.
 function setCatalog(m){ M = m; for (const k in chosen) delete chosen[k]; }
 const coverUrl = g => g.cover ? new URL(g.cover, M.base).href : "";
 const preload = g => new Promise(res => { if (!g.cover) return res(); const i = new Image(); i.onload = i.onerror = res; i.src = coverUrl(g); setTimeout(res, 4000); });
 const hue = g => { let h = 0; for (const c of g.id) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+// The cover, blurred and darkened, as the background of a hero panel.
 const backdrop = g => `<div class="bg" style="background:linear-gradient(120deg,hsl(${hue(g)},45%,20%),hsl(${(hue(g) + 50) % 360},50%,8%))">${g.cover ? `<img src="${esc(coverUrl(g))}" alt="" onerror="this.remove()">` : ""}</div>`;
+// Plays the entrance animation once; later re-renders (progress updates) do not replay it.
 function enter(){ page.classList.remove("enter"); void page.offsetWidth; page.classList.add("enter"); clearTimeout(enter.t); enter.t = setTimeout(() => page.classList.remove("enter"), 1100); }
 function art(g){
   const h = hue(g);
   return `<div class="art"><div class="ph" style="background:linear-gradient(135deg,hsl(${h},50%,36%),hsl(${(h + 50) % 360},55%,14%))">${esc(g.name.split(/\s+/).map(w => w[0]).join("").slice(0,2).toUpperCase())}</div>${g.cover ? `<img src="${esc(coverUrl(g))}" alt="" onerror="this.remove()">` : ""}</div>`;
 }
-/* ---------- dock + shell ---------- */
+
+/* ---------- shell: rail + top bar ---------- */
 function shell(){
   const r = route.name;
-  const chips = booted && M.games.length && !job ? '<div class="dsep"></div>' + M.games.slice(0, 4).map(g => `<button class="dg${r === "game" && route.id === g.id ? " on" : ""}" data-game="${esc(g.id)}" title="${esc(g.name)}">${art(g)}${running === g.id ? '<i class="live"></i>' : ""}</button>`).join("") : "";
-  $("dock").innerHTML = `<div class="dmark">${LOGO}</div>
-    <div class="dword"><b>${esc(CFG.name)}</b><span>v${esc(CFG.version)}</span></div>
-    <div class="dsep"></div>
-    <button class="dn${r === "library" ? " on" : ""}" data-go="library" ${booted ? "" : "disabled"}>${ic.grid}<span>Library</span></button>
-    <button class="dn${r === "settings" ? " on" : ""}" data-go="settings" ${booted ? "" : "disabled"}>${ic.sliders}<span>Settings</span></button>
-    ${chips}
-    <div class="dsp"></div>
-    <div id="status" class="status"></div>`;
+  $("rail").innerHTML = `<div class="rlogo">${LOGO}</div>
+    <button class="rb${r === "library" ? " on" : ""}" data-go="library" title="Library" ${booted ? "" : "disabled"}>${ic.grid}</button>
+    ${booted && M.games.length ? '<div class="rdiv"></div>' + M.games.slice(0, 5).map(g => `<button class="rb game${r === "game" && route.id === g.id ? " on" : ""}" data-game="${esc(g.id)}" title="${esc(g.name)}">${art(g)}${running === g.id ? '<i class="live"></i>' : ""}</button>`).join("") : ""}
+    <div class="rsp"></div>
+    <button class="rb${r === "settings" ? " on" : ""}" data-go="settings" title="Settings" ${booted ? "" : "disabled"}>${ic.sliders}</button>`;
+  const g = r === "game" && game(route.id);
+  $("crumbs").innerHTML = !booted ? `<span class="cur">${esc(CFG.name)}</span>`
+    : g ? `<button data-go="library">Library</button>${ic.chev}<span class="cur">${esc(g.name)}</span>`
+    : `<span class="cur">${r === "settings" ? "Settings" : "Library"}</span>`;
   const rg = game(running), jg = job && game(job.id);
   $("status").innerHTML =
-    (jg ? `<div class="pill job"><span class="spin"></span><span class="nm">${esc(jg.name)}</span><div class="mini"><i style="width:${job.pct}%"></i></div><button data-cancel>Cancel</button></div>`
-      : rg ? `<div class="pill job on"><i class="dot"></i><span class="nm">${esc(rg.name)}</span><span>running</span><button data-stop>Stop</button></div>`
+    (jg ? `<div class="pill job"><span class="spin"></span>${esc(jg.name)}<div class="mini"><i style="width:${job.pct}%"></i></div><button data-cancel>Cancel</button></div>`
+      : rg ? `<div class="pill job on"><i class="dot"></i>${esc(rg.name)} running<button data-stop>Stop</button></div>`
       : booted ? `<div class="pill"><i class="dot"></i>No game running</div>` : "") +
     `<div class="pill${rooted ? " on" : ""}"><i class="dot"></i>${rooted ? "Superuser granted" : "Superuser not granted"}</div>`;
 }
@@ -137,11 +143,11 @@ function pWelcome(denied){
   const ri = window.__ksRootInfo || {};
   page.innerHTML = `<div class="mid">
     <div class="halo"><div class="biglogo">${LOGO}</div></div>
-    <div class="kick"><i></i>${esc(CFG.tagline)}<span>v${esc(CFG.version)}</span></div>
+    <div class="kick">${esc(CFG.tagline)} &middot; v${esc(CFG.version)}</div>
     <h1>${esc(CFG.name)}</h1>
     <p>Your mod deck for rooted headsets. Launch once to load your library, then install and run game packs from the catalog.</p>
-    <button class="b brand lg" id="boot">${ic.bolt}Launch</button>
-    <div class="hint${denied ? " bad" : ""}">${denied ? ic.alert + esc(deniedText()) : ic.shield + "Superuser is requested when you launch."}</div>
+    <button class="b brand lg" id="boot">${ic.power}Launch</button>
+    <div class="hint${denied ? " bad" : ""}">${denied ? ic.alert + esc(deniedText()) : ic.shield + "Superuser access is requested when you launch."}</div>
     ${denied && ri.detail ? `<div class="why">${esc(ri.detail)}</div>` : ""}
     ${denied && ri.canOpen ? `<button class="b mgr" id="openmgr">${ic.shield}Open ${esc(ri.manager)}</button>` : ""}
     <div class="tiles">
@@ -176,9 +182,9 @@ function rootDialog(){
     const show = html => { modal.innerHTML = `<div class="dlg" role="dialog" aria-label="Superuser request">${head}<div class="bd">${app}${html}</div></div>`; modal.classList.add("show"); };
     const ask = () => {
       state = "ask";
-      show(`<p><b style="color:var(--hi)">${esc(CFG.name)}</b> wants root access to this device. It installs pack files and starts games.</p>
+      show(`<p><b style="color:var(--c)">${esc(CFG.name)}</b> wants root access to this device. It installs pack files and starts games.</p>
         <div class="kv"><div><span>Requested UID</span><span>0 (root)</span></div><div><span>Manager</span><span>${esc(sys.manager && sys.manager !== "Simulated" ? sys.manager : "your root manager")}</span></div></div>
-        <div class="ft"><small>You can change this later in your root manager.</small><button class="b" id="dn">Deny</button><button class="b brand" id="ok">${ic.check}Allow</button></div>`);
+        <div class="ft"><small>You can change this later in your root manager.</small><button class="b" id="dn">Deny</button><button class="b brand" id="ok">${ic.check}Grant</button></div>`);
       $("dn").onclick = () => close(false); $("ok").onclick = attempt;
     };
     const attempt = async () => {
@@ -198,7 +204,7 @@ function rootDialog(){
       const i = window.__ksRootInfo || {};
       show(`<p>${esc(deniedText())}</p>
         ${i.detail ? `<div class="why" style="text-align:left;margin:12px 0 0">${esc(i.detail)}</div>` : ""}
-        <p style="margin-top:12px;font-size:12px;color:var(--dim)">It checks again by itself when you come back to this app.</p>
+        <p style="margin-top:12px;font-size:12px;color:var(--sec)">It checks again by itself when you come back to this app.</p>
         <div class="ft" style="justify-content:flex-end">
           ${i.canOpen ? `<button class="b brand" id="om">Open ${esc(i.manager)}</button>` : ""}
           <button class="b" id="ag">Try again</button><button class="b" id="cl">Close</button></div>`);
@@ -256,6 +262,7 @@ async function pBoot(){
   await sleep(400);
   if (gen === my){ booted = true; go("library"); }
 }
+
 /* ---------- 4. library ---------- */
 function pLibrary(){
   const games = M.games, nInst = games.filter(g => installed[g.id]).length, nUpd = games.filter(hasUpdate).length;
@@ -264,7 +271,7 @@ function pLibrary(){
   const fBtn = !f ? "" : fBusy ? `<button class="b lg" disabled><span class="spin"></span>${esc(job.label)}</button>`
     : running === f.id ? `<button class="b red lg" data-play="${esc(f.id)}">${ic.stop}Stop</button>`
     : `<button class="b brand lg" data-play="${esc(f.id)}">${ic.play}${!installed[f.id] ? "Install & Start" : installed[f.id] === fv.version ? "Start" : "Update & Start"}</button>`;
-  page.innerHTML = `<div class="phead"><h1>Library</h1><span class="cnt">${games.length} ${games.length === 1 ? "game" : "games"}</span></div>
+  page.innerHTML = `<div class="lhead"><h1>Library</h1><span class="n">${games.length} ${games.length === 1 ? "game" : "games"}</span></div>
     ${f ? `<div class="feat">${backdrop(f)}
       <div class="tx"><div class="kick"><i></i>${running === f.id ? "Now running" : installed[f.id] ? "Jump back in" : "Featured"}</div>
         <h2>${esc(f.name)}</h2><p>${esc(f.description || "")}</p>
@@ -331,17 +338,17 @@ function pSettings(){
     <div class="box"><h3>Catalog</h3><div class="kv2">
       <div><span>Source</span><span>${esc(source())}</span></div>
       <div><span>Games</span><span>${M.games.length}</span></div>
-      <div><span>Packs</span><span>${M.games.reduce((n,g) => n + g.versions.length, 0)}</span></div></div>
+      <div><span>Mod packs</span><span>${M.games.reduce((n,g) => n + g.versions.length, 0)}</span></div></div>
       <button class="b" data-act="reload">${ic.up}Reload catalog</button></div>
     <div class="box"><h3>Device</h3><div class="kv2">
-      <div><span>Model</span><span>${esc(sys.device)}</span></div>
+      <div><span>Device</span><span>${esc(sys.device)}</span></div>
       <div><span>Android</span><span>${esc(sys.android)}</span></div>
       <div><span>Kernel</span><span>${esc(sys.kernel)}</span></div>
-      <div><span>Root</span><span style="color:var(--accent2)">Granted</span></div></div></div>
+      <div><span>Superuser</span><span style="color:var(--brand)">Granted</span></div></div></div>
     <div class="box"><h3>${esc(CFG.name)}</h3><div class="kv2">
       <div><span>Version</span><span>v${esc(CFG.version)}</span></div>
       <div><span>Installed games</span><span>${Object.keys(installed).length}</span></div>
-      <div><span>Catalog repo</span><span>${esc(CFG.repo || "none")}</span></div></div>
+      <div><span>Catalog repo</span><span>${esc(repoSet ? CFG.repo : "not set")}</span></div></div>
       <button class="b red" data-act="reset">Clear installed packs</button></div></div>`;
 }
 
@@ -420,7 +427,7 @@ function problem(code, kind, detail){
     btns = (mgr && backend.openManager ? [["manager", "Open " + mgr]] : []).concat([["root", "Try again"], ["close", "Close"]]);
   } else if (code === "STUCK"){
     title = "Start script looks stuck";
-    text = "It has not reported that the mods loaded. If they work in the game, pick It's working.";
+    text = "It has not reported that the mods loaded. If they work in the game, choose It's working.";
     btns = [["retry", "Try again"], ["wait", "Keep waiting"], ["working", "It's working"], ["close", "Stop"]];
   } else {
     title = FETCH.includes(kind) ? (code === "BADPACK" ? "This pack is broken" : kind === "extract" ? "Could not unpack" : "Download failed") : "Start script failed";

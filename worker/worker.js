@@ -316,9 +316,9 @@ const ADMIN = String.raw`<!doctype html>
 <meta name="robots" content="noindex"><title>Kestrel - upload</title>
 <link rel="icon" href="%SITE%app/icon.png">
 <style>
-:root{--bg:#040a12;--raised:#081522;--btn:#0f2135;--btn-h:#16314c;--div:rgba(126,214,255,.16);--text:#b6cadb;--c:#eef9ff;--sec:#7b95ab;--brand:#2fd6f0;--hl:rgba(47,214,240,.14);--red:#ff6b81;--ok:#b6f36a}
+:root{--bg:#050d17;--raised:#0a1726;--btn:rgba(140,230,255,.07);--btn-h:rgba(140,230,255,.13);--div:rgba(140,230,255,.1);--text:#b6cadb;--c:#eef9ff;--sec:#7b95ab;--brand:#2fd6f0;--hl:rgba(47,214,240,.14);--red:#ff6b81;--ok:#b6f36a}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(52% 60% at 100% 0%,rgba(47,214,240,.10),transparent 65%),linear-gradient(180deg,#06101c,var(--bg) 60%);background-attachment:fixed;min-height:100vh;color:var(--text);font:500 15px/1.5 "Segoe UI Variable Display","Segoe UI",Roboto,system-ui,sans-serif}
+body{margin:0;background:radial-gradient(58% 52% at 88% -8%,rgba(47,214,240,.17),transparent 70%),radial-gradient(42% 46% at -4% 104%,rgba(112,86,255,.1),transparent 70%),radial-gradient(rgba(140,230,255,.05) 1px,transparent 1.4px) 0 0/24px 24px,var(--bg);background-attachment:fixed;min-height:100vh;color:var(--text);font:500 15px/1.5 "Segoe UI Variable Display","Segoe UI",Roboto,system-ui,sans-serif}
 .wrap{max-width:1040px;margin:0 auto;padding:28px 24px 60px}
 header{display:flex;align-items:center;gap:12px;margin-bottom:26px}
 header img{width:44px;height:44px;border-radius:12px}
@@ -326,7 +326,7 @@ h1{margin:0;color:var(--c);font-size:24px;font-weight:800}
 header a{margin-left:16px;color:var(--sec);text-decoration:none;font-weight:600}
 header a:hover{color:var(--c)}
 form{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
-.box{background:var(--raised);border-radius:18px;padding:20px;display:grid;gap:16px}
+.box{background:linear-gradient(180deg,rgba(140,230,255,.06),rgba(140,230,255,.02));box-shadow:inset 0 1px 0 rgba(180,240,255,.09),0 0 0 1px rgba(120,210,255,.11);border-radius:18px;padding:20px;display:grid;gap:16px}
 label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--sec);text-transform:uppercase;letter-spacing:.05em}
 label small{text-transform:none;letter-spacing:0;font-weight:500}
 input,select,textarea{font:500 15px/1.4 inherit;font-family:inherit;color:var(--c);background:var(--bg);border:1px solid var(--div);border-radius:12px;padding:11px 13px;width:100%;outline:0}
@@ -355,7 +355,7 @@ button[disabled]{opacity:.5;pointer-events:none}
 #fd{display:grid;gap:14px;max-width:760px;margin:0 auto}
 #fd.hidden{display:none}
 #dmsg{min-height:22px;font-weight:600;overflow-wrap:anywhere}
-.mod{background:var(--raised);border-radius:18px;padding:18px 20px}
+.mod{background:linear-gradient(180deg,rgba(140,230,255,.06),rgba(140,230,255,.02));box-shadow:inset 0 1px 0 rgba(180,240,255,.09),0 0 0 1px rgba(120,210,255,.11);border-radius:18px;padding:18px 20px}
 .mhead{display:flex;align-items:center;gap:14px}
 .mhead .pic{width:56px;height:56px;border-radius:13px;background:var(--btn);flex:none;overflow:hidden}
 .mhead .pic img{width:100%;height:100%;object-fit:cover;display:block}

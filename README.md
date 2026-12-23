@@ -31,7 +31,7 @@ python preview.py --shots    # save a PNG of every screen into screenshots/
 
 Only Python 3 and Edge or Chrome are needed.
 
-The screenshots in `screenshots/` were made before setup, so the catalog tile shows the `YOUR_GITHUB_USER` placeholder. Run `python preview.py --shots` after step 2 to refresh them.
+The screenshots in `screenshots/` were made in local preview, so the catalog tile shows "Local preview". Run `python preview.py --shots` after step 2 to refresh them with your repository name.
 
 Flow: **Launch** -> superuser request -> boot sequence -> library -> **Start**.
 In the preview the superuser prompt is a stand-in for your root manager's own dialog.
