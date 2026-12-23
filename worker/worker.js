@@ -316,7 +316,7 @@ const ADMIN = String.raw`<!doctype html>
 <meta name="robots" content="noindex"><title>Kestrel - upload</title>
 <link rel="icon" href="%SITE%app/icon.png">
 <style>
-:root{--bg:#050d17;--raised:#0a1726;--btn:rgba(140,230,255,.07);--btn-h:rgba(140,230,255,.13);--div:rgba(140,230,255,.1);--text:#b6cadb;--c:#eef9ff;--sec:#7b95ab;--brand:#2fd6f0;--hl:rgba(47,214,240,.14);--red:#ff6b81;--ok:#b6f36a}
+:root{--bg:#050d17;--raised:#0a1726;--btn:rgba(140,230,255,.07);--div:rgba(140,230,255,.1);--text:#b6cadb;--c:#eef9ff;--sec:#7b95ab;--brand:#2fd6f0;--hl:rgba(47,214,240,.14);--red:#ff6b81;--ok:#b6f36a}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(58% 52% at 88% -8%,rgba(47,214,240,.17),transparent 70%),radial-gradient(42% 46% at -4% 104%,rgba(112,86,255,.1),transparent 70%),radial-gradient(rgba(140,230,255,.05) 1px,transparent 1.4px) 0 0/24px 24px,var(--bg);background-attachment:fixed;min-height:100vh;color:var(--text);font:500 15px/1.5 "Segoe UI Variable Display","Segoe UI",Roboto,system-ui,sans-serif}
 .wrap{max-width:1040px;margin:0 auto;padding:28px 24px 60px}

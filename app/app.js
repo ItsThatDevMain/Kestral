@@ -344,7 +344,7 @@ function pSettings(){
       <div><span>Device</span><span>${esc(sys.device)}</span></div>
       <div><span>Android</span><span>${esc(sys.android)}</span></div>
       <div><span>Kernel</span><span>${esc(sys.kernel)}</span></div>
-      <div><span>Superuser</span><span style="color:var(--brand)">Granted</span></div></div></div>
+      <div><span>Superuser</span><span style="color:${rooted ? "var(--brand)" : "var(--orange)"}">${rooted ? "Granted" : "Not granted"}</span></div></div></div>
     <div class="box"><h3>${esc(CFG.name)}</h3><div class="kv2">
       <div><span>Version</span><span>v${esc(CFG.version)}</span></div>
       <div><span>Installed games</span><span>${Object.keys(installed).length}</span></div>
@@ -429,6 +429,10 @@ function problem(code, kind, detail){
     title = "Start script looks stuck";
     text = "It has not reported that the mods loaded. If they work in the game, choose It's working.";
     btns = [["retry", "Try again"], ["wait", "Keep waiting"], ["working", "It's working"], ["close", "Stop"]];
+  } else if (code === "MISSING"){
+    title = "Pack files are missing";
+    text = "The pack is not on this device and could not be downloaded again. Open the game page and start it again.";
+    btns = [["retry", "Try again"], ["close", "Close"]];
   } else {
     title = FETCH.includes(kind) ? (code === "BADPACK" ? "This pack is broken" : kind === "extract" ? "Could not unpack" : "Download failed") : "Start script failed";
     text = code === "BADPACK" ? "Trying again will not help until a fixed version is uploaded." : FETCH.includes(kind) ? "It did not work after 3 tries. Check the connection and try again." : "The start script stopped with an error.";
@@ -497,7 +501,6 @@ stage.addEventListener("click", e => {
   else if (s === "library" || s === "game"){
     try {
       setCatalog(await loadManifest()); rooted = booted = true;
-      if (q.get("demo")){ installed = {"orbit-runner":"1.1.0", "neon-kart":"2.0.1"}; running = "neon-kart"; }
       if (s === "game" && M.games.length){ const g = M.games[+q.get("sel") || 0]; route = {name:"game", id:g.id}; tab = q.get("tab") || "mods"; render(); if (q.get("start")) play(g); }
       else go("library");
     } catch(e){ pBoot(); }

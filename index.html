@@ -7,7 +7,7 @@
 <meta name="description" content="Kestrel - a mod deck for rooted Android and Quest headsets.">
 <link rel="icon" href="app/icon.png">
 <style>
-:root{--bg:#050d17;--raised:#0a1726;--btn:rgba(140,230,255,.07);--div:rgba(140,230,255,.1);--line:rgba(140,230,255,.1);--text:#b6cadb;--hi:#eef9ff;--dim:#7b95ab;--brand:#2fd6f0;--brand2:#8ef5ff;--hl:rgba(47,214,240,.14);
+:root{--bg:#050d17;--btn:rgba(140,230,255,.07);--line:rgba(140,230,255,.1);--text:#b6cadb;--hi:#eef9ff;--dim:#7b95ab;--brand:#2fd6f0;--brand2:#8ef5ff;--hl:rgba(47,214,240,.14);
   --glass:linear-gradient(180deg,rgba(140,230,255,.06),rgba(140,230,255,.02));
   --edge:inset 0 1px 0 rgba(180,240,255,.09),0 0 0 1px rgba(120,210,255,.11);
   --ui:"Segoe UI Variable Display","Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;
@@ -245,7 +245,10 @@ fetch("games.json", {cache:"no-store"}).then(r => { if (!r.ok) throw 0; return r
   renderApp((m.app && m.app.versions) ? m.app : {versions: []});
   const dates = games.flatMap(g => g.versions.map(v => v.date)).filter(Boolean).sort();
   if (dates.length) $("foot-right").textContent = "Catalog updated " + dates.pop();
-}).catch(() => { $("list").textContent = ""; $("list").append(el("div", "empty", "Could not load games.json.")); });
+}).catch(() => {
+  $("list").textContent = ""; $("list").append(el("div", "empty", "Could not load games.json."));
+  const box = $("appbox"); box.textContent = ""; box.append(el("div", "empty", "Could not load the catalog."));
+});
 </script>
 </body>
 </html>

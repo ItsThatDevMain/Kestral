@@ -1,6 +1,6 @@
 @property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
-:root{--bg:#050d17;--raised:#0a1726;--btn:rgba(140,230,255,.07);--btn-h:rgba(140,230,255,.13);--div:rgba(140,230,255,.09);--text:#b6cadb;--c:#eef9ff;--sec:#7b95ab;
-  --brand:#2fd6f0;--brand2:#8ef5ff;--brand-deep:#0e9fc4;--brand-hl:rgba(47,214,240,.14);--red:#ff6b81;--orange:#ffc857;--ok:#b6f36a;--purple:#b99cff;
+:root{--bg:#050d17;--raised:#0a1726;--btn:rgba(140,230,255,.07);--div:rgba(140,230,255,.09);--text:#b6cadb;--c:#eef9ff;--sec:#7b95ab;
+  --brand:#2fd6f0;--brand2:#8ef5ff;--brand-deep:#0e9fc4;--brand-hl:rgba(47,214,240,.14);--red:#ff6b81;--orange:#ffc857;--ok:#b6f36a;
   --glass:linear-gradient(180deg,rgba(140,230,255,.06),rgba(140,230,255,.02));
   --edge:inset 0 1px 0 rgba(180,240,255,.09),0 0 0 1px rgba(120,210,255,.11);
   --ease:cubic-bezier(.2,.8,.2,1);

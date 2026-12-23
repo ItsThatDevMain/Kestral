@@ -47,7 +47,7 @@ In the preview the superuser prompt is a stand-in for your root manager's own di
 | `index.html` | The website. Works as-is on GitHub Pages. |
 | `worker/` | The private upload page. Only your IP address can open it. |
 | `tools/add_game.py` | Adds a game or a new mod version from the command line instead. |
-| `screenshots/` | PNG image of each screen, made by `preview.py --shots`. The website uses `4-library.png`. |
+| `screenshots/` | PNG of each screen: 1–8 from `preview.py --shots`, plus `9-upload.png` from the upload page. The website uses `4-library.png`. |
 | `.github/workflows/android.yml` | GitHub Actions workflow that builds `kestrel.apk`. |
 
 ## What a mod pack is
