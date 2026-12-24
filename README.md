@@ -85,7 +85,7 @@ Notes:
 
 - The $5 is for the Kestrel app only. The mod packs are free mods made by other authors and stay free.
 - Use a Cash App for Business account (free to create in Cash App). Cash App's terms say personal accounts are for non-commercial payments. Business payments have a processing fee (about 2.6% + $0.15 per payment). Cash App is US only.
-- Do not use the upload page's **App update** tab for a paid build: it puts the APK back in a public release and in `games.json`.
+- The upload page's **App update** tab is off in `worker/worker.js` for this reason: it would put the APK back in a public release and add an `apk` link to `games.json`.
 - A Cash App payment is final once sent. Check the payment in your Cash App activity before you send the APK.
 - The `app-v2.0.0` release tag stays on GitHub with a note that points to the website; it has no files.
 
@@ -138,7 +138,7 @@ GitHub Pages is a plain file host: it cannot check who is visiting, and anything
 The page has three tabs:
 
 - **Mod** - the game name, the app package (`com.`), a description, the icon and the mods `.zip`, plus a version number. The zip becomes a GitHub Release asset and `games.json` is updated for you.
-- **App update** - a built `.apk` plus a version number and notes. The APK becomes a public Release asset (`kestrel-<version>.apk`) and its version is recorded in `games.json` under `app`, with an `apk` link. Caution: that undoes the $5 gate, because anyone can then download the APK from the release. For the paid app, ship builds by hand (see "Price: $5 (Cash App)").
+- **App update** - off in `worker/worker.js`: the page still shows the tab, but the worker returns an error, because publishing an APK would make it a public Release asset and add an `apk` link to `games.json`, which undoes the $5 gate. Ship builds by hand instead (see "Price: $5 (Cash App)").
 - **Delete mods** - every published mod with its versions. Delete one version, or a whole mod. It comes out of `games.json` first, then its release, zip and icon are deleted from GitHub. This cannot be undone from the page. Copies already installed on a headset are not touched, and app updates are not listed here.
 
 The website shows a change about a minute later, and the launcher within about five. Versions are never overwritten, and a deleted version number cannot be used again (`removed` in `games.json` keeps them): the launcher only compares numbers, so a headset with the old one would never fetch the new one.

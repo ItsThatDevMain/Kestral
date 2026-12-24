@@ -133,6 +133,8 @@ async function publish(request, env){
 // The app's own APK. Same idea as a mod version: stored as a release asset, its
 // version recorded in games.json under "app", never overwritten.
 async function uploadApk(request, env, url){
+  // Kestrel is a paid app: an uploaded APK becomes a public release asset, so this path is off.
+  throw fail("App updates by upload are off: Kestrel is a paid app. Add the version to games.json without an apk link.", 403);
   const version = url.searchParams.get("version") || "";
   const length = +request.headers.get("content-length");
   if (!VERSION.test(version)) throw fail("Bad version");
@@ -157,6 +159,8 @@ async function uploadApk(request, env, url){
 }
 
 async function publishApp(request, env){
+  // Off for the same reason as uploadApk: it would add a public apk link to games.json.
+  throw fail("App updates by upload are off: Kestrel is a paid app. Add the version to games.json without an apk link.", 403);
   const b = await request.json();
   const version = String(b.version || "");
   if (!VERSION.test(version)) throw fail("Bad version");
