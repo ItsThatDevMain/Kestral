@@ -447,7 +447,7 @@
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.3/mods-1.0.3.zip",
           "entry": "GillaRootMenu/run.sh",
           "size": 241199,
-          "sha256": "dad53db0b8f5edfc1a4ff014701ff5d3104d734b287590be45bb6e86f54efe70",
+          "sha256": "7f53a2704cf27e2e6bd9a23ba0d8b65750ae0462bc8c2226c440da159c82b5fd",
           "notes": [
             "Gilla root pack: run.sh v1.1 + gilla_injector + libgilla_rt.so",
             "v1.0.3: root screen bypass, 5 s menu delay, JNI_OnLoad export, run.sh profile switch",
@@ -567,8 +567,8 @@
           "date": "2026-12-24",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.7/mods-1.0.7.zip",
           "entry": "Bu1qRootMenu/run.sh",
-          "size": 68707819,
-          "sha256": "9e91ea843cc341273458b561bc5f2aaed0416c0793cc053e4b3b6dbac1bca9ba",
+          "size": 68707817,
+          "sha256": "85963e3e2de601b120a3bffedf81b3ab63e734b5ab22d792db4796246cbb8f95",
           "notes": [
             "bu1q root pack: run.sh + bu1q_injector + libbu1q.so",
             "v1.0.7: Night Sky look: black menu, near-black panels, mint accent, ice text, ice/mint star dots joined by faint lines (built-in background dots on, dot line alpha lowered)"
@@ -756,8 +756,8 @@
           "date": "2026-12-24",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/scary-baboon-v1.0.3/mods-1.0.3.zip",
           "entry": "KestrelBaboonRootMenu/run.sh",
-          "size": 1428304,
-          "sha256": "231630f53cc4338a6b3ef41d46403ed70cb1c382ebd4d2e0ad03df1f3e9ef9c5",
+          "size": 1428392,
+          "sha256": "5759789da64aafc300f5f482612abb9955e6ee0fb6ecc5ae6f08b1a152c641e4",
           "notes": [
             "Kestrel root pack: run.sh + kestrel_injector + libkestrel.so",
             "v1.0.3: Night Sky look: black menu with a fixed constellation of connected ice/mint star dots, near-black panels, mint accent, ice text"
@@ -773,7 +773,7 @@
             },
             {
               "name": "KestrelBaboonRootMenu/libs/libkestrel.so",
-              "size": 954016
+              "size": 954064
             },
             {
               "name": "KestrelBaboonRootMenu/libs/kestrel_injector",
