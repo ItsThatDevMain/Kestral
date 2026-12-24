@@ -1,6 +1,6 @@
 "use strict";
 const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.1.2",repo:"",branch:"main",backendUrl:""}, window.KESTREL_CONFIG||{});
-const SERVER = String(CFG.backendUrl || "").replace(/\/+$/, "");   // optional license server (kestrel/backend); empty = offline
+const SERVER = window.KestrelBridge ? String(CFG.backendUrl || "").replace(/\/+$/, "") : "";   // license server (kestrel/backend) in the real APK only; the website and preview simulate the bridge and stay offline
 const $ = id => document.getElementById(id);
 const stage = $("stage"), page = $("page"), dock = $("dock"), sheetWrap = $("sheetWrap"), toastEl = $("toast");
 const q = new URLSearchParams(location.search);
@@ -77,7 +77,7 @@ async function refreshLicense(){
   try { lic = await backend.license("status"); } catch(e){ if (!lic) lic = {state:"none", detail:String(e && e.message || e)}; }
   if (SERVER && lic && lic.state === "ok") await serverStatus();
 }
-/* ---------- license server (optional, only when CFG.backendUrl is set) ---------- */
+/* ---------- license server (APK only: needs the native bridge and CFG.backendUrl; empty = offline) ---------- */
 async function serverCall(path, body){
   if (!SERVER) return null;
   const ctl = typeof AbortController === "function" ? new AbortController() : null;

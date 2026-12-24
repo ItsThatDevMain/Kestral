@@ -625,7 +625,7 @@
         "version": "2.1.2",
         "date": "2026-12-24",
         "size": 243437,
-        "sha256": "1ff609268a04607f9727b816daf614ef956e8ca3766ed21d2a92cd931617e155",
+        "sha256": "3150bbf5738d86bf9f30f79683d28cd0c226d165005fdcac1b3c449ce993cc46",
         "notes": [
           "New shelf-first look and flow: paper-and-ember theme, bottom dock, no welcome or boot screen.",
           "Root is asked only when you press Launch.",

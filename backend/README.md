@@ -144,13 +144,13 @@ For a rebuild or a new account, the values for this site are:
 
 ```
 cd ~/kestrel/backend
-python3 manage.py list                 # activated keys and headsets
-python3 manage.py stats                # counts
-python3 manage.py revoke A1B2-C3D4-E5F6-0718 --note "chargeback"
-python3 manage.py unrevoke A1B2-C3D4-E5F6-0718
-python3 manage.py reset A1B2-C3D4-E5F6-0718   # free the key for a new headset
-python3 manage.py verify KST1...
-python3 manage.py events --limit 30
+python3.10 manage.py list                 # activated keys and headsets
+python3.10 manage.py stats                # counts
+python3.10 manage.py revoke A1B2-C3D4-E5F6-0718 --note "chargeback"
+python3.10 manage.py unrevoke A1B2-C3D4-E5F6-0718
+python3.10 manage.py reset A1B2-C3D4-E5F6-0718   # free the key for a new headset
+python3.10 manage.py verify KST1...
+python3.10 manage.py events --limit 30
 ```
 
 Back up the database from the **Files** tab: download
