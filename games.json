@@ -658,7 +658,7 @@
         "notes": [
           "New shelf-first look and flow: paper-and-ember theme, bottom dock, no welcome or boot screen.",
           "Root is asked only when you press Launch.",
-          "Catalog now reads ItsThatDevMain/Kestral."
+          "Catalog now reads ItsThatDevMain/Kestral. Rebuilt 2026-12-24: use the file with SHA-256 edf7c438a09a8b46ccbeee58f672ac20555a8f9a58c4be8b7dac99e62f2efddc, not the older 2.0.0 build."
         ]
       }
     ]

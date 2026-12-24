@@ -88,6 +88,7 @@ Notes:
 - Use a Cash App for Business account (free to create in Cash App). Cash App's terms say personal accounts are for non-commercial payments. Business payments have a processing fee (about 2.6% + $0.15 per payment). Cash App is US only.
 - The upload page's **App update** tab is off in `worker/worker.js` for this reason: it would put the APK back in a public release and add an `apk` link to `games.json`.
 - A Cash App payment is final once sent. Check the payment in your Cash App activity before you send the APK.
+- The older 2.0.0 build (SHA-256 `8f0c09f9d50f378d30eca4fcfc665043ceda9c8404bfa4a4ac0cd0ef89ed91e9`) reads the banned `CKestral/Kestral` repo and cannot load the catalog. Do not send it to buyers: send only `../kestrelapk/apk/kestrel.apk` (SHA-256 `edf7c438a09a8b46ccbeee58f672ac20555a8f9a58c4be8b7dac99e62f2efddc`).
 
 ## See it
 
