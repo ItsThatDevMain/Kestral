@@ -46,7 +46,7 @@ final class License {
         return file().getAbsolutePath();
     }
 
-    /** This headset's device code: 16 hex characters from the Android ID and the build. */
+    /** This headset's device code: 16 hex characters from the Android ID, board and model (stable across updates). */
     String hwid() {
         String id = "";
         try {
@@ -54,7 +54,7 @@ final class License {
         } catch (Exception e) {
             // no Android ID: the build fields still make a code
         }
-        return KeyCheck.makeHwid(id, Build.FINGERPRINT, Build.BOARD, Build.MODEL);
+        return KeyCheck.makeHwid(id, Build.BOARD, Build.MODEL);
     }
 
     /** What the page shows in System > License. state is "ok", "locked", "bad" or "none". */
@@ -110,32 +110,7 @@ final class License {
             return st;
         }
         if (KeyCheck.looksLikeBareKey(t)) {
-            KeyCheck.Info info;
-            try {
-                info = KeyCheck.verify(t);
-            } catch (KeyCheck.Bad e) {
-                st.state = "bad";
-                st.detail = e.getMessage();
-                return st;
-            }
-            fill(st, info);
-            if (!info.hwid.isEmpty() && !info.hwid.equals(st.rawHwid)) {
-                st.state = "locked";
-                st.bound = KeyCheck.pretty(info.hwid);
-                st.detail = "This key is locked to another headset.";
-                return st;
-            }
-            try {
-                write(f, KeyCheck.bind(t, st.rawHwid));
-            } catch (Exception e) {
-                st.state = "bad";
-                st.detail = "Could not lock the key on this headset: " + e.getMessage();
-                return st;
-            }
-            st.state = "ok";
-            st.bound = KeyCheck.pretty(st.rawHwid);
-            st.detail = "";
-            return st;
+            return lockBare(t, st);
         }
         KeyCheck.Result r = KeyCheck.checkFile(t, st.rawHwid);
         st.state = r.state;
@@ -163,29 +138,8 @@ final class License {
             return st;
         }
         if (KeyCheck.looksLikeBareKey(t)) {
-            KeyCheck.Info info;
-            try {
-                info = KeyCheck.verify(t);
-            } catch (KeyCheck.Bad e) {
-                st.state = "bad";
-                st.detail = e.getMessage();
-                return st;
-            }
-            fill(st, info);
-            if (!info.hwid.isEmpty() && !info.hwid.equals(st.rawHwid)) {
-                st.state = "locked";
-                st.bound = KeyCheck.pretty(info.hwid);
-                st.detail = "This key is locked to another headset.";
-                return st;
-            }
-            try {
-                write(file(), KeyCheck.bind(t, st.rawHwid));
-            } catch (Exception e) {
-                st.state = "bad";
-                st.detail = "Could not save the key file: " + e.getMessage();
-                return st;
-            }
-            return status();
+            Status r = lockBare(t, st);
+            return "ok".equals(r.state) ? status() : r;
         }
         KeyCheck.Result r = KeyCheck.checkFile(t, st.rawHwid);
         if (r.info != null) {
@@ -236,6 +190,36 @@ final class License {
         st.rawHwid = hwid();
         st.hwid = KeyCheck.pretty(st.rawHwid);
         st.file = path();
+        return st;
+    }
+
+    /** Lock a bare seller key to this headset, save the key file, and report the result. */
+    private Status lockBare(String key, Status st) {
+        KeyCheck.Info info;
+        try {
+            info = KeyCheck.verify(key);
+        } catch (KeyCheck.Bad e) {
+            st.state = "bad";
+            st.detail = e.getMessage();
+            return st;
+        }
+        fill(st, info);
+        if (!info.hwid.isEmpty() && !info.hwid.equals(st.rawHwid)) {
+            st.state = "locked";
+            st.bound = KeyCheck.pretty(info.hwid);
+            st.detail = "This key is locked to another headset.";
+            return st;
+        }
+        try {
+            write(file(), KeyCheck.bind(key, st.rawHwid));
+        } catch (Exception e) {
+            st.state = "bad";
+            st.detail = "Could not save the key file: " + e.getMessage();
+            return st;
+        }
+        st.state = "ok";
+        st.bound = KeyCheck.pretty(st.rawHwid);
+        st.detail = "";
         return st;
     }
 

@@ -9,7 +9,7 @@ Kestrel 2.0 is a full look-and-flow remake. It does not use the old launcher lay
 - **License key:** the app now needs a key. The key is tied to the headset: it reads the device code (HWID), locks itself to that code, and mods will not start if the key file is missing or belongs to another headset. Buyers get the key by email with the APK. See "License keys" below.
 - **System > License panel:** shows the key status, key ID, this headset's device code and the key file path. It has a paste box (**Activate key**) and **Check again**.
 - **Launch check:** pressing Launch with no valid key shows a "No key on this headset" (or "Key is locked to another headset" / "Key is not valid") sheet with **Open License** and **Try again**. The app checks the key again right before `run.sh`.
-- **Version 2.1.0 (versionCode 3).** Same package and signing key as 2.0.0, so it installs over it.
+- **Version 2.1.1 (versionCode 4).** Same package and signing key as 2.0.0, so it installs over it. 2.1.1 fixes two things found in review: the device code now uses the Android ID, board and model only (not the OS build), so a system update does not lock a buyer out; and **Try again** in the key sheet now checks again and starts the launch.
 
 ## What changed in 2.0
 
@@ -38,7 +38,7 @@ Done on GitHub:
 
 - **GitHub Pages is on.** The website is live at https://itsthatdevmain.github.io/Kestral/ and reads the catalog from `games.json` in this repository.
 - **New home.** The repository moved to `ItsThatDevMain/Kestral` after GitHub disabled the old account. `ItsThatDevMain/Kestral` is the only catalog and download source now.
-- **The app is a paid download.** The website sells Kestrel for a one-time $5 with Cash App (`https://cash.app/$xlyons2005/5`); see "Price: $5 (Cash App)" below. `games.json` holds no APK link, and this repository has no app release or build artifact with the APK. The APK (version 2.1.0, SHA-256 `687b51a8e5118f5adc5c72ab3ccdb3551bedafe39deaffdbe93a581fad9b986f`, 243,437 bytes, with the license key lock) is sent to the buyer by email after payment, together with a license key. The only copy is `../kestrelapk/apk/kestrel.apk` on this PC, so keep it safe.
+- **The app is a paid download.** The website sells Kestrel for a one-time $5 with Cash App (`https://cash.app/$xlyons2005/5`); see "Price: $5 (Cash App)" below. `games.json` holds no APK link, and this repository has no app release or build artifact with the APK. The APK (version 2.1.1, SHA-256 `b11ae323949350d6532bfbe0de9b226daa00d5b23e252f13ec5e0c12700898f7`, 243,437 bytes, with the license key lock) is sent to the buyer by email after payment, together with a license key. The only copy is `../kestrelapk/apk/kestrel.apk` on this PC, so keep it safe.
 - **All mod zips live here.** Every game version in `games.json` points at a release in this repository: `gorilla-tag-v1.0.3`, `gorilla-tag-v1.0.1`, `gorilla-tag-v1.0.0`, `lethal-ape-v1.0.0`, `animal-company-v1.0.4`, `animal-company-v1.0.3`, `animal-company-v1.0.2`. The catalog no longer links to any other repository.
 
 Still to do once (optional):
@@ -81,7 +81,7 @@ cashUrl: ""
 
 - `cashApp` is the Cash App $cashtag that gets the money (with or without the `$`). The site builds the pay link `https://cash.app/$xlyons2005/5`, which opens Cash App with $5 filled in. If `cashApp` and `cashUrl` are both empty, the site shows "Cash App checkout is not set up yet." and no pay button.
 - `cashUrl` is optional. If you make a Cash App payment link (Cash App > **$** > type 5 > **Request** > **Share link**), paste the full `https://cash.app/...` link here and the site uses it as-is. That link also fills in the note, and people without a Cash App account can pay it with Apple Pay or Google Pay.
-- With a pay link set, the hero button reads "Buy Kestrel - $5", the app card shows "Buy v2.1.0 - $5" and a "One-time $5" ticket, and the version history shows "Buy". The page has no APK download link. `https://itsthatdevmain.github.io/Kestral/?bought=1#app` shows a thank-you note.
+- With a pay link set, the hero button reads "Buy Kestrel - $5", the app card shows "Buy v2.1.1 - $5" and a "One-time $5" ticket, and the version history shows "Buy". The page has no APK download link. `https://itsthatdevmain.github.io/Kestral/?bought=1#app` shows a thank-you note.
 
 How a buyer gets the APK and key:
 
@@ -98,12 +98,12 @@ Notes:
 - Use a Cash App for Business account (free to create in Cash App). Cash App's terms say personal accounts are for non-commercial payments. Business payments have a processing fee (about 2.6% + $0.15 per payment). Cash App is US only.
 - The upload page's **App update** tab is off in `worker/worker.js` for this reason: it would put the APK back in a public release and add an `apk` link to `games.json`.
 - A Cash App payment is final once sent. Check the payment in your Cash App activity before you send the APK.
-- The older 2.0.0 builds have no key lock. `8f0c09f9d50f378d30eca4fcfc665043ceda9c8404bfa4a4ac0cd0ef89ed91e9` reads the banned `CKestral/Kestral` repo and cannot load the catalog; `edf7c438a09a8b46ccbeee58f672ac20555a8f9a58c4be8b7dac99e62f2efddc` reads this repo but needs no key. Do not send either one. Send only `../kestrelapk/apk/kestrel.apk` (version 2.1.0, SHA-256 `687b51a8e5118f5adc5c72ab3ccdb3551bedafe39deaffdbe93a581fad9b986f`).
+- The older builds are out of date. The 2.0.0 builds have no key lock (`8f0c09f9d50f378d30eca4fcfc665043ceda9c8404bfa4a4ac0cd0ef89ed91e9` reads the banned `CKestral/Kestral` repo and cannot load the catalog; `edf7c438a09a8b46ccbeee58f672ac20555a8f9a58c4be8b7dac99e62f2efddc` reads this repo but needs no key), and 2.1.0 (`687b51a8e5118f5adc5c72ab3ccdb3551bedafe39deaffdbe93a581fad9b986f`) puts the OS build in the device code, so a system update locks a buyer out. Send only `../kestrelapk/apk/kestrel.apk` (version 2.1.1, SHA-256 `b11ae323949350d6532bfbe0de9b226daa00d5b23e252f13ec5e0c12700898f7`).
 - The $5 includes one key for one headset. Make a new key for each buyer (and for a new headset or a factory reset).
 
 ## License keys
 
-Version 2.1.0 needs a license key. A key is one line of text made by you (the seller) and signed with a private key that only you have: `../kestrelapk/keys/kestrel-key.pem`. The app holds only the public key, so it can check a key but cannot make one.
+Version 2.1.1 needs a license key. A key is one line of text made by you (the seller) and signed with a private key that only you have: `../kestrelapk/keys/kestrel-key.pem`. The app holds only the public key, so it can check a key but cannot make one.
 
 Key text: `KST1.<payload>.<signature>`
 
@@ -115,7 +115,7 @@ What the buyer does (two ways; both lock the key to the headset):
 1. **Paste:** open Kestrel > System > License, paste the `KST1...` line from the email and press **Activate key**.
 2. **File:** save the key line as a text file named `kestrel.key` and copy it into the app folder on the headset with SideQuest or adb: `/sdcard/Android/data/com.kestrel.loader/files/kestrel.key`. Then open System > License and press **Check again** (or just press Launch).
 
-On the first check the app reads the headset's device code (HWID: 16 hex characters made from the Android ID and the build, shown as `XXXX-XXXX-XXXX-XXXX` in System > License) and writes the key back as a bound key file in `Android/data/com.kestrel.loader/files/kestrel.key`:
+On the first check the app reads the headset's device code (HWID: 16 hex characters made from the Android ID, board and model, shown as `XXXX-XXXX-XXXX-XXXX` in System > License; the OS build is not used, so system updates do not change it) and writes the key back as a bound key file in `Android/data/com.kestrel.loader/files/kestrel.key`:
 
 ```
 KESTREL-KEY-1
@@ -126,8 +126,8 @@ lock=<HMAC-SHA256 of the key and the device code>
 
 - **One headset:** the bound key file only works on the headset whose device code is in it. Copied to another headset it shows "Key is locked to another headset". Edited by hand it shows "Key is not valid".
 - **Delete the key:** remove `kestrel.key` (SideQuest, or clear the app's storage) and pressing Launch shows "No key on this headset". Mods do not start until the key is back. The app checks the key again right before it starts `run.sh`.
-- **Several headsets:** a key locks to the first headset that activates it. Make one key per headset. To lock a key to a known headset in advance, add `--hwid A1B2-C3D4-E5F6-0718` (the buyer reads their device code in System > License and sends it to you).
-- **New headset or factory reset:** the device code changes, so make a new key for that buyer.
+- **One key, one headset:** a key made with `--hwid` only works on that headset. A key made without `--hwid` locks to the first headset where it is activated: the bound `kestrel.key` then only works on that headset. But the `KST1...` line itself is not single-use: anyone who gets that line can activate it on their own headset. Keep the line private, and for a strict one-key-per-headset sale ask the buyer for their Device code (System > License) with the payment and make the key with `--hwid A1B2-C3D4-E5F6-0718`.
+- **New headset or factory reset:** the device code changes (the Android ID changes), so make a new key for that buyer. A system update does not change the device code.
 - **Limits:** the check is offline. It stops a bound key file from being moved to another headset and stops a deleted key from running mods, but a person who takes the APK apart can patch the check out, and you cannot cancel a key you already sent. The app shows the key ID in System > License so you can see which key a buyer is using.
 
 Seller commands (from the repository root):
@@ -138,7 +138,7 @@ python kestrelapk/tools/kestrel_key.py new --note "bob" --hwid A1B2-C3D4-E5F6-07
 python kestrelapk/tools/kestrel_key.py verify KST1...
 ```
 
-`new` prints the key line and records the key ID, date, bound device and note in `../kestrelapk/keys/issued.tsv` (your private list; not in git). `init` makes the signing key once and prints the two values for `KeyCheck.java` (`PUBLIC_KEY_B64` and `LOCK_SECRET_B64`); it is already done on this PC (public key SHA-256 `6e20a8d57098db4354498cd911e643d7c06976d8476f491ed6b81605a1ca546b`). If you ever run `init --force`, put the new values into `KeyCheck.java` and rebuild the APK: old keys stop working with the new build.
+`new` prints the key line and records the key ID, date, bound device and note in `../kestrelapk/keys/issued.tsv` (your private list; not in git). The Key ID is printed in the same form the app shows in System > License (for example `75DC-9269-B5B0-5288`), so you can match a buyer's screenshot to your list. `verify` prints the same form. `init` makes the signing key once and prints the two values for `KeyCheck.java` (`PUBLIC_KEY_B64` and `LOCK_SECRET_B64`); it is already done on this PC (public key SHA-256 `6e20a8d57098db4354498cd911e643d7c06976d8476f491ed6b81605a1ca546b`). If you ever run `init --force`, put the new values into `KeyCheck.java` and rebuild the APK: old keys stop working with the new build.
 
 
 ## See it
@@ -220,7 +220,7 @@ Note on app updates: for one APK to install over another on the device, both mus
 
 ## The Android app
 
-`android/` is the app, package `com.kestrel.loader` (label **Kestrel**), version 2.1.0. It is a fullscreen landscape WebView that serves the shared UI from `app/` and adds a backend in `android/app/src/main/java/com/kestrel/loader/` that does the real device steps:
+`android/` is the app, package `com.kestrel.loader` (label **Kestrel**), version 2.1.1. It is a fullscreen landscape WebView that serves the shared UI from `app/` and adds a backend in `android/app/src/main/java/com/kestrel/loader/` that does the real device steps:
 
 - `DeckActivity` - the WebView, its asset server and the fullscreen flags.
 - `PackBridge` - the JavaScript bridge, exposed to the page as `KestrelNative`.

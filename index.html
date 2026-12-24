@@ -156,7 +156,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
 <script src="app/config.js"></script>
 <script>
 "use strict";
-const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.1.0",repo:"",branch:"main",price:0,cashApp:"",cashUrl:""}, window.KESTREL_CONFIG||{});
+const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.1.1",repo:"",branch:"main",price:0,cashApp:"",cashUrl:""}, window.KESTREL_CONFIG||{});
 const params = new URLSearchParams(location.search);
 const PRICE = +CFG.price > 0 ? "$" + (+CFG.price) : "";
 const cashTag = (String(CFG.cashApp || "").trim().replace(/^\$/, "").match(/^[A-Za-z0-9_]{1,20}$/) || [""])[0];

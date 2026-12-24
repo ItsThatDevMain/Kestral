@@ -192,9 +192,13 @@ final class KeyCheck {
         return new Result("ok", info, bound, "");
     }
 
-    /** Device code: 16 hex characters from the Android ID and the build. */
-    static String makeHwid(String androidId, String fingerprint, String board, String model) {
-        String raw = "kestrel-hwid-v1\n" + nz(androidId) + "\n" + nz(fingerprint) + "\n" + nz(board) + "\n" + nz(model);
+    /**
+     * Device code: 16 hex characters from the Android ID with the board and model.
+     * The OS build fingerprint is left out on purpose: system updates change it and
+     * would lock a buyer out of their own headset.
+     */
+    static String makeHwid(String androidId, String board, String model) {
+        String raw = "kestrel-hwid-v2\n" + nz(androidId) + "\n" + nz(board) + "\n" + nz(model);
         try {
             byte[] d = MessageDigest.getInstance("SHA-256").digest(raw.getBytes(StandardCharsets.UTF_8));
             StringBuilder sb = new StringBuilder();

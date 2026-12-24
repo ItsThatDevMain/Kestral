@@ -1,5 +1,5 @@
 "use strict";
-const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.1.0",repo:"",branch:"main"}, window.KESTREL_CONFIG||{});
+const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.1.1",repo:"",branch:"main"}, window.KESTREL_CONFIG||{});
 const $ = id => document.getElementById(id);
 const stage = $("stage"), page = $("page"), dock = $("dock"), sheetWrap = $("sheetWrap"), toastEl = $("toast");
 const q = new URLSearchParams(location.search);
@@ -73,7 +73,7 @@ let sys = {}, rooted = false, ready = false, loadErr = false, M = null, gen = 0;
 let lic = null;   // license status from the bridge: state ok / locked / bad / none
 async function refreshLicense(){
   if (!backend.license) return;
-  try { lic = await backend.license("status"); } catch(e){ lic = {state:"none", detail:String(e && e.message || e)}; }
+  try { lic = await backend.license("status"); } catch(e){ if (!lic) lic = {state:"none", detail:String(e && e.message || e)}; }
 }
 let route = {name:"home"}, filter = "all", query = "", tab = "pack";
 let running = null, job = null, sheetOpen = false;
@@ -436,6 +436,7 @@ async function play(g){
     const code = lic && lic.state === "locked" ? "KEYLOCK" : lic && lic.state === "bad" ? "KEYBAD" : "NOKEY";
     const pick = await problem(code, "run", code === "NOKEY" && lic && lic.file ? "Key file: " + lic.file : "");
     if (pick === "license") go("system");
+    else if (pick === "retry") return play(g);
     return;
   }
   if (!await ensureRoot()) return;
