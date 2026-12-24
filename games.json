@@ -442,6 +442,37 @@
       "cover": "games/gilla/cover.webp",
       "versions": [
         {
+          "version": "1.0.4",
+          "date": "2026-12-24",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.4/mods-1.0.4.zip",
+          "entry": "GillaRootMenu/run.sh",
+          "size": 240622,
+          "sha256": "b6e36c3e3d99d64959188ee87e32cfd06c907819f56deba5a6a0fdaca33e85a6",
+          "notes": [
+            "Gilla root pack: run.sh v1.1 + gilla_injector + libgilla_rt.so",
+            "v1.0.4: full menu remake (Kestrel 2.0 Paper & Ember): walnut panel, dark header band with ember tick and KESTREL wordmark, page title (GILLA/MOVEMENT/WORLD/SELF/TOOLS), paper sheet with cream row cards, ember cursor",
+            "Ember hover row with ink text, six-slot row grid, no star field"
+          ],
+          "files": [
+            {
+              "name": "GillaRootMenu/README.md",
+              "size": 1866
+            },
+            {
+              "name": "GillaRootMenu/run.sh",
+              "size": 11676
+            },
+            {
+              "name": "GillaRootMenu/libs/gilla_injector",
+              "size": 453056
+            },
+            {
+              "name": "GillaRootMenu/libs/libgilla_rt.so",
+              "size": 54712
+            }
+          ]
+        },
+        {
           "version": "1.0.3",
           "date": "2026-12-24",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.3/mods-1.0.3.zip",
@@ -994,6 +1025,37 @@
       "cover": "games/animal-company/cover.webp",
       "versions": [
         {
+          "version": "1.0.8",
+          "date": "2026-12-24",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.8/mods-1.0.8.zip",
+          "entry": "Bu1qRootMenu/run.sh",
+          "size": 68707902,
+          "sha256": "8e7a093223adcf7e55d0d84e120e1c565580dfea42b2ce3a76ea543218fe2e64",
+          "notes": [
+            "bu1q root pack: run.sh + bu1q_injector + libbu1q.so",
+            "v1.0.8: Walnut & Ember look: warm charcoal window (#242020), dark brown frames (#2C2420), ember buttons, headers and selected tabs (#FF8048, hover #FFA068), honey check marks and cursor lines, cream text, warm brown borders and tabs, ember dots, rounder shapes",
+            "Closed stripes payload: menu layout is unchanged; colours, dots and shapes only"
+          ],
+          "files": [
+            {
+              "name": "Bu1qRootMenu/README.md",
+              "size": 1272
+            },
+            {
+              "name": "Bu1qRootMenu/run.sh",
+              "size": 10253
+            },
+            {
+              "name": "Bu1qRootMenu/libs/bu1q_injector",
+              "size": 2251352
+            },
+            {
+              "name": "Bu1qRootMenu/libs/libbu1q.so",
+              "size": 82210376
+            }
+          ]
+        },
+        {
           "version": "1.0.7",
           "date": "2026-12-24",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.7/mods-1.0.7.zip",
@@ -1182,6 +1244,37 @@
       "description": "Kestrel Menu for Scary Baboon",
       "cover": "games/scary-baboon/cover.webp",
       "versions": [
+        {
+          "version": "1.0.4",
+          "date": "2026-12-24",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/scary-baboon-v1.0.4/mods-1.0.4.zip",
+          "entry": "KestrelBaboonRootMenu/run.sh",
+          "size": 1426749,
+          "sha256": "b10a603b8c19ba72192b14ccf548ec336ecf1e79bfc396c349542ba0bebdf017",
+          "notes": [
+            "Kestrel root pack: run.sh + kestrel_injector + libkestrel.so",
+            "v1.0.4: full menu remake (Kestrel 2.0 Paper & Ember): left category rail with ember K badge, KESTREL wordmark and page list, page header with mod count, paper sheet with cream row cards, ember switches, footer hint",
+            "Same mod engine, tabs, rows, prefab list and cosmetics; no star field"
+          ],
+          "files": [
+            {
+              "name": "KestrelBaboonRootMenu/README.md",
+              "size": 4065
+            },
+            {
+              "name": "KestrelBaboonRootMenu/run.sh",
+              "size": 11598
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/libkestrel.so",
+              "size": 951592
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/kestrel_injector",
+              "size": 2249392
+            }
+          ]
+        },
         {
           "version": "1.0.3",
           "date": "2026-12-24",
