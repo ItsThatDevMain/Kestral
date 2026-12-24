@@ -3,8 +3,8 @@
 // or publish this repository. The catalog is read from games.json on that repo.
 window.KESTREL_CONFIG = {
   name: "Kestrel",
-  tagline: "Mod deck",
-  version: "1.0.0",
+  tagline: "Mod shelf",
+  version: "2.0.0",
   repo: "YOUR_GITHUB_USER/kestrel-launcher",
   branch: "main"
 };

@@ -1,30 +1,25 @@
 "use strict";
-const CFG = Object.assign({name:"Kestrel",tagline:"Mod deck",version:"1.0.0",repo:"",branch:"main"}, window.KESTREL_CONFIG||{});
+const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.0.0",repo:"",branch:"main"}, window.KESTREL_CONFIG||{});
 const $ = id => document.getElementById(id);
-const stage = $("stage"), page = $("page"), modal = $("modal");
+const stage = $("stage"), page = $("page"), dock = $("dock"), sheetWrap = $("sheetWrap"), toastEl = $("toast");
 const q = new URLSearchParams(location.search);
+if (q.get("shot")) stage.classList.add("noanim");   // still preview screenshots (preview.py --shots)
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const svg = p => '<svg class="i" viewBox="0 0 24 24">' + p + "</svg>";
+const svg = p => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + "</svg>";
 const ic = {
-  power: svg('<path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/>'),
-  shield: svg('<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/>'),
-  check: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
-  play: svg('<path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/>'),
+  home: svg('<path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9.5 21v-6h5v6"/>'),
+  cards: svg('<rect x="8.5" y="3.5" width="12" height="14" rx="2"/><path d="M5.5 7.5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2"/>'),
+  gear: svg('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.8 12h2.4M18.8 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/>'),
+  play: svg('<path d="M8 5.2v13.6L19 12z" fill="currentColor" stroke="none"/>'),
   stop: svg('<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/>'),
-  grid: svg('<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>'),
-  sliders: svg('<path d="M4 6h8M16 6h4M4 12h2M10 12h10M4 18h10M18 18h2"/><circle cx="14" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/>'),
-  search: svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),
-  down: svg('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>'),
-  box: svg('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>'),
-  cal: svg('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),
-  tag: svg('<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.2"/>'),
+  arrow: svg('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
   chev: svg('<path d="M9 6l6 6-6 6"/>'),
-  up: svg('<path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/>'),
-  phone: svg('<rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M11 18h2"/>'),
-  chip: svg('<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>'),
-  repo: svg('<circle cx="6" cy="6" r="2.4"/><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="8" r="2.4"/><path d="M6 8.4v7.2M18 10.4c0 4-6 3-10.4 5.4"/>'),
-  alert: svg('<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.2v.1"/>')
+  search: svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),
+  check: svg('<path d="M5 12.5l4.5 4.5L19 7"/>'),
+  warn: svg('<path d="M12 3.5 21.5 20h-19z"/><path d="M12 9.5v4.5M12 17.2v.1"/>'),
+  lock: svg('<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>'),
+  refresh: svg('<path d="M20 11a8 8 0 0 0-14.3-4.2M4 4v4h4M4 13a8 8 0 0 0 14.3 4.2M20 20v-4h-4"/>')
 };
 const LOGO = '<img src="icon.png" alt="">';
 
@@ -33,6 +28,7 @@ const LOGO = '<img src="icon.png" alt="">';
    window.KestrelBridge (see native.js); this fallback only simulates it. */
 const backend = window.KestrelBridge || {
   async info(){ return {device:"Preview device", android:"14", kernel:"5.15.137-android14", manager:"Simulated"}; },
+  async openManager(){ await sleep(100); return true; },
   async requestRoot(){
     await sleep(700);
     if (q.get("fail")){ window.__ksRootInfo = {ok:false, manager:"SukiSU Ultra", canOpen:true, detail:"su: Permission denied"}; return false; }
@@ -49,9 +45,9 @@ const backend = window.KestrelBridge || {
 };
 
 /* ---------- state ---------- */
-let sys = {}, rooted = false, booted = false, M = null, gen = 0;
-let route = {name:"welcome"}, filter = "all", query = "", tab = "mods";
-let running = null, job = null;
+let sys = {}, rooted = false, ready = false, loadErr = false, M = null, gen = 0;
+let route = {name:"home"}, filter = "all", query = "", tab = "pack";
+let running = null, job = null, sheetOpen = false;
 let installed = {};
 try { installed = JSON.parse(localStorage.getItem("kestrel.installed") || "{}"); } catch(e){}
 const chosen = {};
@@ -99,272 +95,294 @@ async function loadManifest(){
 // Versions can be added or deleted between loads, so a picked position from the old list is dropped.
 function setCatalog(m){ M = m; for (const k in chosen) delete chosen[k]; }
 const coverUrl = g => g.cover ? new URL(g.cover, M.base).href : "";
-const preload = g => new Promise(res => { if (!g.cover) return res(); const i = new Image(); i.onload = i.onerror = res; i.src = coverUrl(g); setTimeout(res, 4000); });
+const preload = g => new Promise(res => { if (!g || !g.cover) return res(); const i = new Image(); i.onload = i.onerror = res; i.src = coverUrl(g); setTimeout(res, 4000); });
 const hue = g => { let h = 0; for (const c of g.id) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
-// The cover, blurred and darkened, as the background of a hero panel.
-const backdrop = g => `<div class="bg" style="background:linear-gradient(120deg,hsl(${hue(g)},45%,20%),hsl(${(hue(g) + 50) % 360},50%,8%))">${g.cover ? `<img src="${esc(coverUrl(g))}" alt="" onerror="this.remove()">` : ""}</div>`;
-// Plays the entrance animation once; later re-renders (progress updates) do not replay it.
-function enter(){ page.classList.remove("enter"); void page.offsetWidth; page.classList.add("enter"); clearTimeout(enter.t); enter.t = setTimeout(() => page.classList.remove("enter"), 1100); }
 function art(g){
   const h = hue(g);
-  return `<div class="art"><div class="ph" style="background:linear-gradient(135deg,hsl(${h},50%,36%),hsl(${(h + 50) % 360},55%,14%))">${esc(g.name.split(/\s+/).map(w => w[0]).join("").slice(0,2).toUpperCase())}</div>${g.cover ? `<img src="${esc(coverUrl(g))}" alt="" onerror="this.remove()">` : ""}</div>`;
+  return `<div class="art"><div class="ph" style="background:linear-gradient(135deg,hsl(${h},48%,34%),hsl(${(h + 48) % 360},52%,13%))">${esc(g.name.split(/\s+/).map(w => w[0]).join("").slice(0,2).toUpperCase())}</div>${g.cover ? `<img src="${esc(coverUrl(g))}" alt="" onerror="this.remove()">` : ""}</div>`;
 }
+function reveal(){ page.classList.remove("reveal"); void page.offsetWidth; page.classList.add("reveal"); clearTimeout(reveal.t); reveal.t = setTimeout(() => page.classList.remove("reveal"), 1100); }
 
-/* ---------- shell: rail + top bar ---------- */
-function shell(){
-  const r = route.name;
-  $("rail").innerHTML = `<div class="rlogo">${LOGO}</div>
-    <button class="rb${r === "library" ? " on" : ""}" data-go="library" title="Library" ${booted ? "" : "disabled"}>${ic.grid}</button>
-    ${booted && M.games.length ? '<div class="rdiv"></div>' + M.games.slice(0, 5).map(g => `<button class="rb game${r === "game" && route.id === g.id ? " on" : ""}" data-game="${esc(g.id)}" title="${esc(g.name)}">${art(g)}${running === g.id ? '<i class="live"></i>' : ""}</button>`).join("") : ""}
-    <div class="rsp"></div>
-    <button class="rb${r === "settings" ? " on" : ""}" data-go="settings" title="Settings" ${booted ? "" : "disabled"}>${ic.sliders}</button>`;
-  const g = r === "game" && game(route.id);
-  $("crumbs").innerHTML = !booted ? `<span class="cur">${esc(CFG.name)}</span>`
-    : g ? `<button data-go="library">Library</button>${ic.chev}<span class="cur">${esc(g.name)}</span>`
-    : `<span class="cur">${r === "settings" ? "Settings" : "Library"}</span>`;
-  const rg = game(running), jg = job && game(job.id);
-  $("status").innerHTML =
-    (jg ? `<div class="pill job"><span class="spin"></span>${esc(jg.name)}<div class="mini"><i style="width:${job.pct}%"></i></div><button data-cancel>Cancel</button></div>`
-      : rg ? `<div class="pill job on"><i class="dot"></i>${esc(rg.name)} running<button data-stop>Stop</button></div>`
-      : booted ? `<div class="pill"><i class="dot"></i>No game running</div>` : "") +
-    `<div class="pill${rooted ? " on" : ""}"><i class="dot"></i>${rooted ? "Superuser granted" : "Superuser not granted"}</div>`;
+/* ---------- toast + sheets ---------- */
+let toastT = 0;
+function toast(msg){
+  toastEl.textContent = msg; toastEl.classList.add("on");
+  clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("on"), 3000);
 }
-function go(name, id){ route = {name, id}; if (name === "game") tab = "mods"; render(); page.scrollTop = 0; enter(); }
+function sheetShell(html, role){
+  sheetWrap.innerHTML = `<div class="scrim"></div><aside id="sheet" role="${role || "dialog"}" aria-modal="true">${html}</aside>`;
+  sheetWrap.classList.add("on"); sheetOpen = true;
+  return $("sheet");
+}
+function closeSheet(){ sheetWrap.classList.remove("on"); sheetWrap.innerHTML = ""; sheetOpen = false; }
+
+/* ---------- shell: top brand row + bottom dock ---------- */
+const rootChip = () => rooted
+  ? `<span class="chip on" title="Superuser is on">${ic.lock}<i class="dot"></i>Root on</span>`
+  : `<button class="chip" data-root title="Allow root access">${ic.lock}<i class="dot"></i>Root off</button>`;
+function topbar(){
+  return `<header class="top">
+    <div class="brand"><span class="mark">${LOGO}</span><div><h1>${esc(CFG.name)}</h1><span class="ver">v${esc(CFG.version)} &middot; ${esc(CFG.tagline)}</span></div></div>
+    <div class="top-act">${rootChip()}</div></header>`;
+}
+function shell(){
+  const active = route.name === "game" ? "games" : route.name;
+  const live = !!(job || running);
+  dock.innerHTML = [["home","Home",ic.home],["games","Games",ic.cards],["system","System",ic.gear]].map(([k, label, icon]) =>
+    `<button class="dbtn${active === k ? " on" : ""}" data-go="${k}">${icon}<span>${label}</span>${k === "games" && live ? '<i class="live"></i>' : ""}</button>`).join("");
+}
+function go(name, id){
+  closeSheet();
+  route = {name, id}; render(); page.scrollTop = 0; reveal();
+}
 function render(){
   shell();
-  if (route.name === "library") pLibrary();
-  else if (route.name === "game") pGame();
-  else if (route.name === "settings") pSettings();
+  if (route.name === "games") pGames();
+  else if (route.name === "game") pStage();
+  else if (route.name === "system") pSystem();
+  else pHome();
 }
 
-/* ---------- 1. welcome ---------- */
-function pWelcome(denied){
-  ++gen; booted = false; rooted = false; route = {name:"welcome"}; shell();
-  const ri = window.__ksRootInfo || {};
-  page.innerHTML = `<div class="mid">
-    <div class="halo"><div class="biglogo">${LOGO}</div></div>
-    <div class="kick">${esc(CFG.tagline)} &middot; v${esc(CFG.version)}</div>
-    <h1>${esc(CFG.name)}</h1>
-    <p>Your mod deck for rooted headsets. Launch once to load your library, then install and run game packs from the catalog.</p>
-    <button class="b brand lg" id="boot">${ic.power}Launch</button>
-    <div class="hint${denied ? " bad" : ""}">${denied ? ic.alert + esc(deniedText()) : ic.shield + "Superuser access is requested when you launch."}</div>
-    ${denied && ri.detail ? `<div class="why">${esc(ri.detail)}</div>` : ""}
-    ${denied && ri.canOpen ? `<button class="b mgr" id="openmgr">${ic.shield}Open ${esc(ri.manager)}</button>` : ""}
-    <div class="tiles">
-      <div class="tile"><span>${ic.phone}Device</span><b>${esc(sys.device)}</b></div>
-      <div class="tile"><span>${ic.chip}Kernel</span><b>${esc(sys.kernel)}</b></div>
-      <div class="tile"><span>${ic.shield}Superuser</span><b class="no">${denied ? "Not granted" : esc(sys.manager && sys.manager !== "Simulated" ? sys.manager : "Not granted")}</b></div>
-      <div class="tile"><span>${ic.repo}Catalog</span><b>${esc(source())}</b></div>
-    </div></div>`;
-  enter();
-  if ($("openmgr")) $("openmgr").onclick = () => backend.openManager && backend.openManager();
-  $("boot").onclick = async () => {
-    const b = $("boot"); b.disabled = true;
-    const ok = await rootDialog();
-    if (ok) pBoot(); else pWelcome(true);
-  };
+/* ---------- home: spotlight + shelf ---------- */
+function pHome(){
+  if (!M){
+    page.innerHTML = topbar() + (loadErr
+      ? `<div class="state"><b>Could not load the catalog.</b><span>Check the connection or the repository in config.js, then try again.</span><button class="b ember" data-act="reload">${ic.refresh}Try again</button></div>`
+      : `<div class="state"><div class="spin"></div><b>Loading the shelf...</b><span>Reading the catalog.</span></div>`);
+    return;
+  }
+  const games = M.games;
+  if (!games.length){
+    page.innerHTML = topbar() + `<div class="state"><b>The shelf is empty.</b><span>Add a game with tools/add_game.py, or reload the catalog in System.</span><button class="b ember" data-act="reload">${ic.refresh}Reload catalog</button></div>`;
+    return;
+  }
+  const f = game(running) || (job && game(job.id)) || games.find(g => installed[g.id]) || games[0];
+  const fv = ver(f), fBusy = job && job.id === f.id, fInst = installed[f.id];
+  const spotBtn = fBusy ? `<button class="b ember lg" disabled><span class="spin"></span>${esc(job.label)}</button>`
+    : running === f.id ? `<button class="b rose lg" data-play="${esc(f.id)}">${ic.stop}Stop</button>`
+    : `<button class="b ember lg" data-play="${esc(f.id)}">${ic.play}${!fInst ? "Install &amp; launch" : fInst === fv.version ? "Launch" : "Update &amp; launch"}</button>`;
+  page.innerHTML = topbar() + `
+    <section class="spot">
+      <div class="spot-body">
+        <div class="eyebrow"><i></i>${running === f.id ? "On stage now" : installed[f.id] ? "Ready on your shelf" : "Tonight's pick"}</div>
+        <h2>${esc(f.name)}</h2>
+        <p>${esc(f.description || "")}</p>
+        <div class="cta">${spotBtn}<button class="lnk" data-game="${esc(f.id)}">Look inside ${ic.chev}</button></div>
+      </div>
+      <div class="polaroid">${art(f)}<div class="cap"><span>${esc(f.name)}</span><span>v${esc(fv.version)}</span></div></div>
+    </section>
+    <div class="sec-head">
+      <h3>On the shelf</h3><span class="count">${games.length} game${games.length === 1 ? "" : "s"}</span>
+      <div class="tools">
+        <label class="sfield">${ic.search}<input id="q" placeholder="Find a game" value="${esc(query)}" spellcheck="false"></label>
+        ${[["all","All"],["installed","Installed"],["updates","Updates"]].map(([k, l]) => `<button class="fbtn${filter === k ? " on" : ""}" data-f="${k}">${l}</button>`).join("")}
+      </div>
+    </div>
+    <div class="shelf" id="shelf"></div>`;
+  drawShelf();
+  const qi = $("q"); if (qi) qi.oninput = e => { query = e.target.value; drawShelf(); };
+  preload(f);
 }
+function drawShelf(){
+  const box = $("shelf"); if (!box || !M) return;
+  const vis = M.games.filter(g => (filter === "all" || (filter === "installed" ? installed[g.id] : hasUpdate(g))) && g.name.toLowerCase().includes(query.toLowerCase()));
+  box.innerHTML = vis.length ? vis.map((g, i) => card(g, i)).join("")
+    : `<div class="empty">${M.games.length ? "Nothing on this shelf. Try another filter or name." : "No games yet. Add one with tools/add_game.py"}</div>`;
+}
+function card(g, i){
+  const v = g.versions[0], busy = job && job.id === g.id, isRun = running === g.id;
+  const stamp = isRun ? '<span class="stamp run">Running</span>' : hasUpdate(g) ? '<span class="stamp upd">Update</span>' : installed[g.id] ? '<span class="stamp">Installed</span>' : "";
+  return `<article class="card" style="--i:${i}" data-game="${esc(g.id)}">
+    <div class="cover">${art(g)}${stamp}
+      <button class="play${isRun ? " stop" : ""}" data-play="${esc(g.id)}" title="${isRun ? "Stop" : "Launch"}">${busy ? '<span class="spin"></span>' : isRun ? ic.stop : ic.play}</button>
+    </div>
+    <h4>${esc(g.name)}</h4>
+    <div class="sub"><span>v${esc(v.version)}</span><span>&middot;</span><span>${size(v.size)}</span><span class="st${installed[g.id] ? "" : " off"}">${installed[g.id] ? "Ready" : "Not installed"}</span></div>
+  </article>`;
+}
+
+/* ---------- all games ---------- */
+function pGames(){
+  const nAll = M ? M.games.length : 0, nInst = M ? M.games.filter(g => installed[g.id]).length : 0, nUpd = M ? M.games.filter(hasUpdate).length : 0;
+  page.innerHTML = topbar() + `
+    <div class="pagehead">
+      <div><h2 class="big">All <em>games</em></h2><p class="lede">Every pack in the catalog. Open one to see its files, editions and launch button.</p></div>
+      <div class="tools"><label class="sfield">${ic.search}<input id="q" placeholder="Find a game" value="${esc(query)}" spellcheck="false"></label></div>
+    </div>
+    <div class="filters line">${[["all","All",nAll],["installed","Installed",nInst],["updates","Updates",nUpd]].map(([k, l, n]) => `<button class="fbtn${filter === k ? " on" : ""}" data-f="${k}">${l}<b>${n}</b></button>`).join("")}</div>
+    ${M ? `<div class="shelf" id="shelf"></div>` : loadErr
+      ? `<div class="state"><b>Could not load the catalog.</b><span>Check the connection or the repository in config.js, then try again.</span><button class="b ember" data-act="reload">${ic.refresh}Try again</button></div>`
+      : `<div class="state"><div class="spin"></div><b>Loading the shelf...</b><span>Reading the catalog.</span></div>`}`;
+  if (!M) return;
+  drawShelf();
+  const qi = $("q"); if (qi) qi.oninput = e => { query = e.target.value; drawShelf(); };
+}
+
+/* ---------- stage (game page) ---------- */
+const EXT = {sh:"#ffd27a", bin:"#c99cff", so:"#ffa66b", pak:"#93d9b2", json:"#ffcf70", zip:"#c99cff", dll:"#ffa66b", apk:"#ff6574"};
+function pStage(){
+  if (!M) return go("home");
+  const g = game(route.id); if (!g) return go("games");
+  const vi = chosen[g.id] || 0, v = g.versions[vi], inst = installed[g.id], ms = mods(v), busy = job && job.id === g.id;
+  const label = !inst ? "Install & launch" : inst === v.version ? "Launch" : (vi === 0 ? "Update" : "Switch") + " & launch";
+  const action = busy ? `<div class="prog"><div class="plabel"><span class="spin"></span><span>${esc(job.label)}</span><b>${job.pct}%</b></div><div class="ptrack"><i style="width:${job.pct}%"></i></div></div>`
+    : running === g.id ? `<button class="b rose lg" data-play="${esc(g.id)}">${ic.stop}Stop</button>`
+    : !entry(v) ? `<button class="b lg" disabled>${ic.warn}No run.sh in this pack</button>`
+    : `<button class="b ember lg" data-play="${esc(g.id)}">${ic.play}${label}</button>`;
+  page.innerHTML = topbar() + `
+    <button class="back" data-go="games">${ic.arrow}All games</button>
+    <section class="stage">
+      <div class="frame">${art(g)}<div class="cap"><span>${esc(g.name)}</span><span>v${esc(v.version)}</span></div></div>
+      <div class="sinfo">
+        <div class="eyebrow"><i></i>${running === g.id ? "On stage now" : inst === v.version ? "On your shelf" : hasUpdate(g) ? "Update waiting" : "In the catalog"}</div>
+        <h1>${esc(g.name)}</h1>
+        <p class="desc">${esc(g.description || "")}</p>
+        <div class="tickets">
+          <span>${esc(g.package || g.id)}</span>
+          <span>v${esc(v.version)}${vi === 0 ? " &middot; latest" : ""}</span>
+          ${v.date ? `<span>${esc(v.date)}</span>` : ""}
+          <span>${size(v.size)}</span>
+          ${running === g.id ? `<span class="ok">Running</span>` : hasUpdate(g) ? `<span class="warn">Update ready</span>` : inst ? `<span class="ok">Installed v${esc(inst)}</span>` : ""}
+        </div>
+      </div>
+      <div class="sact">${action}${busy ? `<button class="b sm" data-cancel>Cancel</button>` : ""}<small>${inst ? "Installed: v" + esc(inst) : "Not installed yet"}</small></div>
+    </section>
+    <div class="tabs2">
+      <button class="tab${tab === "pack" ? " on" : ""}" data-tab="pack">Pack files <b>${ms.length}</b></button>
+      <button class="tab${tab === "editions" ? " on" : ""}" data-tab="editions">Editions <b>${g.versions.length}</b></button>
+    </div>
+    ${tab === "pack" ? `<div class="files">${ms.length ? ms.map(fileCard).join("") : `<div class="empty">This pack has no file list. Upload it again to see its files here.</div>`}</div>`
+    : `<div class="eds">${g.versions.map((x, i) => `<div class="ed${i === vi ? " sel" : ""}">
+        <div class="vno">v${esc(x.version)}</div>
+        <div class="vbody"><div class="vt">${esc(x.version)}${i === 0 ? '<span class="tag">Latest</span>' : ""}${inst === x.version ? '<span class="tag inst">Installed</span>' : ""}</div>
+          <div class="vn">${esc((x.notes || []).join(" / ") || "No notes")}</div></div>
+        <div class="vd">${esc(x.date || "")}<br>${size(x.size)} &middot; ${esc((x.sha256 || "").slice(0, 8))}</div>
+        <button class="b sm${i === vi ? " picked" : ""}" data-ver="${i}">${i === vi ? ic.check + "Selected" : "Select"}</button>
+      </div>`).join("")}</div>`}`;
+}
+function fileCard(f){
+  const file = base(f.name), ext = file.includes(".") ? file.split(".").pop().toLowerCase() : "bin", r = role(f.name);
+  const nice = file.replace(/\.[^.]+$/, "").replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[_-]+/g, " ");
+  return `<div class="file"><i class="ext" style="background:${EXT[ext] || "#d9b99a"}">${esc(ext.slice(0, 4).toUpperCase())}</i>
+    <div class="nm"><b>${esc(nice)}</b><span>${esc(f.name)} &middot; ${size(f.size)}</span></div>
+    <span class="rt${r === "Start script" ? " s" : ""}">${r}</span></div>`;
+}
+
+/* ---------- system ---------- */
+function pSystem(){
+  const mgr = sys.manager && sys.manager !== "Simulated" ? sys.manager : "";
+  const gamesN = M ? M.games.length : "-", packsN = M ? M.games.reduce((n, g) => n + g.versions.length, 0) : "-";
+  page.innerHTML = topbar() + `
+    <div class="pagehead"><div><h2 class="big">The <em>engine</em> room</h2><p class="lede">Device, catalog and superuser state.</p></div></div>
+    <div class="sys">
+      <div class="panel"><h3>Superuser</h3><div class="rows">
+          <div><span>State</span><b style="color:${rooted ? "var(--sage)" : "var(--honey)"}">${rooted ? "Granted" : "Not granted"}</b></div>
+          <div><span>Manager</span><b>${esc(mgr || "Not found yet")}</b></div>
+          <div><span>Requested UID</span><b>0 (root)</b></div></div>
+        ${rooted ? "" : `<button class="b ember" data-root>${ic.lock}Allow root access</button>`}
+        ${mgr && backend.openManager ? `<button class="b" data-act="manager">Open ${esc(mgr)}</button>` : ""}</div>
+      <div class="panel"><h3>Catalog</h3><div class="rows">
+          <div><span>Source</span><b>${esc(source())}</b></div>
+          <div><span>Games</span><b>${gamesN}</b></div>
+          <div><span>Mod packs</span><b>${packsN}</b></div></div>
+        <button class="b" data-act="reload">${ic.refresh}Reload catalog</button></div>
+      <div class="panel"><h3>Device</h3><div class="rows">
+          <div><span>Device</span><b>${esc(sys.device || "Unknown")}</b></div>
+          <div><span>Android</span><b>${esc(sys.android || "Unknown")}</b></div>
+          <div><span>OS build</span><b>${esc(sys.kernel || "Unknown")}</b></div></div></div>
+      <div class="panel"><h3>${esc(CFG.name)}</h3><div class="rows">
+          <div><span>Version</span><b>v${esc(CFG.version)}</b></div>
+          <div><span>Installed games</span><b>${Object.keys(installed).length}</b></div>
+          <div><span>Catalog repo</span><b>${esc(repoSet ? CFG.repo : "not set")}</b></div></div>
+        <button class="b rose" data-act="reset">Clear installed packs</button></div>
+    </div>`;
+}
+
+/* ---------- superuser sheet ---------- */
 function deniedText(){
   const i = window.__ksRootInfo || {};
-  if (!i.manager) return "Superuser was denied. Packs can't be installed without root.";
+  if (!i.manager) return "Superuser was denied. Packs cannot be installed without root.";
   if (i.manager === "none found") return "No root manager found. Install SukiSU, KernelSU or Magisk first.";
-  if (/Magisk/.test(i.manager)) return "Superuser was denied. Allow " + CFG.name + " in " + i.manager + ", then Launch again.";
-  return i.manager + " has not granted root yet. Open it, switch on " + CFG.name + " under Superuser, then Launch again.";
+  if (/Magisk/.test(i.manager)) return "Superuser was denied. Allow " + CFG.name + " in " + i.manager + ", then try again.";
+  return i.manager + " has not granted root yet. Open it, switch on " + CFG.name + " under Superuser, then try again.";
 }
-
-/* ---------- 2. superuser prompt (stand-in for the root manager's own dialog) ---------- */
-function rootDialog(){
+function rootSheet(startMode){
   return new Promise(res => {
-    const close = ok => { removeEventListener("focus", retryOnReturn); document.removeEventListener("visibilitychange", retryOnReturn); modal.classList.remove("show"); modal.innerHTML = ""; res(ok); };
-    let state = "ask", busy = false;
-    const head = `<div class="hd">${ic.shield}Superuser request</div>`;
-    const app = `<div class="app"><i>${LOGO}</i><div><b>${esc(CFG.name)}</b><span>com.kestrel.loader</span></div></div>`;
-    const show = html => { modal.innerHTML = `<div class="dlg" role="dialog" aria-label="Superuser request">${head}<div class="bd">${app}${html}</div></div>`; modal.classList.add("show"); };
+    let state = startMode === "refused" ? "refused" : "ask", busy = false, done = false;
+    const mgrName = () => { const i = window.__ksRootInfo || {}; return i.manager || (sys.manager && sys.manager !== "Simulated" ? sys.manager : "") || "your root manager"; };
+    const finish = ok => {
+      if (done) return; done = true;
+      removeEventListener("focus", retryOnReturn); document.removeEventListener("visibilitychange", retryOnReturn);
+      closeSheet();
+      if (ok){ rooted = true; render(); }
+      res(ok);
+    };
+    const appRow = `<div class="s-app">${LOGO}<div><b>${esc(CFG.name)}</b><span>com.kestrel.loader</span></div></div>`;
+    const show = (title, body) => sheetShell(`<div class="s-kick">Superuser request</div><h2 class="s-title">${title}</h2>${body}`, "dialog");
     const ask = () => {
       state = "ask";
-      show(`<p><b style="color:var(--c)">${esc(CFG.name)}</b> wants root access to this device. It installs pack files and starts games.</p>
-        <div class="kv"><div><span>Requested UID</span><span>0 (root)</span></div><div><span>Manager</span><span>${esc(sys.manager && sys.manager !== "Simulated" ? sys.manager : "your root manager")}</span></div></div>
-        <div class="ft"><small>You can change this later in your root manager.</small><button class="b" id="dn">Deny</button><button class="b brand" id="ok">${ic.check}Grant</button></div>`);
-      $("dn").onclick = () => close(false); $("ok").onclick = attempt;
+      show(`Let Kestrel<br><em>in?</em>`, `${appRow}
+        <p class="s-p">Kestrel copies pack files into the game and starts its <b>run.sh</b> as root. Without root a pack cannot load.</p>
+        <div class="s-kv"><div><span>Requested UID</span><span>0 (root)</span></div><div><span>Manager</span><span>${esc(mgrName())}</span></div></div>
+        <p class="s-note">You can change this later in your root manager.</p>
+        <div class="s-ft"><span class="grow"></span><button class="pb" id="dn">Not now</button><button class="pb go" id="ok">${ic.check}Allow root</button></div>`);
+      $("dn").onclick = () => finish(false);
+      $("ok").onclick = tryRoot;
     };
-    const attempt = async () => {
-      if (busy) return; busy = true; state = "wait";
-      show(`<p>Asking ${esc(sys.manager && sys.manager !== "Simulated" ? sys.manager : "the root manager")} for root...</p>
-        <div class="ft"><span class="spin"></span><small>If your manager shows its own window, allow it there.</small><button class="b" id="cn">Cancel</button></div>`);
-      $("cn").onclick = () => close(false);
+    const tryRoot = async () => {
+      if (busy || done) return; busy = true; state = "wait";
+      show("Asking<br><em>" + esc(mgrName()) + "</em>", `${appRow}
+        <p class="s-p">If your root manager opens its own window, allow ${esc(CFG.name)} there.</p>
+        <div class="s-ft"><span class="spin"></span><span class="s-note grow" style="margin:0">Waiting for an answer...</span><button class="pb" id="cn">Cancel</button></div>`);
+      $("cn").onclick = () => finish(false);
       let ok = false;
-      try { ok = await backend.requestRoot(); } catch (e) { window.__ksRootInfo = {detail: String(e && e.message || e)}; }
+      try { ok = await backend.requestRoot(); } catch(e){ window.__ksRootInfo = {detail: String(e && e.message || e)}; }
       busy = false;
-      if (!modal.classList.contains("show") || state !== "wait") return;
-      if (ok) return close(true);
+      if (done || state !== "wait") return;
+      if (ok){ finish(true); return; }
       refused();
     };
     const refused = () => {
       state = "refused";
       const i = window.__ksRootInfo || {};
-      show(`<p>${esc(deniedText())}</p>
-        ${i.detail ? `<div class="why" style="text-align:left;margin:12px 0 0">${esc(i.detail)}</div>` : ""}
-        <p style="margin-top:12px;font-size:12px;color:var(--sec)">It checks again by itself when you come back to this app.</p>
-        <div class="ft" style="justify-content:flex-end">
-          ${i.canOpen ? `<button class="b brand" id="om">Open ${esc(i.manager)}</button>` : ""}
-          <button class="b" id="ag">Try again</button><button class="b" id="cl">Close</button></div>`);
+      show("Root is<br><em>off.</em>", `${appRow}
+        <p class="s-p">${esc(deniedText())}</p>
+        ${i.detail ? `<div class="s-why">${esc(i.detail)}</div>` : ""}
+        <p class="s-note">Kestrel checks again by itself when you come back to the app.</p>
+        <div class="s-ft">
+          ${i.canOpen && backend.openManager ? `<button class="pb" id="om">Open ${esc(i.manager || mgrName())}</button>` : ""}
+          <span class="grow"></span><button class="pb" id="cl">Close</button><button class="pb go" id="ag">Try again</button></div>`);
       if ($("om")) $("om").onclick = () => backend.openManager && backend.openManager();
-      $("ag").onclick = attempt; $("cl").onclick = () => close(false);
+      $("ag").onclick = tryRoot; $("cl").onclick = () => finish(false);
     };
-    const retryOnReturn = () => { if (state === "refused" && !document.hidden) attempt(); };
+    const retryOnReturn = () => { if (state === "refused" && !document.hidden && !done) tryRoot(); };
     addEventListener("focus", retryOnReturn); document.addEventListener("visibilitychange", retryOnReturn);
-    ask();
+    if (state === "refused") refused(); else ask();
   });
 }
 
-/* ---------- 3. boot ---------- */
-async function pBoot(){
-  const my = ++gen; rooted = true; route = {name:"boot"}; shell();
-  const hold = +q.get("hold") || 0;
-  const steps = [
-    ["Checking superuser", async () => { await sleep(340); return "uid=0"; }],
-    ["Reading device info", async () => { await sleep(260); return sys.kernel; }],
-    ["Fetching catalog", async () => { setCatalog(await loadManifest()); return source(); }],
-    ["Indexing packs", async () => { await sleep(200); return M.games.length + " games, " + M.games.reduce((n,g) => n + g.versions.length, 0) + " packs"; }],
-    ["Scanning installed packs", async () => { await sleep(240); return M.games.filter(g => installed[g.id]).length + " installed"; }],
-    ["Loading artwork", async () => { await Promise.all(M.games.map(preload)); return "done"; }]
-  ];
-  page.innerHTML = `<div class="mid">
-    <div class="halo fast"><div class="biglogo">${LOGO}</div></div>
-    <h1>Starting up</h1>
-    <div class="pbar"><i id="pb"></i></div>
-    <div class="pmeta"><span id="pl">Warming up</span><b id="pp">0%</b></div>
-    <div class="steps">${steps.map((s,i) => `<div class="step" id="s${i}"><i class="st">${ic.check}</i>${esc(s[0])}<span></span></div>`).join("")}</div></div>`;
-  enter();
-  let p = 0;
-  const setP = v => { p = v; $("pb").style.width = v + "%"; $("pp").textContent = v + "%"; };
-  async function to(v){
-    while (p < v){
-      if (gen !== my) throw new Error("left");
-      if (hold && p >= hold) await new Promise(() => {});
-      setP(p + 1); await sleep(13);
-    }
-  }
-  for (let i = 0; i < steps.length; i++){
-    const el = $("s" + i); el.className = "step run"; $("pl").textContent = steps[i][0];
-    try {
-      const r = await Promise.all([steps[i][1](), to(Math.round(100 * (i + 1) / steps.length))]);
-      if (gen !== my) return;
-      el.className = "step ok"; el.lastElementChild.textContent = r[0] || "";
-    } catch(e){
-      if (gen !== my) return;
-      el.className = "step fail"; el.lastElementChild.textContent = e.message; $("pl").textContent = "Start failed";
-      const b = document.createElement("button"); b.className = "b lg"; b.textContent = "Try again"; b.onclick = pBoot; page.firstElementChild.append(b);
-      return;
-    }
-  }
-  $("pl").textContent = "Ready";
-  await sleep(400);
-  if (gen === my){ booted = true; go("library"); }
-}
-
-/* ---------- 4. library ---------- */
-function pLibrary(){
-  const games = M.games, nInst = games.filter(g => installed[g.id]).length, nUpd = games.filter(hasUpdate).length;
-  const f = game(running) || (job && game(job.id)) || games.find(g => installed[g.id]) || games[0];
-  const fv = f && ver(f), fBusy = f && job && job.id === f.id;
-  const fBtn = !f ? "" : fBusy ? `<button class="b lg" disabled><span class="spin"></span>${esc(job.label)}</button>`
-    : running === f.id ? `<button class="b red lg" data-play="${esc(f.id)}">${ic.stop}Stop</button>`
-    : `<button class="b brand lg" data-play="${esc(f.id)}">${ic.play}${!installed[f.id] ? "Install & Start" : installed[f.id] === fv.version ? "Start" : "Update & Start"}</button>`;
-  page.innerHTML = `<div class="lhead"><h1>Library</h1><span class="n">${games.length} ${games.length === 1 ? "game" : "games"}</span></div>
-    ${f ? `<div class="feat">${backdrop(f)}
-      <div class="tx"><div class="kick"><i></i>${running === f.id ? "Now running" : installed[f.id] ? "Jump back in" : "Featured"}</div>
-        <h2>${esc(f.name)}</h2><p>${esc(f.description || "")}</p>
-        <div class="row">${fBtn}<button class="b ghost" data-game="${esc(f.id)}">Details${ic.chev}</button></div></div>
-      <div class="shot">${art(f)}</div></div>` : ""}
-    <div class="tools">
-      <label class="search">${ic.search}<input id="q" placeholder="Search games..." value="${esc(query)}" spellcheck="false"></label>
-      <div class="seg">${[["all","All",games.length],["installed","Installed",nInst],["updates","Updates",nUpd]].map(t => `<button data-f="${t[0]}" class="${filter === t[0] ? "on" : ""}">${t[1]}<i>${t[2]}</i></button>`).join("")}</div>
-    </div><div class="cards" id="cards"></div>`;
-  const cards = () => {
-    const vis = games.filter(g => (filter === "all" || (filter === "installed" ? installed[g.id] : hasUpdate(g))) && g.name.toLowerCase().includes(query.toLowerCase()));
-    $("cards").innerHTML = vis.length ? vis.map((g, i) => {
-      const v = g.versions[0], busy = job && job.id === g.id;
-      const badge = running === g.id ? '<span class="badge run"><i></i>Running</span>' : hasUpdate(g) ? '<span class="badge upd"><i></i>Update ready</span>' : "";
-      return `<div class="gc" style="--i:${i}" data-game="${esc(g.id)}"><div class="gimg">${art(g)}${badge}
-          <button class="fab${running === g.id ? " stop" : ""}" data-play="${esc(g.id)}" title="${running === g.id ? "Stop" : "Start"}">${busy ? '<span class="spin"></span>' : running === g.id ? ic.stop : ic.play}</button></div>
-        <div class="gname">${esc(g.name)}</div>
-        <div class="gsub"><span>v${esc(v.version)}</span><span>&middot;</span><span>${size(v.size)}</span><span class="r${installed[g.id] ? " in" : ""}">${installed[g.id] ? "Installed" : "Not installed"}</span></div></div>`;
-    }).join("") : `<div class="empty">${games.length ? "No games match." : "No games yet. Add one with tools/add_game.py"}</div>`;
-  };
-  cards();
-  $("q").oninput = e => { query = e.target.value; cards(); };
-}
-
-/* ---------- 5. game page ---------- */
-const EXT = {sh:"#7ee7c7", bin:"#b99cff", so:"#2fd6f0", pak:"#5aa7ff", json:"#ffc857", zip:"#b99cff", dll:"#2fd6f0", apk:"#ff6b81"};
-function pGame(){
-  const g = game(route.id); if (!g) return go("library");
-  const vi = chosen[g.id] || 0, v = g.versions[vi], inst = installed[g.id], ms = mods(v), busy = job && job.id === g.id;
-  const label = !inst ? "Install & Start" : inst === v.version ? "Start" : (vi === 0 ? "Update" : "Switch") + " & Start";
-  const action = busy ? `<div class="prog"><i style="width:${job.pct}%"></i><span><span class="spin"></span>${esc(job.label)}</span></div>`
-    : running === g.id ? `<button class="b red lg" data-play="${esc(g.id)}">${ic.stop}Stop</button>`
-    : !entry(v) ? `<button class="b lg" disabled>${ic.alert}No run.sh in this pack</button>`
-    : `<button class="b brand lg" data-play="${esc(g.id)}">${ic.play}${label}</button>`;
-  page.innerHTML = `<div class="gh">${backdrop(g)}
-      <div class="gicon">${art(g)}</div>
-      <div class="ginfo"><h1>${esc(g.name)}</h1><p>${esc(g.description)}</p>
-        <div class="metas">
-          <span class="mono">${ic.box}${esc(g.package || g.id)}</span>
-          <span>${ic.tag}v${esc(v.version)}${vi === 0 ? " (latest)" : ""}</span>
-          <span>${ic.cal}${esc(v.date || "")}</span>
-          <span>${ic.down}${size(v.size)}</span>
-          ${running === g.id ? `<span class="g">${ic.play}Running</span>` : hasUpdate(g) ? `<span class="o">${ic.up}Update ready</span>` : inst ? `<span class="g">${ic.check}Installed v${esc(inst)}</span>` : ""}
-        </div></div>
-      <div class="gact">${action}<small>${inst ? "Installed: v" + esc(inst) : "Not installed yet"}</small></div>
-    </div>
-    <div class="tabs"><button data-tab="mods" class="${tab === "mods" ? "on" : ""}">Files<i>${ms.length}</i></button><button data-tab="versions" class="${tab === "versions" ? "on" : ""}">Versions<i>${g.versions.length}</i></button></div>
-    ${tab === "mods" ? `<div class="tbl mods"><div class="th"><span></span><span>Name</span><span>File</span><span>Size</span><span>Role</span></div>
-      ${ms.length ? ms.map(f => {
-        const file = base(f.name), ext = file.includes(".") ? file.split(".").pop().toLowerCase() : "bin", r = role(f.name);
-        const nice = file.replace(/\.[^.]+$/, "").replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[_-]+/g, " ");
-        return `<div class="tr"><i class="fi" style="background:${EXT[ext] || "#8fa9bd"}">${esc(ext.slice(0,4).toUpperCase())}</i><b>${esc(nice)}</b><span class="f">${esc(f.name)}</span><span>${size(f.size)}</span><span class="rl${r === "Start script" ? " s" : ""}">${r}</span></div>`;
-      }).join("") : `<div class="tr" style="grid-template-columns:1fr"><span>This pack has no file list. Upload it again to see its files here.</span></div>`}</div>`
-    : `<div class="tbl">${g.versions.map((x,i) => `<div class="vr${i === vi ? " sel" : ""}${i ? " old" : ""}">
-        <div class="vb">${i === 0 ? "R" : "O"}</div>
-        <div class="vm"><div class="t">v${esc(x.version)}${i === 0 ? '<em class="g">Latest</em>' : ""}${inst === x.version ? "<em>Installed</em>" : ""}</div><div class="n">${esc((x.notes || []).join("  /  ") || "No notes")}</div></div>
-        <div class="d">${esc(x.date || "")}<br>${size(x.size)} &middot; ${esc((x.sha256 || "").slice(0,8))}</div>
-        <button class="b sm${i === vi ? " brand" : ""}" data-ver="${i}">${i === vi ? ic.check + "Selected" : "Select"}</button></div>`).join("")}</div>`}`;
-}
-
-/* ---------- 6. settings ---------- */
-function pSettings(){
-  page.innerHTML = `<h1>Settings</h1><div class="set">
-    <div class="box"><h3>Catalog</h3><div class="kv2">
-      <div><span>Source</span><span>${esc(source())}</span></div>
-      <div><span>Games</span><span>${M.games.length}</span></div>
-      <div><span>Mod packs</span><span>${M.games.reduce((n,g) => n + g.versions.length, 0)}</span></div></div>
-      <button class="b" data-act="reload">${ic.up}Reload catalog</button></div>
-    <div class="box"><h3>Device</h3><div class="kv2">
-      <div><span>Device</span><span>${esc(sys.device)}</span></div>
-      <div><span>Android</span><span>${esc(sys.android)}</span></div>
-      <div><span>Kernel</span><span>${esc(sys.kernel)}</span></div>
-      <div><span>Superuser</span><span style="color:${rooted ? "var(--brand)" : "var(--orange)"}">${rooted ? "Granted" : "Not granted"}</span></div></div></div>
-    <div class="box"><h3>${esc(CFG.name)}</h3><div class="kv2">
-      <div><span>Version</span><span>v${esc(CFG.version)}</span></div>
-      <div><span>Installed games</span><span>${Object.keys(installed).length}</span></div>
-      <div><span>Catalog repo</span><span>${esc(repoSet ? CFG.repo : "not set")}</span></div></div>
-      <button class="b red" data-act="reset">Clear installed packs</button></div></div>`;
-}
-
-/* ---------- start / stop ---------- */
-let attempt = 0;
+/* ---------- launch pipeline ---------- */
+let launchSeq = 0;
 const FETCH = ["download", "verify", "extract"];
 async function quietStop(g){ try { await backend.stop(g); } catch(e){} }
+async function ensureRoot(){
+  if (rooted) return true;
+  const ok = await rootSheet();
+  if (ok){ rooted = true; return true; }
+  toast("Root access is off. A pack cannot start without it.");
+  return false;
+}
 async function play(g){
-  if (job) return;
+  if (!g || job) return;
   if (running === g.id){ await quietStop(g); running = null; render(); return; }
-  if (!entry(ver(g))) return;
+  if (!entry(ver(g))){ toast("This pack has no run.sh, so it cannot start."); return; }
+  if (!await ensureRoot()) return;
+  if (route.name !== "game" || route.id !== g.id){ route = {name:"game", id:g.id}; render(); page.scrollTop = 0; reveal(); }
   start(g, ver(g));
 }
 async function cancel(){
   const g = job && game(job.id); if (!g) return;
-  ++attempt; job = null; render();
+  ++launchSeq; job = null; render();
   await quietStop(g);
 }
 function parseError(e){
@@ -372,10 +390,10 @@ function parseError(e){
   return m ? {code:m[1], detail:m[2]} : {code:"", detail:text};
 }
 async function start(g, v){
-  const my = gen, me = ++attempt, stale = () => gen !== my || me !== attempt;
+  const my = gen, me = ++launchSeq, stale = () => gen !== my || me !== launchSeq;
   const all = FETCH.concat(["run", "wait"]);
   let steps = installed[g.id] === v.version ? ["run", "wait"] : all;
-  const labels = {download:"Downloading " + base(v.zip), verify:"Verifying checksum", extract:"Extracting pack", run:"Running " + base(entry(v)) + " as root", wait:"Waiting for " + g.name};
+  const labels = {download:"Downloading " + base(v.zip), verify:"Verifying checksum", extract:"Unpacking the pack", run:"Running " + base(entry(v)) + " as root", wait:"Waiting for " + g.name};
   let fetches = 0, reruns = 0, fetchedAgain = false, note = "";
   if (running && running !== g.id) running = null;
   for (let i = 0; i < steps.length;){
@@ -416,7 +434,7 @@ async function start(g, v){
   installed[g.id] = v.version; save(); running = g.id; job = null; render();
 }
 
-/* ---------- problem popups ---------- */
+/* ---------- problem sheet ---------- */
 function problem(code, kind, detail){
   const i = window.__ksRootInfo || {}, mgr = i.manager && i.manager !== "none found" ? i.manager : sys.manager && sys.manager !== "Simulated" && sys.manager !== "none found" ? sys.manager : "";
   let title, text, btns;
@@ -439,34 +457,35 @@ function problem(code, kind, detail){
     btns = code === "BADPACK" ? [["close", "Close"]] : [["retry", "Try again"], ["close", "Close"]];
   }
   return new Promise(res => {
-    modal.innerHTML = `<div class="dlg" role="alertdialog" aria-label="${esc(title)}"><div class="hd">${ic.alert}${esc(title)}</div><div class="bd">
-      <p style="margin-top:0">${esc(text)}</p>
-      ${detail ? `<div class="why" style="text-align:left;margin:12px 0 0">${esc(detail)}</div>` : ""}
-      <div class="ft" style="justify-content:flex-end;flex-wrap:wrap">${btns.map((b, n) => `<button class="b${n ? "" : " brand"}" data-pick="${b[0]}">${esc(b[1])}</button>`).join("")}</div></div></div>`;
-    modal.classList.add("show");
-    const close = v => { modal.classList.remove("show"); modal.innerHTML = ""; res(v); };
-    modal.querySelectorAll("[data-pick]").forEach(b => b.onclick = async () => {
+    const el = sheetShell(`<div class="s-kick">${code === "STUCK" ? "A small check" : "Heads up"}</div><h2 class="s-title">${esc(title)}</h2>
+      <p class="s-p">${esc(text)}</p>
+      ${detail ? `<div class="s-why">${esc(detail)}</div>` : ""}
+      <div class="s-ft">${btns.map((b, n) => `<button class="pb${n ? "" : " go"}" data-pick="${b[0]}">${esc(b[1])}</button>`).join("")}</div>`, "alertdialog");
+    const close = v => { closeSheet(); res(v); };
+    el.querySelectorAll("[data-pick]").forEach(b => b.onclick = async () => {
       const p = b.dataset.pick;
-      if (p === "manager") return backend.openManager();
+      if (p === "manager"){ if (backend.openManager) backend.openManager(); return; }
+      if (p === "root"){
+        closeSheet();
+        const ok = await rootSheet();
+        if (ok){ rooted = true; render(); }
+        res(ok ? "retry" : "close"); return;
+      }
       close(p);
     });
-    const again = modal.querySelector('[data-pick="root"]');
-    if (again) again.onclick = async () => {
-      modal.classList.remove("show"); modal.innerHTML = "";
-      const ok = await rootDialog();
-      if (ok){ rooted = true; shell(); }
-      res(ok ? "retry" : "close");
-    };
   });
 }
 
 // Back from another app: notice if root was switched off in the meantime.
 let checking = false, lastCheck = 0;
 async function watchRoot(){
-  if (document.hidden || checking || !booted || !rooted || job || modal.classList.contains("show") || !backend.checkRoot || Date.now() - lastCheck < 5000) return;
+  if (document.hidden || checking || !ready || !rooted || job || sheetOpen || !backend.checkRoot || Date.now() - lastCheck < 5000) return;
   checking = true;
   try {
-    if (!await backend.checkRoot() && !job && !modal.classList.contains("show")) await problem("NOROOT", "", "");
+    if (!await backend.checkRoot() && !job && !sheetOpen && rooted){
+      rooted = false; render();
+      toast("Superuser was switched off. Press Launch to ask again.");
+    }
   } catch(e){}
   checking = false; lastCheck = Date.now();
 }
@@ -478,31 +497,47 @@ stage.addEventListener("click", e => {
   let x;
   if ((x = t("[data-play]"))){ e.stopPropagation(); play(game(x.dataset.play)); }
   else if (t("[data-cancel]")) cancel();
-  else if (t("[data-stop]")){ const g = game(running); if (g) play(g); }
   else if ((x = t("[data-game]"))) go("game", x.dataset.game);
   else if ((x = t("[data-go]"))) go(x.dataset.go);
+  else if (t("[data-root]")) rootSheet();
   else if ((x = t("[data-f]"))){ filter = x.dataset.f; render(); }
   else if ((x = t("[data-tab]"))){ tab = x.dataset.tab; render(); }
   else if ((x = t("[data-ver]"))){ chosen[route.id] = +x.dataset.ver; render(); }
   else if ((x = t("[data-act]"))){
-    if (x.dataset.act === "reset"){ installed = {}; running = null; save(); render(); }
-    else loadManifest().then(m => { setCatalog(m); render(); }).catch(() => {});
+    const a = x.dataset.act;
+    if (a === "reset"){ installed = {}; running = null; save(); render(); toast("Installed packs cleared."); }
+    else if (a === "reload"){ loadErr = false; loadManifest().then(m => { setCatalog(m); loadErr = false; render(); toast("Catalog reloaded."); }).catch(() => { loadErr = true; render(); toast("Could not load games.json."); }); }
+    else if (a === "manager"){ if (backend.openManager) backend.openManager(); }
   }
 });
 
 /* ---------- go ---------- */
 (async function(){
   fit();
-  sys = await backend.info();
-  const s = q.get("screen");
-  if (s === "su"){ pWelcome(); $("boot").click(); }
-  else if (s === "denied"){ if (q.get("mgr")) window.__ksRootInfo = {ok:false, manager:"SukiSU Ultra", canOpen:true, detail:"su: Permission denied; /system/bin/su: exit 1"}; pWelcome(true); }
-  else if (s === "boot") pBoot();
-  else if (s === "library" || s === "game"){
-    try {
-      setCatalog(await loadManifest()); rooted = booted = true;
-      if (s === "game" && M.games.length){ const g = M.games[+q.get("sel") || 0]; route = {name:"game", id:g.id}; tab = q.get("tab") || "mods"; render(); if (q.get("start")) play(g); }
-      else go("library");
-    } catch(e){ pBoot(); }
-  } else pWelcome();
+  try { sys = await backend.info(); } catch(e){ sys = {}; }
+  const s = q.get("screen") || "home";
+  if (s === "root" || s === "su" || s === "denied"){
+    try { setCatalog(await loadManifest()); loadErr = false; } catch(e){ loadErr = true; }
+    ready = true;
+    route = {name:"home"}; render();
+    if (s === "denied" || q.get("mgr")) window.__ksRootInfo = {ok:false, manager:"SukiSU Ultra", canOpen:true, detail:"su: Permission denied; /system/bin/su: exit 1"};
+    rootSheet(s === "denied" ? "refused" : "ask");
+    return;
+  }
+  if (s === "game"){
+    try { setCatalog(await loadManifest()); loadErr = false; } catch(e){ loadErr = true; }
+    rooted = q.get("root") !== "0"; ready = true;
+    if (M && M.games.length){
+      const g = M.games[+q.get("sel") || 0] || M.games[0];
+      route = {name:"game", id:g.id}; tab = q.get("tab") === "editions" ? "editions" : "pack";
+      render();
+      if (q.get("start")) start(g, ver(g));
+    } else { route = {name:"home"}; render(); }
+    return;
+  }
+  rooted = q.get("root") !== "0";
+  route = {name:(s === "games" || s === "system") ? s : "home"};
+  render(); ready = true;
+  try { setCatalog(await loadManifest()); loadErr = false; } catch(e){ loadErr = true; toast("Could not load games.json."); }
+  if (route.name !== "game") render();
 })();

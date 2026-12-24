@@ -20,14 +20,15 @@ import webbrowser
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 SHOTS = [  # (file name, page, virtual milliseconds to let it run[, window size])
-    ("1-welcome", "app/index.html?screen=welcome", 2500),
-    ("2-superuser", "app/index.html?screen=su", 2500),
-    ("3-boot", "app/index.html?screen=boot&hold=58", 4500),
-    ("4-library", "app/index.html?screen=library", 5000),
-    ("5-game-mods", "app/index.html?screen=game", 5000),
-    ("6-game-versions", "app/index.html?screen=game&tab=versions", 5000),
-    ("7-installing", "app/index.html?screen=game&start=1&holdjob=1", 5000),
-    ("8-website", "index.html", 5000, "1280,1800"),
+    ("1-home", "app/index.html?screen=home&shot=1", 5000),
+    ("2-games", "app/index.html?screen=games&shot=1", 5000),
+    ("3-game", "app/index.html?screen=game&sel=0&shot=1", 5000),
+    ("4-editions", "app/index.html?screen=game&sel=0&tab=editions&shot=1", 5000),
+    ("5-launching", "app/index.html?screen=game&sel=0&start=1&holdjob=1&shot=1", 5000),
+    ("6-root", "app/index.html?screen=root&shot=1", 5000),
+    ("7-root-refused", "app/index.html?screen=denied&shot=1", 5000),
+    ("8-system", "app/index.html?screen=system&shot=1", 5000),
+    ("9-website", "index.html", 5000, "1280,1900"),
 ]
 
 

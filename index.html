@@ -4,95 +4,105 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kestrel</title>
-<meta name="description" content="Kestrel - a mod deck for rooted Android and Quest headsets.">
+<meta name="description" content="Kestrel - a mod shelf for rooted Android and Quest headsets.">
 <link rel="icon" href="app/icon.png">
 <style>
-:root{--bg:#050d17;--btn:rgba(140,230,255,.07);--line:rgba(140,230,255,.1);--text:#b6cadb;--hi:#eef9ff;--dim:#7b95ab;--brand:#2fd6f0;--brand2:#8ef5ff;--hl:rgba(47,214,240,.14);
-  --glass:linear-gradient(180deg,rgba(140,230,255,.06),rgba(140,230,255,.02));
-  --edge:inset 0 1px 0 rgba(180,240,255,.09),0 0 0 1px rgba(120,210,255,.11);
-  --ui:"Segoe UI Variable Display","Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;
-  --mono:"Cascadia Mono",Consolas,"Roboto Mono","DejaVu Sans Mono",Menlo,monospace}
+:root{--bg:#17100d;--bg2:#110b09;--card:#231914;--line:rgba(244,232,215,.13);--line2:rgba(244,232,215,.25);--text:#d9c6b4;--hi:#fbf1e4;--dim:#a88e7a;
+  --paper:#f4e8d7;--ink:#22150f;--ink-dim:#6d5647;--ember:#ff7b47;--ember2:#ffa66b;--honey:#ffd27a;--sage:#93d9b2;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif","Times New Roman",serif;
+  --ui:"Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;
+  --mono:"Cascadia Mono",Consolas,"Roboto Mono","DejaVu Sans Mono",Menlo,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth}
 body{margin:0;color:var(--text);font:500 15.5px/1.55 var(--ui);background:
-  radial-gradient(58% 52% at 88% -8%,rgba(47,214,240,.17),transparent 70%),
-  radial-gradient(42% 46% at -4% 104%,rgba(112,86,255,.1),transparent 70%),
-  radial-gradient(rgba(140,230,255,.05) 1px,transparent 1.4px) 0 0/24px 24px,
-  #050d17;background-attachment:fixed}
+  radial-gradient(58% 52% at 90% -8%,rgba(255,143,79,.2),transparent 62%),
+  radial-gradient(42% 46% at -4% 104%,rgba(201,156,255,.1),transparent 68%),
+  repeating-linear-gradient(115deg,rgba(255,225,200,.022) 0 1px,transparent 1px 17px),
+  linear-gradient(160deg,#1b120e 0%,#130d0a 55%,#100a08 100%);background-attachment:fixed}
 a{color:inherit;text-decoration:none}
 input{font:inherit;color:inherit;border:0;background:none;outline:0}
-svg.i{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
-.top{position:sticky;top:0;z-index:5;background:rgba(5,13,23,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;gap:6px;height:62px}
-.logo{display:flex;align-items:center;gap:11px;color:var(--hi);font-weight:800;font-size:16px;letter-spacing:.16em;text-transform:uppercase;margin-right:10px}
-.logo img{width:34px;height:34px;border-radius:10px;display:block;box-shadow:0 0 0 1px rgba(160,235,255,.14),0 4px 18px rgba(47,214,240,.3)}
+.top{position:sticky;top:0;z-index:5;background:rgba(18,11,9,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:6px;height:64px}
+.logo{display:flex;align-items:center;gap:11px;color:var(--hi);font:600 23px/1 var(--serif);letter-spacing:.005em;margin-right:12px}
+.logo img{width:36px;height:36px;border-radius:10px;display:block;box-shadow:0 4px 0 rgba(0,0,0,.35),0 0 0 1px rgba(244,232,215,.16)}
 nav .sp{flex:1}
 nav a.l{padding:7px 11px;border-radius:9px;font-weight:600;font-size:14px;color:var(--dim)}
-nav a.l:hover{background:var(--btn);color:var(--hi)}
-.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 15px;border-radius:11px;background:rgba(140,230,255,.08);box-shadow:inset 0 1px 0 rgba(200,245,255,.1),inset 0 0 0 1px rgba(140,230,255,.1);color:var(--hi);font-weight:700;font-size:14.5px;white-space:nowrap;transition:background .15s,filter .15s,transform .1s}
-.b:hover{background:rgba(140,230,255,.14)}
-.b:active{transform:scale(.97)}
-.b.brand{background:linear-gradient(180deg,#a5f7ff,#3ad8f0 52%,#14a8cc);color:#03222c;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(0,60,80,.35),0 6px 22px rgba(47,214,240,.32)}
-.b.brand:hover{filter:brightness(1.07);background:linear-gradient(180deg,#a5f7ff,#3ad8f0 52%,#14a8cc)}
-.b.lg{height:48px;padding:0 22px;border-radius:14px;font-size:16px;font-weight:800;letter-spacing:-.01em}
-.b.sm{height:32px;padding:0 12px;border-radius:9px;font-size:13px}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:center;padding:60px 0 18px}
-.kick{display:inline-flex;align-items:center;gap:8px;height:26px;padding:0 12px;border-radius:99px;background:var(--hl);box-shadow:inset 0 0 0 1px rgba(47,214,240,.3);color:var(--brand2);font:700 10.5px var(--mono);letter-spacing:.18em;text-transform:uppercase}
-.kick i{width:5px;height:5px;border-radius:50%;background:currentColor}
-h1{margin:16px 0 0;color:var(--hi);font-size:clamp(36px,4.6vw,54px);line-height:1.05;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
-h1 span{background:linear-gradient(180deg,#fff 25%,#8defff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a.l:hover{background:rgba(244,232,215,.07);color:var(--hi)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 17px;border-radius:12px;border:1.5px solid var(--line2);color:var(--hi);font-weight:700;font-size:14.5px;white-space:nowrap;
+  transition:transform .14s var(--ease),background .15s,border-color .15s,box-shadow .15s}
+.b:hover{background:rgba(244,232,215,.07);border-color:rgba(244,232,215,.42)}
+.b:active{transform:translateY(2px)}
+.b.ember{background:linear-gradient(180deg,#ff9560,#ff7440 58%,#f05f2c);border-color:#ffb087;color:#250f07;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 5px 0 #8f3c1b,0 14px 28px rgba(255,123,71,.24)}
+.b.ember:hover{filter:brightness(1.06);background:linear-gradient(180deg,#ffa06d,#ff7a47 58%,#f56632)}
+.b.ember:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 0 #8f3c1b}
+.b.lg{height:50px;padding:0 24px;border-radius:14px;font-size:16px}
+.b.sm{height:34px;padding:0 13px;border-radius:10px;font-size:13px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:46px;align-items:center;padding:62px 0 16px}
+.kick{display:inline-flex;align-items:center;gap:8px;font:700 10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--honey)}
+.kick i{width:6px;height:6px;border-radius:50%;background:var(--ember)}
+h1{margin:16px 0 0;color:var(--hi);font:600 clamp(38px,4.6vw,56px)/1.04 var(--serif);letter-spacing:-.012em;text-wrap:balance}
+h1 em{font-style:italic;color:var(--ember2)}
 .hero p{margin:16px 0 0;font-size:16.5px;max-width:46ch;text-wrap:pretty;color:var(--text)}
-.cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
-.shot{display:block;width:100%;border-radius:18px;border:1px solid var(--line);box-shadow:0 0 0 1px rgba(47,214,240,.08),0 26px 60px rgba(0,0,0,.55),0 0 60px rgba(47,214,240,.1)}
-section{padding:56px 0 0}
-h2{margin:0;color:var(--hi);font-size:25px;font-weight:800;letter-spacing:-.02em}
-.steps{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-.stepc{padding:20px;border-radius:18px;background:var(--glass);box-shadow:var(--edge)}
-.stepc i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--hl);color:var(--brand);font-style:normal;font-weight:800;box-shadow:inset 0 0 0 1px rgba(47,214,240,.25)}
-.stepc h3{margin:13px 0 3px;color:var(--hi);font-size:17px;font-weight:800}
+.cta{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.shotwrap{position:relative;justify-self:center;width:min(590px,100%);background:var(--paper);padding:10px 10px 0;border-radius:10px;transform:rotate(1.5deg);
+  box-shadow:12px 14px 0 rgba(0,0,0,.4),0 34px 70px rgba(0,0,0,.5)}
+.shotwrap img{display:block;width:100%;border-radius:5px;border:1px solid rgba(34,21,15,.18)}
+.shotwrap .cap{display:flex;justify-content:space-between;align-items:center;gap:10px;height:42px;padding:0 4px;font:700 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#5f4738}
+section{padding:58px 0 0}
+h2{margin:0;color:var(--hi);font:600 31px/1.1 var(--serif);letter-spacing:-.008em}
+h2 em{font-style:italic;color:var(--ember2)}
+.steps{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.stepc{padding:22px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);box-shadow:7px 7px 0 rgba(0,0,0,.26)}
+.stepc .n{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(180deg,#ff9560,#f05f2c);color:#250f07;font:700 14px var(--mono);box-shadow:2px 3px 0 rgba(0,0,0,.4)}
+.stepc h3{margin:14px 0 4px;color:var(--hi);font:600 21px/1.2 var(--serif)}
 .stepc p{margin:0;font-size:14.5px;color:var(--text)}
-.gtop{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
-.gtop .n{padding:3px 10px;border-radius:99px;background:rgba(140,230,255,.06);box-shadow:inset 0 0 0 1px var(--line);font-size:12.5px;font-weight:700;color:var(--dim)}
+.gtop{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.gtop .n{font:700 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .gtop .n:empty{display:none}
-.search{margin-left:auto;width:min(320px,100%);height:40px;display:flex;align-items:center;gap:10px;padding:0 13px;border-radius:12px;background:rgba(140,230,255,.05);box-shadow:inset 0 0 0 1px var(--line);color:var(--dim);transition:box-shadow .2s}
-.search:focus-within{box-shadow:inset 0 0 0 1px rgba(47,214,240,.6),0 0 0 4px var(--hl);color:var(--hi)}
-.search input{flex:1;min-width:0;color:var(--hi)}
+.search{margin-left:auto;width:min(300px,100%);height:38px;display:flex;align-items:center;gap:9px;padding:0 2px;border-bottom:1.5px solid var(--line2);color:var(--dim);transition:border-color .2s}
+.search:focus-within{border-color:var(--ember);color:var(--honey)}
+.search input{flex:1;min-width:0;color:var(--hi);font-size:14px}
 .search input::placeholder{color:var(--dim)}
-.list{margin-top:16px;display:grid;gap:12px}
-.proj{border-radius:18px;background:var(--glass);box-shadow:var(--edge);padding:15px}
-.prow{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:18px;align-items:center}
-.icon{position:relative;width:92px;height:92px;border-radius:16px;overflow:hidden;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.list{margin-top:18px;display:grid;gap:14px}
+.proj{border-radius:20px;border:1.5px solid var(--line);background:var(--card);padding:18px;box-shadow:8px 8px 0 rgba(0,0,0,.24);transition:border-color .2s}
+.proj:hover{border-color:var(--line2)}
+.prow{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:20px;align-items:center}
+.icon{position:relative;width:96px;height:96px;border-radius:12px;overflow:hidden;background:#140d0a;border:4px solid var(--paper);box-shadow:4px 5px 0 rgba(0,0,0,.4);transform:rotate(-1.6deg)}
 .icon img,.icon .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph{display:grid;place-items:center;font-size:29px;font-weight:800;color:rgba(255,255,255,.92)}
-.proj h3{margin:0;color:var(--hi);font-size:19px;font-weight:800;overflow-wrap:anywhere}
-.proj h3 small{margin-left:8px;color:var(--dim);font:500 12.5px var(--mono)}
-.proj p{margin:2px 0 0;font-size:14.5px}
-.chips{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px}
-.chips span{display:flex;align-items:center;gap:6px;height:25px;padding:0 10px;border-radius:99px;background:rgba(140,230,255,.055);box-shadow:inset 0 0 0 1px rgba(140,230,255,.06);font-size:12px;font-weight:600;color:var(--text)}
-.chips .g{color:var(--brand2);background:var(--hl);box-shadow:inset 0 0 0 1px rgba(47,214,240,.25)}
-.side{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:176px}
-details{margin-top:12px;border-top:1px solid var(--line);padding-top:9px}
-summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--dim);list-style:none;display:flex;align-items:center;gap:8px}
+.ph{display:grid;place-items:center;font:700 29px var(--serif);color:rgba(255,255,255,.92)}
+.proj h3{margin:0;color:var(--hi);font:600 24px/1.15 var(--serif);overflow-wrap:anywhere}
+.proj h3 small{margin-left:9px;color:var(--dim);font:700 10.5px var(--mono);letter-spacing:.06em}
+.proj p{margin:4px 0 0;font-size:14.5px;color:var(--text)}
+.chips{margin-top:11px;display:flex;flex-wrap:wrap;gap:7px}
+.chips span{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:1.3px dashed var(--line2);border-radius:8px;font:700 10.5px var(--mono);letter-spacing:.05em;color:var(--text);white-space:nowrap}
+.chips .g{color:var(--honey);border-color:rgba(255,210,122,.45)}
+.side{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:178px}
+details{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+summary{cursor:pointer;font:700 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);list-style:none;display:flex;align-items:center;gap:8px}
 summary::-webkit-details-marker{display:none}
 summary::before{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
 details[open] summary::before{transform:rotate(45deg)}
-summary:hover{color:var(--hi)}
-.vr{display:flex;align-items:center;gap:13px;margin-top:9px;padding:11px 13px;border-radius:13px;background:rgba(140,230,255,.035);box-shadow:inset 0 0 0 1px rgba(140,230,255,.05)}
-.vb{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--hl);color:var(--brand);font-weight:800;flex:none;box-shadow:inset 0 0 0 1px rgba(47,214,240,.25)}
-.vr.old .vb{background:var(--btn);color:var(--dim);box-shadow:none}
+summary:hover{color:var(--honey)}
+.vr{display:flex;align-items:center;gap:14px;margin-top:10px;padding:11px 13px;border-radius:14px;border:1.5px solid var(--line);border-left:4px solid var(--ember);background:rgba(244,232,215,.03)}
+.vr.old{border-left-color:transparent}
+.vb{width:44px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(255,123,71,.16);color:var(--honey);font:700 10.5px var(--mono);flex:none;border:1.5px solid rgba(255,210,122,.35)}
+.vr.old .vb{background:transparent;color:var(--dim);border-color:var(--line)}
 .vm{flex:1;min-width:0}
-.vm b{color:var(--hi);font-weight:800}
-.vm div{font-size:13px}
-.vm .sha{color:var(--dim);font:11px var(--mono);overflow-wrap:anywhere}
-.vr .d{font:12px var(--mono);color:var(--dim);text-align:right;white-space:nowrap}
+.vm b{color:var(--hi);font:600 18px var(--serif)}
+.vm div{font-size:13px;color:var(--text)}
+.vm .sha{color:var(--dim);font:10.5px var(--mono);overflow-wrap:anywhere}
+.vr .d{font:11px var(--mono);color:var(--dim);text-align:right;white-space:nowrap}
 .empty{padding:34px 0;text-align:center;color:var(--dim);font-weight:600}
-#appbox .empty{display:grid;gap:3px;justify-items:center;padding:24px 20px;border-radius:18px;background:var(--glass);box-shadow:var(--edge);font-weight:500}
-#appbox .empty b{color:var(--hi);font-weight:700;font-size:15.5px}
+#appbox .empty{display:grid;gap:4px;justify-items:center;padding:26px 20px;border-radius:18px;border:1.5px dashed var(--line2);font-weight:500}
+#appbox .empty b{color:var(--hi);font-weight:600;font-size:20px;font-family:var(--serif)}
 #appbox .empty span{font-size:14px}
-footer{margin-top:64px;background:rgba(10,23,38,.7);border-top:1px solid var(--line)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-top:20px;padding-bottom:24px;font-size:13.5px;color:var(--dim)}
-@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:40px}.prow{grid-template-columns:72px minmax(0,1fr)}.icon{width:72px;height:72px}.side{grid-column:1/-1}.vr{flex-wrap:wrap}}
+footer{margin-top:66px;border-top:1px solid var(--line);background:rgba(14,9,7,.6)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-top:22px;padding-bottom:26px;font:600 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+@media (max-width:880px){.hero{grid-template-columns:1fr;padding-top:42px}.prow{grid-template-columns:74px minmax(0,1fr)}.icon{width:74px;height:74px}.side{grid-column:1/-1}.vr{flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -107,19 +117,22 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
   <header class="hero">
     <div>
       <div class="kick"><i></i><span id="kick"></span></div>
-      <h1>Every mod for your games, <span>one tap away.</span></h1>
+      <h1>Every mod for your games, <em>one shelf away.</em></h1>
       <p id="lead"></p>
-      <div class="cta" id="cta"><a class="b lg" href="#games">Browse games</a></div>
+      <div class="cta" id="cta"><a class="b" href="#games">Browse games</a></div>
     </div>
-    <img class="shot" src="screenshots/4-library.png" alt="The Kestrel library screen" onerror="this.remove()">
+    <div class="shotwrap">
+      <img src="screenshots/1-home.png" alt="The Kestrel shelf screen" onerror="this.remove()">
+      <div class="cap"><span>Kestrel 2.0 - the shelf</span><span>1280 x 720</span></div>
+    </div>
   </header>
 
   <section id="how">
-    <h2>How it works</h2>
+    <h2>No setup screens. <em>Just the shelf.</em></h2>
     <div class="steps">
-      <div class="stepc"><i>1</i><h3>Launch</h3><p>Open Kestrel and press one button. No cables, no PC.</p></div>
-      <div class="stepc"><i>2</i><h3>Grant superuser</h3><p>Your root manager asks once. Root is used to install mod files.</p></div>
-      <div class="stepc"><i>3</i><h3>Start</h3><p>Pick a game. Its mod pack is downloaded, checksum-verified and started as root.</p></div>
+      <div class="stepc"><span class="n">1</span><h3>Open Kestrel</h3><p>It lands straight on your shelf with every game in the catalog. No welcome gate, no boot countdown.</p></div>
+      <div class="stepc"><span class="n">2</span><h3>Open a game</h3><p>See the pack files inside, pick an edition, and check what is installed.</p></div>
+      <div class="stepc"><span class="n">3</span><h3>Press Launch</h3><p>Kestrel asks for root once, then downloads the pack, checks its sha256, unpacks it and starts run.sh.</p></div>
     </div>
   </section>
 
@@ -129,8 +142,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
   </section>
 
   <section id="games">
-    <div class="gtop"><h2>Games</h2><span class="n" id="count"></span>
-      <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Search games..." spellcheck="false"></label></div>
+    <div class="gtop"><h2>The <em>games</em></h2><span class="n" id="count"></span>
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Find a game" spellcheck="false"></label></div>
     <div class="list" id="list"><div class="empty">Loading catalog...</div></div>
   </section>
 </div>
@@ -139,7 +152,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
 <script src="app/config.js"></script>
 <script>
 "use strict";
-const CFG = Object.assign({name:"Kestrel",tagline:"Mod deck",version:"1.0.0",repo:"",branch:"main"}, window.KESTREL_CONFIG||{});
+const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.0.0",repo:"",branch:"main"}, window.KESTREL_CONFIG||{});
 // On GitHub Pages the repository is read from the address, so no setup is needed there.
 const pages = location.hostname.match(/^([^.]+)\.github\.io$/);
 const detected = pages ? pages[1] + "/" + (location.pathname.split("/")[1] || pages[0]) : "";
@@ -150,10 +163,10 @@ const link = (cls, text, href, dl) => { const a = el("a", cls, text); a.href = h
 const size = n => n == null ? "" : n >= 1048576 ? (n/1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n/1024)) + " KB";
 const modCount = v => (v.files || []).filter(f => !/\.(c|cc|cpp|h|hpp|txt|md|mk|cmake|gradle)$|(^|\/)(build\.sh|license|notice[^\/]*)$/i.test(f.name)).length;
 
-document.title = CFG.name + " - mods catalog";
+document.title = CFG.name + " - " + CFG.tagline.toLowerCase();
 $("brand").textContent = CFG.name;
 $("kick").textContent = CFG.tagline + "  \u00b7  v" + CFG.version;
-$("lead").textContent = CFG.name + " installs game mods straight from this catalog. Every game and every mod version is tracked in one GitHub repository, so you can always update or roll back.";
+$("lead").textContent = CFG.name + " is a mod shelf for rooted Android and Quest headsets. It opens on the games, shows what is inside every pack, and starts them with one Launch button. Every game and edition lives in this repository, so you can always update or roll back.";
 $("foot-left").textContent = CFG.name + " v" + CFG.version;
 if (repo){
   $("navlinks").append(link("b", "GitHub", "https://github.com/" + repo));
@@ -161,7 +174,7 @@ if (repo){
 let dlBtn = null;
 function setDownload(ver, href){
   if (!dlBtn){
-    dlBtn = link("b brand lg", "", href, true);
+    dlBtn = link("b ember lg", "", href, true);
     $("cta").prepend(dlBtn);
   }
   dlBtn.href = href;
@@ -172,7 +185,7 @@ function icon(g){
   const box = el("div", "icon");
   let h = 0; for (const c of g.id) h = (h * 31 + c.charCodeAt(0)) % 360;
   const ph = el("div", "ph", g.name.split(/\s+/).map(w => w[0]).join("").slice(0,2).toUpperCase());
-  ph.style.background = "linear-gradient(135deg,hsl(" + h + ",50%,30%),hsl(" + (h + 50) % 360 + ",55%,12%))";
+  ph.style.background = "linear-gradient(135deg,hsl(" + h + ",48%,34%),hsl(" + (h + 48) % 360 + ",52%,13%))";
   box.append(ph);
   if (g.cover){ const img = el("img"); img.alt = ""; img.loading = "lazy"; img.onerror = () => img.remove(); img.src = g.cover; box.append(img); }
   return box;
@@ -183,15 +196,15 @@ function project(g){
   const chips = el("div", "chips");
   chips.append(el("span", "g", "v" + latest.version), el("span", "", modCount(latest) + " files"), el("span", "", size(latest.size)), el("span", "", "Updated " + (latest.date || "")));
   mid.append(h, el("p", "", g.description || ""), chips);
-  side.append(link("b brand", "Download mods", latest.zip, true));
+  side.append(link("b ember", "Download mods", latest.zip, true));
   row.append(icon(g), mid, side);
   const hist = el("details");
-  hist.append(el("summary", "", "Version history (" + g.versions.length + ")"));
+  hist.append(el("summary", "", "Edition history (" + g.versions.length + ")"));
   g.versions.forEach((v, i) => {
     const r = el("div", "vr" + (i ? " old" : "")), m = el("div", "vm");
     m.append(el("b", "", "v" + v.version + (i === 0 ? "  -  latest" : "")), el("div", "", (v.notes || []).join("  /  ") || "No notes"));
     if (v.sha256) m.append(el("div", "sha", "sha256 " + v.sha256));
-    r.append(el("div", "vb", i === 0 ? "R" : "O"), m, el("div", "d", [v.date, size(v.size)].filter(Boolean).join("  ")), link("b sm", "Download", v.zip, true));
+    r.append(el("div", "vb", "v" + v.version), m, el("div", "d", [v.date, size(v.size)].filter(Boolean).join("  ")), link("b sm", "Download", v.zip, true));
     hist.append(r);
   });
   p.append(row, hist);
@@ -204,7 +217,7 @@ function appCard(app){
   const chips = el("div", "chips");
   chips.append(el("span", "g", "v" + latest.version), el("span", "", size(latest.size)), el("span", "", "Updated " + (latest.date || "")));
   mid.append(h, el("p", "", (latest.notes || []).join("  /  ") || "Install this on the headset and sideload it."), chips);
-  side.append(link("b brand", "Download v" + latest.version, latest.apk, true));
+  side.append(link("b ember", "Download v" + latest.version, latest.apk, true));
   row.append(box, mid, side);
   const hist = el("details");
   hist.append(el("summary", "", "Version history (" + app.versions.length + ")"));
@@ -212,7 +225,7 @@ function appCard(app){
     const r = el("div", "vr" + (i ? " old" : "")), m = el("div", "vm");
     m.append(el("b", "", "v" + v.version + (i === 0 ? "  -  latest" : "")), el("div", "", (v.notes || []).join("  /  ") || "No notes"));
     if (v.sha256) m.append(el("div", "sha", "sha256 " + v.sha256));
-    r.append(el("div", "vb", i === 0 ? "R" : "O"), m, el("div", "d", [v.date, size(v.size)].filter(Boolean).join("  ")), link("b sm", "Download", v.apk, true));
+    r.append(el("div", "vb", "v" + v.version), m, el("div", "d", [v.date, size(v.size)].filter(Boolean).join("  ")), link("b sm", "Download", v.apk, true));
     hist.append(r);
   });
   p.append(row, hist);
@@ -234,7 +247,7 @@ function renderApp(app){
 
 fetch("games.json", {cache:"no-store"}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(m => {
   const games = (m.games || []).filter(g => g.versions && g.versions.length), list = $("list");
-  $("count").textContent = games.length + " games  -  " + games.reduce((n,g) => n + g.versions.length, 0) + " mod packs";
+  $("count").textContent = games.length + " games  \u00b7  " + games.reduce((n,g) => n + g.versions.length, 0) + " mod packs";
   const draw = () => {
     const s = $("q").value.toLowerCase(), vis = games.filter(g => g.name.toLowerCase().includes(s));
     list.textContent = "";
