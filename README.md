@@ -21,16 +21,17 @@ Kestrel 2.0 is a full look-and-flow remake. It does not use the old launcher lay
 
 ## Repository and setup
 
-This repository is live at https://github.com/CKestral/Kestral (branch `main`). It holds the complete Kestrel 2.0 files: the launcher UI (`app/`), the website (`index.html`), the catalog (`games.json`, `games/`), the Android project (`android/`), the upload worker (`worker/`), the GitHub Actions build and the screenshots.
+This repository is live at https://github.com/ItsThatDevMain/Kestral (branch `main`). It holds the complete Kestrel 2.0 files: the launcher UI (`app/`), the website (`index.html`), the catalog (`games.json`, `games/`), the Android project (`android/`), the upload worker (`worker/`), the GitHub Actions build and the screenshots.
 
-- `app/config.js` points at `CKestral/Kestral`, so the app and the local preview read the catalog from `https://raw.githubusercontent.com/CKestral/Kestral/main/games.json`.
+- `app/config.js` points at `ItsThatDevMain/Kestral`, so the app and the local preview read the catalog from `https://raw.githubusercontent.com/ItsThatDevMain/Kestral/main/games.json`.
 - Do not rename `games.json` or move files in `games/`. The launcher reads them, and `tools/add_game.py` and the upload page write to them.
-- `worker/wrangler.toml` also points at `CKestral/Kestral`.
+- `worker/wrangler.toml` also points at `ItsThatDevMain/Kestral`.
 
 Done on GitHub:
 
-- **GitHub Pages is on.** The website is live at https://ckestral.github.io/Kestral/ and reads the catalog from `games.json` in this repository.
-- **The app is a paid download.** The website sells Kestrel for a one-time $5 with Cash App (`https://cash.app/$xlyons2005/5`); see "Price: $5 (Cash App)" below. `games.json` no longer holds an APK link, and the public `kestrel-2.0.0.apk` asset was removed from release `app-v2.0.0`, together with the old build artifacts on GitHub Actions. The APK (SHA-256 `8f0c09f9d50f378d30eca4fcfc665043ceda9c8404bfa4a4ac0cd0ef89ed91e9`, 235,245 bytes) is sent to the buyer by email after payment. The only copy is `../kestrelapk/apk/kestrel.apk` on this PC, so keep it safe.
+- **GitHub Pages is on.** The website is live at https://itsthatdevmain.github.io/Kestral/ and reads the catalog from `games.json` in this repository.
+- **New home.** The repository moved to `ItsThatDevMain/Kestral` after GitHub disabled the old account. `ItsThatDevMain/Kestral` is the only catalog and download source now.
+- **The app is a paid download.** The website sells Kestrel for a one-time $5 with Cash App (`https://cash.app/$xlyons2005/5`); see "Price: $5 (Cash App)" below. `games.json` holds no APK link, and this repository has no app release or build artifact with the APK. The APK (SHA-256 `edf7c438a09a8b46ccbeee58f672ac20555a8f9a58c4be8b7dac99e62f2efddc`, 235,245 bytes, rebuilt to read this repository) is sent to the buyer by email after payment. The only copy is `../kestrelapk/apk/kestrel.apk` on this PC, so keep it safe.
 - **All mod zips live here.** Every game version in `games.json` points at a release in this repository: `gorilla-tag-v1.0.3`, `gorilla-tag-v1.0.1`, `gorilla-tag-v1.0.0`, `lethal-ape-v1.0.0`, `animal-company-v1.0.4`, `animal-company-v1.0.3`, `animal-company-v1.0.2`. The catalog no longer links to any other repository.
 
 Still to do once (optional):
@@ -39,15 +40,15 @@ Still to do once (optional):
 
 To ship a new app build: bump the version in `android/app/build.gradle`, `app/config.js`, `../kestrelapk/src/assets/app/config.js` and `../kestrelapk/src/AndroidManifest.xml` (`versionName` and `versionCode`), rebuild with `bash kestrelapk/build.sh`, then add the new version to `games.json` under `app` (version, date, size, sha256, notes, and no `apk` link) and push. GitHub Actions still compiles the app on each push to check the build, but it uploads nothing (no artifact, no release asset), so the APK stays paid.
 
-The built APK on this PC is `../kestrelapk/apk/kestrel.apk`. The folder `../kestrelapk/` holds the APK build: Java sources, `build.sh`, its own `config.js` and the keystore. Git ignores `*.apk`, so the APK is not in this repository. It is not on the GitHub Release either: the release asset was removed, and buyers get the APK by email after they pay. Keep a backup of this file.
+The built APK on this PC is `../kestrelapk/apk/kestrel.apk`. The folder `../kestrelapk/` holds the APK build: Java sources, `build.sh`, its own `config.js` and the keystore. Git ignores `*.apk`, so the APK is not in this repository. It is not on GitHub either: there is no app release, and buyers get the APK by email after they pay. Keep a backup of this file.
 
-The APK reads the catalog repo from `../kestrelapk/src/assets/app/config.js` (currently `CKestral/Kestral`). To change it, edit that file and run `bash kestrelapk/build.sh`. Editing `app/config.js` in this repository changes the website and the local preview, not the APK.
+The APK reads the catalog repo from `../kestrelapk/src/assets/app/config.js` (currently `ItsThatDevMain/Kestral`). To change it, edit that file and run `bash kestrelapk/build.sh`. Editing `app/config.js` in this repository changes the website and the local preview, not the APK.
 
-GitHub Pages serves `index.html` and `app/` from the repository root, and the app reads `games.json` from `raw.githubusercontent.com/CKestral/Kestral/main`.
+GitHub Pages serves `index.html` and `app/` from the repository root, and the app reads `games.json` from `raw.githubusercontent.com/ItsThatDevMain/Kestral/main`.
 
 ## Mod packs in this repository
 
-All seven mod packs are release assets in this repository, and `games.json` links only to `CKestral/Kestral`:
+All seven mod packs are release assets in this repository, and `games.json` links only to `ItsThatDevMain/Kestral`:
 
 | Release tag | Asset | Pack |
 | --- | --- | --- |
@@ -71,7 +72,7 @@ cashUrl: ""
 
 - `cashApp` is the Cash App $cashtag that gets the money (with or without the `$`). The site builds the pay link `https://cash.app/$xlyons2005/5`, which opens Cash App with $5 filled in. If `cashApp` and `cashUrl` are both empty, the site shows "Cash App checkout is not set up yet." and no pay button.
 - `cashUrl` is optional. If you make a Cash App payment link (Cash App > **$** > type 5 > **Request** > **Share link**), paste the full `https://cash.app/...` link here and the site uses it as-is. That link also fills in the note, and people without a Cash App account can pay it with Apple Pay or Google Pay.
-- With a pay link set, the hero button reads "Buy Kestrel - $5", the app card shows "Buy v2.0.0 - $5" and a "One-time $5" ticket, and the version history shows "Buy". The page has no APK download link. `https://ckestral.github.io/Kestral/?bought=1#app` shows a thank-you note.
+- With a pay link set, the hero button reads "Buy Kestrel - $5", the app card shows "Buy v2.0.0 - $5" and a "One-time $5" ticket, and the version history shows "Buy". The page has no APK download link. `https://itsthatdevmain.github.io/Kestral/?bought=1#app` shows a thank-you note.
 
 How a buyer gets the APK:
 
@@ -79,7 +80,7 @@ How a buyer gets the APK:
 2. You see the $5 payment in your Cash App activity.
 3. You email `../kestrelapk/apk/kestrel.apk` to that address.
 
-Cash App has no shop or file delivery, and a static site cannot check payments, so delivery is by hand. That is why the public APK was removed from `games.json` (no `apk` field) and from release `app-v2.0.0` (no assets). The old APK build artifacts on GitHub Actions were deleted too, and the workflow no longer uploads the APK.
+Cash App has no shop or file delivery, and a static site cannot check payments, so delivery is by hand. That is why `games.json` holds no `apk` field and this repository has no app release or build artifact with the APK: the workflow only checks the build.
 
 Notes:
 
@@ -87,7 +88,6 @@ Notes:
 - Use a Cash App for Business account (free to create in Cash App). Cash App's terms say personal accounts are for non-commercial payments. Business payments have a processing fee (about 2.6% + $0.15 per payment). Cash App is US only.
 - The upload page's **App update** tab is off in `worker/worker.js` for this reason: it would put the APK back in a public release and add an `apk` link to `games.json`.
 - A Cash App payment is final once sent. Check the payment in your Cash App activity before you send the APK.
-- The `app-v2.0.0` release tag stays on GitHub with a note that points to the website; it has no files.
 
 ## See it
 
@@ -99,7 +99,7 @@ python preview.py --shots    # save a PNG of every screen into screenshots/
 
 Only Python 3 and Edge or Chrome are needed.
 
-The screenshots in `screenshots/` were made with `python preview.py --shots`; the catalog tile shows `github.com/CKestral/Kestral`. The preview uses `?shot=1`, which turns off the entrance animations so the pictures are the same every time. The website screenshot (`9-website.png`) shows the Cash App buy button from `app/config.js`; run `python preview.py --shots` again after you change the price or the Cash App link.
+The screenshots in `screenshots/` were made with `python preview.py --shots`; the catalog tile shows `github.com/ItsThatDevMain/Kestral`. The preview uses `?shot=1`, which turns off the entrance animations so the pictures are the same every time. The website screenshot (`9-website.png`) shows the Cash App buy button from `app/config.js`; run `python preview.py --shots` again after you change the price or the Cash App link.
 
 Flow: **Open** -> shelf -> pick a game -> **Launch** -> root side sheet -> install and run.
 In the preview the root sheet is a stand-in for your root manager's own dialog.
@@ -145,7 +145,7 @@ The website shows a change about a minute later, and the launcher within about f
 
 One-time setup (free Cloudflare account needed):
 
-1. `cd worker` then `npx wrangler deploy`. It prints your upload address. `wrangler.toml` already points at `CKestral/Kestral`.
+1. `cd worker` then `npx wrangler deploy`. It prints your upload address. `wrangler.toml` already points at `ItsThatDevMain/Kestral`.
 2. Open that address. It shows the IP you are visiting from.
 3. `npx wrangler secret put ALLOWED_IPS` and paste that IP.
 4. On GitHub: Settings > Developer settings > Fine-grained tokens. Create one for this repository only with **Contents: Read and write**.
@@ -159,10 +159,9 @@ Note on app updates: for one APK to install over another on the device, both mus
 
 ## Where it lives
 
-- Repository: https://github.com/CKestral/Kestral
-- Website: https://ckestral.github.io/Kestral/
-- App release: https://github.com/CKestral/Kestral/releases/tag/app-v2.0.0
-- Mod releases: https://github.com/CKestral/Kestral/releases
+- Repository: https://github.com/ItsThatDevMain/Kestral
+- Website: https://itsthatdevmain.github.io/Kestral/
+- Mod releases: https://github.com/ItsThatDevMain/Kestral/releases
 - App build folder on this PC: `../kestrelapk/` (not in git)
 
 ## The Android app

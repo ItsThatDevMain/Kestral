@@ -4,7 +4,7 @@ compatibility_date = "2025-01-01"
 workers_dev = true
 
 [vars]
-REPO = "CKestral/Kestral"   # owner/name of the GitHub repository
+REPO = "ItsThatDevMain/Kestral"   # owner/name of the GitHub repository
 BRANCH = "main"
 
 # Secrets are NOT written here. Set them once with:

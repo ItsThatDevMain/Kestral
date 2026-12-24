@@ -11,7 +11,7 @@
         {
           "version": "1.0.3",
           "date": "2026-12-23",
-          "zip": "https://github.com/CKestral/Kestral/releases/download/gorilla-tag-v1.0.3/mods-1.0.3.zip",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gorilla-tag-v1.0.3/mods-1.0.3.zip",
           "size": 25291874,
           "sha256": "db0766c15d331e7c52aae2b81a05e5c3110a0aaf949dfd390d01b9d973b438e3",
           "entry": "run.sh",
@@ -185,7 +185,7 @@
         {
           "version": "1.0.1",
           "date": "2026-12-23",
-          "zip": "https://github.com/CKestral/Kestral/releases/download/gorilla-tag-v1.0.1/mods-1.0.1.zip",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gorilla-tag-v1.0.1/mods-1.0.1.zip",
           "size": 25285291,
           "sha256": "13c6fb75f55ac56bc9067b249378962ca7a97886a3eca1c2f6a32d6a35ad7fff",
           "entry": "run.sh",
@@ -356,7 +356,7 @@
         {
           "version": "1.0.0",
           "date": "2026-12-21",
-          "zip": "https://github.com/CKestral/Kestral/releases/download/gorilla-tag-v1.0.0/mods-1.0.0.zip",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gorilla-tag-v1.0.0/mods-1.0.0.zip",
           "size": 25041695,
           "sha256": "69e51797dd1c78c38a3c68cd9550bd61693208358b2222f90dc02de836b76f8e",
           "entry": "ii-menu-quest-tag-android/ii-menu-quest-tag-android/run.sh",
@@ -444,9 +444,9 @@
         {
           "version": "1.0.0",
           "date": "2026-12-22",
-          "zip": "https://github.com/CKestral/Kestral/releases/download/lethal-ape-v1.0.0/mods-1.0.0.zip",
-          "size": 2266052,
-          "sha256": "249ed3a5e6ebcf9918066e23a950c90b53004d1b88b1393f84157338e64a2619",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/lethal-ape-v1.0.0/mods-1.0.0.zip",
+          "size": 2264270,
+          "sha256": "7845e9ba710ae42a49114c5419fb653e67c1d98d27e71737454dfe127ef48c35",
           "entry": "LethalApeRootMenu/run.sh",
           "notes": [
             "menu"
@@ -558,9 +558,9 @@
         {
           "version": "1.0.4",
           "date": "2026-12-23",
-          "zip": "https://github.com/CKestral/Kestral/releases/download/animal-company-v1.0.4/mods-1.0.4.zip",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.4/mods-1.0.4.zip",
           "size": 71566310,
-          "sha256": "98779dbdb4ab6f2c0c9ad30f90b1e47f9eb5e851f085a979110a82d318c57594",
+          "sha256": "7779c44c041be9b3427b9b4aec4a269fa05255238d6ee032f02c85a350262fe4",
           "entry": "Bu1qRootMenu/run.sh",
           "notes": [
             "bu1q root pack: run.sh + bu1q_injector + libbu1q.so, same layout as LethalApeRootMenu",
@@ -588,9 +588,9 @@
         {
           "version": "1.0.3",
           "date": "2026-12-22",
-          "zip": "https://github.com/CKestral/Kestral/releases/download/animal-company-v1.0.3/mods-1.0.3.zip",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.3/mods-1.0.3.zip",
           "size": 54369283,
-          "sha256": "4c7a686ee34201b5ce8e44edb4898dd771b298449aa5d724dbf5f83b239c02bd",
+          "sha256": "07355c6896e9324ebd33e56e92c0c3b376fffe9f54abccd91a7f0aea08444e7c",
           "entry": "Bu1qRootMenu/run.sh",
           "notes": [
             "bu1q root pack: run.sh + bu1q_injector + libbu1q.so, same layout as LethalApeRootMenu",
@@ -618,9 +618,9 @@
         {
           "version": "1.0.2",
           "date": "2026-12-22",
-          "zip": "https://github.com/CKestral/Kestral/releases/download/animal-company-v1.0.2/mods-1.0.2.zip",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.2/mods-1.0.2.zip",
           "size": 54096782,
-          "sha256": "734590b1b2d821b68749d5b1f2bdb00680a178d6c11b9e1fe2b64df3908fc6a1",
+          "sha256": "c2db8180cc49fc28a52b60850b9c387d7a2864b75b0243a6fb365f6755630439",
           "entry": "Bu1qRootMenu/run.sh",
           "notes": [
             "bu1q root pack: run.sh + bu1q_injector + libbu1q.so, same layout as LethalApeRootMenu",
@@ -654,11 +654,11 @@
         "version": "2.0.0",
         "date": "2026-12-24",
         "size": 235245,
-        "sha256": "8f0c09f9d50f378d30eca4fcfc665043ceda9c8404bfa4a4ac0cd0ef89ed91e9",
+        "sha256": "edf7c438a09a8b46ccbeee58f672ac20555a8f9a58c4be8b7dac99e62f2efddc",
         "notes": [
           "New shelf-first look and flow: paper-and-ember theme, bottom dock, no welcome or boot screen.",
           "Root is asked only when you press Launch.",
-          "Catalog now reads CKestral/Kestral."
+          "Catalog now reads ItsThatDevMain/Kestral."
         ]
       }
     ]
