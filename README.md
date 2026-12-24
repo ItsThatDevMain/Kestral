@@ -19,42 +19,25 @@ Kestrel 2.0 is a full look-and-flow remake. It does not use the Kernel Launcher 
 - **Same bridge and pack protocol:** the page still talks to `window.KestrelNative` (`info`, `requestRoot`, `openManager`, `checkRoot`, `task`, `stop`) and packs still report with `armed` / `starting` / `injection` then `injection ok` / `injected`. Existing packs keep working.
 - **Same package:** `com.kestrel.loader`, version 2.0.0 (versionCode 2).
 
-## What to send to GitHub
+## Repository and setup
 
-Upload or replace these files in the repository, at the same paths:
+This repository is live at https://github.com/CKestral/Kestral (branch `main`). It holds the complete Kestrel 2.0 files: the launcher UI (`app/`), the website (`index.html`), the catalog (`games.json`, `games/`), the Android project (`android/`), the upload worker (`worker/`), the GitHub Actions build and the screenshots.
 
-| Path | Why |
-| --- | --- |
-| `app/index.html`, `app/styles.css`, `app/app.js` | The new launcher UI and flow. The APK shows these files; the preview and website use them too. |
-| `app/config.js` | Tagline "Mod shelf", version 2.0.0. Put your GitHub user name in `repo`. |
-| `app/icon.png` | New icon used by the UI and the website. |
-| `index.html` | New catalog website look. Its hero picture is `screenshots/1-home.png`. |
-| `screenshots/1-home.png`, `2-games.png`, `3-game.png`, `4-editions.png`, `5-launching.png`, `6-root.png`, `7-root-refused.png`, `8-system.png`, `9-website.png`, `10-upload.png` | New screenshots. Delete the old `1-welcome.png` ... `9-upload.png` names. |
-| `preview.py` | New preview screen list (`python preview.py --shots`). |
-| `README.md` | This file. |
-| `worker/worker.js` | Upload page restyled to the warm theme. After uploading, run `cd worker && npx wrangler deploy` so the live worker gets it. |
-| `android/app/build.gradle` | `versionCode 2`, `versionName '2.0.0'`. |
-| `android/app/src/main/res/drawable/ic_bg.xml` and `android/app/src/main/res/mipmap-*/ic_launcher*.png` | New icon colors and mipmaps. Needed if GitHub Actions builds the APK from `android/`. |
+- `app/config.js` points at `CKestral/Kestral`, so the app and the local preview read the catalog from `https://raw.githubusercontent.com/CKestral/Kestral/main/games.json`.
+- Do not change `games.json` names or `games/` paths, or `tools/add_game.py`; the launcher and the upload page expect them.
+- `worker/wrangler.toml` also points at `CKestral/Kestral`.
 
-Do not change `games.json`, `games/` or `tools/add_game.py`. They still work as before.
+Still to do once:
 
-The built app is not in git (`.gitignore` ignores `*.apk`). This is the file that changes the launcher on the headset:
+1. **Turn on GitHub Pages:** Settings > Pages > Deploy from a branch > `main` / root. The website is then https://ckestral.github.io/Kestral/.
+2. **Publish the app build:** build the APK (see "The Android app"), then install it on the headset (`adb install`), or publish it on the upload page's **App update** tab. That puts the APK on a GitHub Release and writes its version into `games.json` under `app`, so the website shows "Download the app". A tag build (like `v2.0.0`) attaches `kestrel.apk` to a release, but it does not update the catalog by itself.
+3. **Upload page (optional):** the worker needs a free Cloudflare account; see "Upload page" below.
 
-| File on this PC | What to do with it |
-| --- | --- |
-| `../kestrel/apk/kestrel.apk` | Install it on the headset (`adb install`), or publish it on the upload page (**App update** tab). That puts the APK on a GitHub Release and writes its version into `games.json`, so the website shows "Download the app". |
+The built APK on this PC is `../kestrelapk/apk/kestrel.apk`. The folder `../kestrelapk/` holds the APK build: Java sources, `build.sh`, its own `config.js` and the keystore. Git ignores `*.apk`, so the APK is not in this repository.
 
-The APK reads the catalog repo from `kestrel/src/assets/app/config.js` (currently `stripesvr/kernel-launcher`). To make the APK read your own repository, change `repo` there and rebuild with `bash kestrel/build.sh`. Editing `app/config.js` in this repository does not change the APK; it changes the website and the local preview.
+The APK reads the catalog repo from `../kestrelapk/src/assets/app/config.js` (currently `CKestral/Kestral`). To change it, edit that file and run `bash kestrelapk/build.sh`. Editing `app/config.js` in this repository changes the website and the local preview, not the APK.
 
-If you push with git, commit the changed files and push to `main`. GitHub Pages serves `index.html` and `app/` from the repository root, and the app reads `games.json` from `raw.githubusercontent.com/<repo>/main`.
-
-## First-time setup
-
-1. Make a GitHub repository called `kestrel-launcher` and push this folder to branch `main` (or upload the files in the table above to your existing repository).
-2. Open `app/config.js` and replace `YOUR_GITHUB_USER` with your GitHub user name. The app reads the catalog from `https://raw.githubusercontent.com/<user>/<repo>/main/games.json`.
-3. Turn on GitHub Pages: Settings > Pages > Deploy from a branch > `main` / root. The website is then `https://<user>.github.io/<repo>/`.
-4. If you want the upload page, set the same repository name in `worker/wrangler.toml` (see below).
-5. Build the APK (see "The Android app"). To put it on the website, publish it on the upload page's **App update** tab: the page uploads it as a release asset and writes the version into `games.json`. A tag build (like `v2.0.0`) attaches `kestrel.apk` to a release, but it does not update the catalog by itself.
+GitHub Pages serves `index.html` and `app/` from the repository root, and the app reads `games.json` from `raw.githubusercontent.com/CKestral/Kestral/main`.
 
 The games already in `games.json` came from the original Kernel Launcher catalog. Their mod zip links point at the original repository's Releases, so they keep working. New mods you upload go to your own repository.
 
@@ -77,7 +60,7 @@ python preview.py --shots    # save a PNG of every screen into screenshots/
 
 Only Python 3 and Edge or Chrome are needed.
 
-The screenshots in `screenshots/` were made in local preview, so the catalog tile shows "Local preview". Run `python preview.py --shots` after step 2 to refresh them with your repository name. The preview uses `?shot=1`, which turns off the entrance animations so the pictures are the same every time.
+The screenshots in `screenshots/` were made with `python preview.py --shots`; the catalog tile shows `github.com/CKestral/Kestral`. The preview uses `?shot=1`, which turns off the entrance animations so the pictures are the same every time.
 
 Flow: **Open** -> shelf -> pick a game -> **Launch** -> root side sheet -> install and run.
 In the preview the root sheet is a stand-in for your root manager's own dialog.
@@ -123,12 +106,11 @@ The website shows a change about a minute later, and the launcher within about f
 
 One-time setup (free Cloudflare account needed):
 
-1. In `worker/wrangler.toml`, replace `YOUR_GITHUB_USER` in `REPO` with your repository.
-2. `cd worker` then `npx wrangler deploy`. It prints your upload address.
-3. Open that address. It shows the IP you are visiting from.
-4. `npx wrangler secret put ALLOWED_IPS` and paste that IP.
-5. On GitHub: Settings > Developer settings > Fine-grained tokens. Create one for this repository only with **Contents: Read and write**.
-6. `npx wrangler secret put GITHUB_TOKEN` and paste the token.
+1. `cd worker` then `npx wrangler deploy`. It prints your upload address. `wrangler.toml` already points at `CKestral/Kestral`.
+2. Open that address. It shows the IP you are visiting from.
+3. `npx wrangler secret put ALLOWED_IPS` and paste that IP.
+4. On GitHub: Settings > Developer settings > Fine-grained tokens. Create one for this repository only with **Contents: Read and write**.
+5. `npx wrangler secret put GITHUB_TOKEN` and paste the token.
 
 Limits: uploads up to 100 MB. If your internet provider changes your IP, repeat step 4. Anyone on your own network shares your IP and can open the page too.
 
@@ -138,10 +120,9 @@ Note on app updates: for one APK to install over another on the device, both mus
 
 ## Where it lives
 
-- Repository: https://github.com/YOUR_GITHUB_USER/kestrel-launcher
-- Website: https://YOUR_GITHUB_USER.github.io/kestrel-launcher/
-
-Replace `YOUR_GITHUB_USER` with your GitHub user name.
+- Repository: https://github.com/CKestral/Kestral
+- Website: https://ckestral.github.io/Kestral/
+- App build folder on this PC: `../kestrelapk/` (not in git)
 
 ## The Android app
 
