@@ -50,13 +50,15 @@ verify / activate / revoke is written to the `events` table.
    this `backend` folder at `/home/YOURUSERNAME/kestrel/backend`. Easiest: in a
    Bash console run `git clone https://github.com/ItsThatDevMain/Kestral.git kestrel`
    (public repository), or upload the four files with the Files tab.
-2. Open a **Bash console** and install the libraries for your Python version
-   (3.10 on a free account, `python3 --version` tells you):
+2. Open a **Bash console** and install the libraries with the **same Python
+   version as the web app** (Python 3.10 on a free account; `python3.10 --version`
+   tells you). Use `python3.10 -m pip`, not `pip3` or `python3`, so the libraries
+   are found by the web app:
 
    ```
    cd ~/kestrel/backend
-   pip3 install --user -r requirements.txt
-   python3 manage.py init-db
+   python3.10 -m pip install --user -r requirements.txt
+   python3.10 manage.py init-db
    ```
 
    `init-db` prints `database ready: /home/YOURUSERNAME/kestrel/backend/kestrel_license.sqlite3`.
@@ -94,6 +96,50 @@ verify / activate / revoke is written to the `events` table.
    `bash kestrelapk/build.sh` to get it into the app.
    The website needs no rebuild; it reads `kestrel/app/config.js` on GitHub Pages.
 
+### This site: bu1q.pythonanywhere.com (user `bu1q`, live since 2026-12-24)
+
+The web app is `bu1q.pythonanywhere.com`: Python 3.10, no virtualenv, WSGI file
+`/var/www/bu1q_pythonanywhere_com_wsgi.py`. On 2026-12-24 it answered
+`/api/health` with `{"ok": true, "service": "kestrel-license", ...}`, and the
+verify, status, activate, locked and CORS checks below passed from this PC.
+`backendUrl` in `kestrel/app/config.js` and in the APK config is set to it.
+For a rebuild or a new account, the values for this site are:
+
+- **Bash console** (fresh account; if `~/kestrel` is already there, run
+  `git -C ~/kestrel pull` instead of the clone):
+
+  ```
+  git clone https://github.com/ItsThatDevMain/Kestral.git ~/kestrel
+  cd ~/kestrel/backend
+  python3.10 -m pip install --user -r requirements.txt
+  python3.10 manage.py init-db
+  ```
+
+- **Web tab > Code:** Source code `/home/bu1q/kestrel/backend`; Working directory
+  `/home/bu1q/kestrel/backend`; Virtualenv empty.
+- **Web tab > WSGI configuration file:** delete the example code, put:
+
+  ```python
+  import sys
+  path = "/home/bu1q/kestrel/backend"
+  if path not in sys.path:
+      sys.path.append(path)
+  from wsgi import application
+  ```
+
+- Save, press **Reload** (or **Run until 1 month from today**), open
+  `https://bu1q.pythonanywhere.com/api/health`: it must answer
+  `{"ok": true, "service": "kestrel-license", ...}`. The default "Hello, World!"
+  page or a 404 on `/api/health` means the WSGI file or the code path is wrong;
+  errors go to `bu1q.pythonanywhere.com.error.log` on the Web tab.
+- `backendUrl: "https://bu1q.pythonanywhere.com"` is already set in
+  `kestrel/app/config.js` (website) and `kestrelapk/src/assets/app/config.js`
+  (APK), and the APK was rebuilt with `bash kestrelapk/build.sh`.
+- A connection test from 2026-12-24 made one activation row in the live database
+  (key id `4EE0-142C-D32B-49AA`, note `kestrel-pc-selftest`, device
+  `A1B2-C3D4-E5F6-0718`). Remove it with `python3.10 manage.py reset 4EE0-142C-D32B-49AA`
+  in the PythonAnywhere Bash console, or leave it; it has no real key.
+
 ### Day to day (Bash console on PythonAnywhere)
 
 ```
@@ -112,6 +158,9 @@ Back up the database from the **Files** tab: download
 
 ## Notes
 
+- Free PythonAnywhere web apps need a sign-in and a click on **Run until 1 month
+  from today** about once a month (the Web tab shows the "Best before date").
+  If you forget, the site is disabled until you press it.
 - Free PythonAnywhere apps can be slow to wake up after a long idle time. The
   app waits up to 4 s for the server and ignores a timeout, so a sleeping server
   never blocks a key activation; the offline key file still works.
@@ -133,5 +182,8 @@ KESTREL_DB=/tmp/kestrel_test.sqlite3 python app.py     # http://127.0.0.1:5000
 
 The Flask test client was used against a temporary database with real keys
 signed by `kestrelapk/keys/kestrel-key.pem` (see the checks in the hand-over
-message). **The app was not uploaded to PythonAnywhere from this computer**:
-that needs your PythonAnywhere account.
+message). The user deployed it from their PythonAnywhere account on 2026-12-24;
+from this PC the live site passed `/api/health`, `verify` (good key `ok`, bad key
+`bad` 400), `status` (`none` before activation, `ok`, `locked`), `activate`
+(first headset `ok`, same headset `ok`, other headset 409 `locked`), CORS
+preflight 204 and the JSON 404.

@@ -625,12 +625,13 @@
         "version": "2.1.2",
         "date": "2026-12-24",
         "size": 243437,
-        "sha256": "b8fae5b07dfc03098f3e988c1a12ef6a6d6e8f892d6c168c3cc418e1dab8aa25",
+        "sha256": "1ff609268a04607f9727b816daf614ef956e8ca3766ed21d2a92cd931617e155",
         "notes": [
           "New shelf-first look and flow: paper-and-ember theme, bottom dock, no welcome or boot screen.",
           "Root is asked only when you press Launch.",
           "Needs a key: paste it in System > License, or copy kestrel.key into the app folder. The key locks to the headset device code (HWID: Android ID, board and model; system updates keep it). Mods will not start without the key.",
-          "Catalog reads ItsThatDevMain/Kestral. Games with no mod packs yet show as \"No packs yet\" with no Launch button."
+          "Catalog reads ItsThatDevMain/Kestral. Games with no mod packs yet show as \"No packs yet\" with no Launch button.",
+          "Optional license server: Activate key also records the key at https://bu1q.pythonanywhere.com; System > License shows the server state."
         ]
       }
     ]

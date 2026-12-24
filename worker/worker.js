@@ -211,7 +211,8 @@ async function dropRelease(env, id, version, data){
   if (!missing(r, 422)) await ok(r, "delete the tag " + tag);
 }
 
-// Files kept in the repository for a game: its icon, and zips put there by tools/add_game.py.
+// Files kept in the repository for a game: its cover picture. (Older copies of pack zips in games/<id>/
+// are removed here too; pack zips now live only as release assets.)
 async function dropFiles(env, id, data, versions, covers, why){
   const dir = "/repos/" + env.REPO + "/contents/games/" + id, zips = versions.map(v => "mods-" + v + ".zip");
   const r = await gh(env, dir + "?ref=" + env.BRANCH);

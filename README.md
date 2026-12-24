@@ -8,7 +8,7 @@ Kestrel 2.0 is a full look-and-flow remake. It does not use the old launcher lay
 
 - **Animal Company v1.0.5 is out: Kestrel Menu.** Release `animal-company-v1.0.5`, asset `mods-1.0.5.zip`. The in-game menu is renamed from "Moony2HP's Menu" to "Kestrel Menu" and the default theme is a new warm dark "Ember" look. The catalog description is now "Kestrel Menu for Animal Company". Same folder, injector and `run.sh` as v1.0.4; only `libbu1q.so` changed (86,975,248 B, SHA-256 `0f6ac8ec2131a0b5bd5cec967848a83150188888dbc2fa43b4b6dd6f7300cb29`).
 - **Gilla has its first pack: v1.0.2.** Release `gilla-v1.0.2`, asset `mods-1.0.2.zip`, folder `GillaRootMenu` (Gilla 0.1.0, build 513271). Menu title `KESTREL MENU - <PAGE>` with the Aurora theme. The catalog number is 1.0.2 because Gilla's old numbers (1.0.0, 1.0.1, 1.1.0, 1.1.1, 2.0.0) are in `removed`; the pack itself says v1.0.
-- **License server code:** `backend/` (Flask for PythonAnywhere) and `backendUrl` in `app/config.js` (empty = offline). Not deployed yet.
+- **License server is live:** `backend/` (Flask for PythonAnywhere) runs at `https://bu1q.pythonanywhere.com` (`/api/health` answers since 2026-12-24). `backendUrl` is set to that URL in `app/config.js` and in the APK config, so "Activate key" also records the key on the server and System > License shows a Server row. The 2.1.2 APK was rebuilt with this link (SHA-256 `1ff609268a04607f9727b816daf614ef956e8ca3766ed21d2a92cd931617e155`). Setup steps are in `backend/README.md`.
 
 ## What changed in 2.1.2
 
@@ -47,7 +47,7 @@ Kestrel 2.0 is a full look-and-flow remake. It does not use the old launcher lay
 This repository is live at https://github.com/ItsThatDevMain/Kestral (branch `main`). It holds the complete Kestrel 2.0 files: the launcher UI (`app/`), the website (`index.html`), the catalog (`games.json`, `games/`), the Android project (`android/`), the upload worker (`worker/`), the GitHub Actions build and the screenshots.
 
 - `app/config.js` points at `ItsThatDevMain/Kestral`, so the app and the local preview read the catalog from `https://raw.githubusercontent.com/ItsThatDevMain/Kestral/main/games.json`.
-- Do not rename `games.json` or move files in `games/`. The launcher reads them, and `tools/add_game.py` and the upload page write to them.
+- Do not rename `games.json` or move cover files in `games/`. The launcher reads them, and `tools/add_game.py` and the upload page write to them. Pack zips are release assets and are not kept in `games/`; if an older copy of `games/<id>/mods-<version>.zip` is still there, delete it.
 - `worker/wrangler.toml` also points at `ItsThatDevMain/Kestral`.
 
 Done on GitHub:
@@ -118,7 +118,7 @@ Notes:
 - Use a Cash App for Business account (free to create in Cash App). Cash App's terms say personal accounts are for non-commercial payments. Business payments have a processing fee (about 2.6% + $0.15 per payment). Cash App is US only.
 - The upload page's **App update** tab is off in `worker/worker.js` for this reason: it would put the APK back in a public release and add an `apk` link to `games.json`.
 - A Cash App payment is final once sent. Check the payment in your Cash App activity before you send the APK.
-- The older builds are out of date. The 2.0.0 builds have no key lock (`8f0c09f9d50f378d30eca4fcfc665043ceda9c8404bfa4a4ac0cd0ef89ed91e9` reads the banned `CKestral/Kestral` repo and cannot load the catalog; `edf7c438a09a8b46ccbeee58f672ac20555a8f9a58c4be8b7dac99e62f2efddc` reads this repo but needs no key), 2.1.0 (`687b51a8e5118f5adc5c72ab3ccdb3551bedafe39deaffdbe93a581fad9b986f`) puts the OS build in the device code, so a system update locks a buyer out, and 2.1.1 (`b11ae323949350d6532bfbe0de9b226daa00d5b23e252f13ec5e0c12700898f7`) hides games that have no mod packs yet. Send only `../kestrelapk/apk/kestrel.apk` (version 2.1.2, SHA-256 `b8fae5b07dfc03098f3e988c1a12ef6a6d6e8f892d6c168c3cc418e1dab8aa25`).
+- The older builds are out of date. The 2.0.0 builds have no key lock (`8f0c09f9d50f378d30eca4fcfc665043ceda9c8404bfa4a4ac0cd0ef89ed91e9` reads the banned `CKestral/Kestral` repo and cannot load the catalog; `edf7c438a09a8b46ccbeee58f672ac20555a8f9a58c4be8b7dac99e62f2efddc` reads this repo but needs no key), 2.1.0 (`687b51a8e5118f5adc5c72ab3ccdb3551bedafe39deaffdbe93a581fad9b986f`) puts the OS build in the device code, so a system update locks a buyer out, and 2.1.1 (`b11ae323949350d6532bfbe0de9b226daa00d5b23e252f13ec5e0c12700898f7`) hides games that have no mod packs yet. Send only `../kestrelapk/apk/kestrel.apk` (version 2.1.2, rebuilt 2026-12-24 with the license server link, SHA-256 `1ff609268a04607f9727b816daf614ef956e8ca3766ed21d2a92cd931617e155`). The earlier 2.1.2 build (`b8fae5b07dfc03098f3e988c1a12ef6a6d6e8f892d6c168c3cc418e1dab8aa25`) has no server link and stays offline.
 - The $5 includes one key for one headset. Make a new key for each buyer (and for a new headset or a factory reset).
 
 ## License keys
@@ -188,7 +188,7 @@ In the preview the root sheet is a stand-in for your root manager's own dialog.
 | `games/<id>/` | Each game's cover picture. The mod zips are release assets, not files in git. |
 | `index.html` | The website. Works as-is on GitHub Pages. |
 | `worker/` | The private upload page. Only your IP address can open it. |
-| `backend/` | Optional license server (Flask, runs on PythonAnywhere): key verify, activation record, status, revocation. Off until `backendUrl` is set in `app/config.js`. See `backend/README.md`. |
+| `backend/` | License server (Flask on PythonAnywhere): key verify, activation record, status, revocation. Runs at `https://bu1q.pythonanywhere.com`; `backendUrl` in `app/config.js` points to it. See `backend/README.md`. |
 | `tools/add_game.py` | Adds a game or a new mod version from the command line instead. |
 | `screenshots/` | PNG of each screen: `1-home`, `2-games`, `3-game`, `4-editions`, `5-launching`, `6-root`, `7-root-refused`, `8-system`, `9-website` from `preview.py --shots`, plus `10-upload.png` from the upload page. The website uses `1-home.png`. |
 | `.github/workflows/android.yml` | GitHub Actions workflow that checks the app build (`assembleDebug`). It does not upload the APK. |
@@ -206,6 +206,8 @@ python tools/add_game.py my-game --version 1.1.0 --zip path/to/mods.zip --note "
 ```
 
 `--version` and `--zip` go together: give both to add a mod pack, or neither to list a new game with no packs yet (or to change the name, package, description or cover of a game already listed). A game with no packs shows as "No packs yet" and has no Launch button.
+
+`--zip` does not copy the zip into this repository. First upload that same zip to GitHub as a release asset: release tag `<id>-v<version>`, asset `mods-<version>.zip` (for example tag `animal-company-v1.0.5`, asset `mods-1.0.5.zip`). `add_game.py` reads the local zip for its size, SHA-256 and file list and writes the release download URL in `zip`: `https://github.com/<repo>/releases/download/<id>-v<version>/mods-<version>.zip`. `<repo>` is the `repo` value in `app/config.js` (`ItsThatDevMain/Kestral`); pass `--repo owner/name` to use another one. Zips copied into `games/<id>/` by the older tool must be deleted by hand; the new tool copies nothing, and the upload page removes old copies when it deletes a mod.
 
 Then commit and push. Old versions stay listed, so Kestrel and the website can roll back to them, and a published version is never overwritten. To remove one, use the upload page's **Delete mods** tab (in `games.json`: delete the game or version and add the version number to `removed`, then delete its release, tag and cover on GitHub).
 
