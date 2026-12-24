@@ -156,9 +156,10 @@ Seller commands (from the repository root):
 python kestrelapk/tools/kestrel_key.py new --note "buyer@email"
 python kestrelapk/tools/kestrel_key.py new --note "bob" --hwid A1B2-C3D4-E5F6-0718
 python kestrelapk/tools/kestrel_key.py verify KST1...
+python kestrelapk/tools/kestrel_key.py status
 ```
 
-`new` prints the key line and records the key ID, date, bound device and note in `../kestrelapk/keys/issued.tsv` (your private list; not in git). The Key ID is printed in the same form the app shows in System > License (for example `75DC-9269-B5B0-5288`), so you can match a buyer's screenshot to your list. `verify` prints the same form. `init` makes the signing key once and prints the two values for `KeyCheck.java` (`PUBLIC_KEY_B64` and `LOCK_SECRET_B64`); it is already done on this PC (public key SHA-256 `6e20a8d57098db4354498cd911e643d7c06976d8476f491ed6b81605a1ca546b`). If you ever run `init --force`, put the new values into `KeyCheck.java` and rebuild the APK: old keys stop working with the new build.
+`new` prints the key line and records the key ID, date, bound device and note in `../kestrelapk/keys/issued.tsv` (your private list; not in git). The Key ID is printed in the same form the app shows in System > License (for example `75DC-9269-B5B0-5288`), so you can match a buyer's screenshot to your list. `verify` prints the same form. `status` reads `issued.tsv`, asks the license server about each key and prints one table: `active`, `not active` or `revoked`, with the headset and the note. It only reads; it never changes the server. `--server URL` checks another server (default `https://bu1q.pythonanywhere.com`, or set `KESTREL_SERVER`); `--file PATH` reads another list. `init` makes the signing key once and prints the two values for `KeyCheck.java` (`PUBLIC_KEY_B64` and `LOCK_SECRET_B64`); it is already done on this PC (public key SHA-256 `6e20a8d57098db4354498cd911e643d7c06976d8476f491ed6b81605a1ca546b`). If you ever run `init --force`, put the new values into `KeyCheck.java` and rebuild the APK: old keys stop working with the new build.
 
 
 ## See it
