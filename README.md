@@ -4,6 +4,12 @@ Kestrel is a mod shelf for rooted Android and Quest headsets, plus the catalog i
 
 Kestrel 2.0 is a full look-and-flow remake. It does not use the old launcher layout or screens.
 
+## What changed on 2026-12-24 (catalog)
+
+- **Animal Company v1.0.5 is out: Kestrel Menu.** Release `animal-company-v1.0.5`, asset `mods-1.0.5.zip`. The in-game menu is renamed from "Moony2HP's Menu" to "Kestrel Menu" and the default theme is a new warm dark "Ember" look. The catalog description is now "Kestrel Menu for Animal Company". Same folder, injector and `run.sh` as v1.0.4; only `libbu1q.so` changed (86,975,248 B, SHA-256 `0f6ac8ec2131a0b5bd5cec967848a83150188888dbc2fa43b4b6dd6f7300cb29`).
+- **Gilla has its first pack: v1.0.2.** Release `gilla-v1.0.2`, asset `mods-1.0.2.zip`, folder `GillaRootMenu` (Gilla 0.1.0, build 513271). Menu title `KESTREL MENU - <PAGE>` with the Aurora theme. The catalog number is 1.0.2 because Gilla's old numbers (1.0.0, 1.0.1, 1.1.0, 1.1.1, 2.0.0) are in `removed`; the pack itself says v1.0.
+- **License server code:** `backend/` (Flask for PythonAnywhere) and `backendUrl` in `app/config.js` (empty = offline). Not deployed yet.
+
 ## What changed in 2.1.2
 
 - **Lethal Ape is removed.** It is out of the catalog, its cover is gone and its release `lethal-ape-v1.0.0` is deleted. Version 1.0.0 is in `removed`, so that number cannot be used again.
@@ -49,7 +55,7 @@ Done on GitHub:
 - **GitHub Pages is on.** The website is live at https://itsthatdevmain.github.io/Kestral/ and reads the catalog from `games.json` in this repository.
 - **New home.** The repository moved to `ItsThatDevMain/Kestral` after GitHub disabled the old account. `ItsThatDevMain/Kestral` is the only catalog and download source now.
 - **The app is a paid download.** The website sells Kestrel for a one-time $5 with Cash App (`https://cash.app/$xlyons2005/5`); see "Price: $5 (Cash App)" below. `games.json` holds no APK link, and this repository has no app release or build artifact with the APK. The APK (version 2.1.2, SHA-256 `b8fae5b07dfc03098f3e988c1a12ef6a6d6e8f892d6c168c3cc418e1dab8aa25`, 243,437 bytes, with the license key lock) is sent to the buyer by email after payment, together with a license key. The only copy is `../kestrelapk/apk/kestrel.apk` on this PC, so keep it safe.
-- **All mod zips live here.** Every game version in `games.json` points at a release in this repository: `gorilla-tag-v1.0.3`, `gorilla-tag-v1.0.1`, `gorilla-tag-v1.0.0`, `animal-company-v1.0.4`, `animal-company-v1.0.3`, `animal-company-v1.0.2`. The catalog no longer links to any other repository.
+- **All mod zips live here.** Every game version in `games.json` points at a release in this repository: `gorilla-tag-v1.0.3`, `gorilla-tag-v1.0.1`, `gorilla-tag-v1.0.0`, `animal-company-v1.0.5`, `animal-company-v1.0.4`, `animal-company-v1.0.3`, `animal-company-v1.0.2`, `gilla-v1.0.2`. The catalog no longer links to any other repository.
 
 Still to do once (optional):
 
@@ -67,16 +73,17 @@ GitHub Pages serves `index.html` and `app/` from the repository root, and the ap
 
 ## Mod packs in this repository
 
-All six mod packs are release assets in this repository, and `games.json` links only to `ItsThatDevMain/Kestral`:
+All eight mod packs are release assets in this repository, and `games.json` links only to `ItsThatDevMain/Kestral`:
 
 | Release tag | Asset | Pack |
 | --- | --- | --- |
 | `gorilla-tag-v1.0.3`, `gorilla-tag-v1.0.1`, `gorilla-tag-v1.0.0` | `mods-<version>.zip` | Gorilla Tag (`SeralythRootMenu`, `ii-menu-quest-tag-android`) |
-| `animal-company-v1.0.4`, `animal-company-v1.0.3`, `animal-company-v1.0.2` | `mods-<version>.zip` | Animal Company (`Bu1qRootMenu`) |
+| `animal-company-v1.0.5`, `animal-company-v1.0.4`, `animal-company-v1.0.3`, `animal-company-v1.0.2` | `mods-<version>.zip` | Animal Company (`Bu1qRootMenu`) |
+| `gilla-v1.0.2` | `mods-1.0.2.zip` | Gilla (`GillaRootMenu`, 0.1.0 / 513271) |
 
-The Animal Company packs use the bu1q names everywhere: the folder is `Bu1qRootMenu`, the injector is `libs/bu1q_injector` and the payload is `libs/libbu1q.so`. The payload text strings (SONAME, banner, source paths, credit text) and `run.sh` use the new names too, and the catalog description, notes and file list match. The sizes and SHA-256 values in `games.json` are from the new zips. The Gorilla Tag zips are unchanged. The folder `../bu1q_pack/` on this PC holds the same bu1q 1.0.4 pack and the full change list.
+The Animal Company packs use the bu1q names everywhere: the folder is `Bu1qRootMenu`, the injector is `libs/bu1q_injector` and the payload is `libs/libbu1q.so`. The payload text strings (SONAME, banner, source paths, credit text) and `run.sh` use the new names too, v1.0.5 also has the menu renamed to "Kestrel Menu" and the Ember theme, and the catalog description, notes and file list match. The sizes and SHA-256 values in `games.json` are from the new zips. The Gorilla Tag zips are unchanged. The folder `../bu1q_pack/` on this PC holds the current 1.0.5 pack (the Kestrel Menu remake, made by `../bu1q_pack/tools/kestrel_menu_patch.py`) and the full change list. The folder `../gilla_pack/` holds the Gilla pack source and `gilla_theme.h` (Aurora palette).
 
-Games with no mod packs yet: `gilla` (Gilla, `com.playgilla.gilla`, cover `games/gilla/cover.webp`), `orion-drift` (Orion Drift, `com.AnotherAxiom.A2`, cover `games/orion-drift/cover.webp`) and `ug` (UG, `com.ContinuumXR.UG`, cover `games/ug/cover.webp`). They have a description but `versions` is empty, so the site and the app show "No packs yet" and cannot start anything. To add the first pack, pick the game on the upload page or run `python tools/add_game.py gilla --version 2.0.1 --zip path/to/mods.zip --note "First pack"`. The upload page suggests 2.0.1 for Gilla because its old numbers (1.0.0, 1.0.1, 1.1.0, 1.1.1, 2.0.0) are in `removed`; for Orion Drift the first number is 1.0.0; for UG it is 1.0.1 because 1.0.0 is in `removed`. The Orion Drift package `com.AnotherAxiom.A2` comes from the community A2 launcher (Unreal app id) and was not checked on a headset: check it with `adb shell pm list packages | grep -i axiom` before the first pack ships. To change a package later, pass `--package` or set it on the upload page.
+Games with no mod packs yet: `orion-drift` (Orion Drift, `com.AnotherAxiom.A2`, cover `games/orion-drift/cover.webp`) and `ug` (UG, `com.ContinuumXR.UG`, cover `games/ug/cover.webp`). They have a description but `versions` is empty, so the site and the app show "No packs yet" and cannot start anything. To add the first pack, pick the game on the upload page or run `python tools/add_game.py orion-drift --version 1.0.0 --zip path/to/mods.zip --note "First pack"`. For UG the first number is 1.0.1 because 1.0.0 is in `removed`. The Orion Drift package `com.AnotherAxiom.A2` comes from the community A2 launcher (Unreal app id) and was not checked on a headset: check it with `adb shell pm list packages | grep -i axiom` before the first pack ships. To change a package later, pass `--package` or set it on the upload page.
 
 Lethal Ape was removed in 2.1.2: its release `lethal-ape-v1.0.0` (with `mods-1.0.0.zip`) and its cover are deleted, and `1.0.0` is in `removed`. The removed pack's root menu credit read `Kestrel`.
 
@@ -162,7 +169,7 @@ python preview.py --site     # the catalog website
 python preview.py --shots    # save a PNG of every screen into screenshots/
 ```
 
-In the preview, add `?lic=none`, `?lic=locked` or `?lic=bad` to `app/index.html` to see the license states. Add `?screen=game&sel=1` or `?sel=2` to open a game with no mod packs yet (Gilla or Orion Drift). Any text that starts with `KST1.` and has three parts (for example `KST1.cHJldmlldy1rZXk.cHJldmlldy1zaWM`) activates as a valid key there; there is no real signature check in the preview.
+In the preview, add `?lic=none`, `?lic=locked` or `?lic=bad` to `app/index.html` to see the license states. Add `?screen=game&sel=2` or `?sel=3` to open a game with no mod packs yet (Orion Drift or UG). Any text that starts with `KST1.` and has three parts (for example `KST1.cHJldmlldy1rZXk.cHJldmlldy1zaWM`) activates as a valid key there; there is no real signature check in the preview.
 
 Only Python 3 and Edge or Chrome are needed.
 
@@ -176,7 +183,7 @@ In the preview the root sheet is a stand-in for your root manager's own dialog.
 | Path | What it is |
 | --- | --- |
 | `app/` | The launcher UI. The APK shows this in a full-screen landscape WebView. Files: `index.html`, `styles.css`, `app.js`, `native.js`, `config.js`, `icon.png`. |
-| `app/config.js` | Name, tagline, loader version, catalog repository, price (`price`) and Cash App settings (`cashApp`, `cashUrl`). |
+| `app/config.js` | Name, tagline, loader version, catalog repository, price (`price`), Cash App settings (`cashApp`, `cashUrl`) and the optional license server URL (`backendUrl`, empty = offline). |
 | `games.json` | The catalog: every game and every mod version. |
 | `games/<id>/` | Each game's cover picture. The mod zips are release assets, not files in git. |
 | `index.html` | The website. Works as-is on GitHub Pages. |
