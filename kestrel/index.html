@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kestrel</title>
+<meta name="description" content="Kestrel - a mod shelf for rooted Android and Quest headsets.">
+<link rel="icon" href="app/icon.png">
+<style>
+:root{--bg:#17100d;--bg2:#110b09;--card:#231914;--line:rgba(244,232,215,.13);--line2:rgba(244,232,215,.25);--text:#d9c6b4;--hi:#fbf1e4;--dim:#a88e7a;
+  --paper:#f4e8d7;--ink:#22150f;--ink-dim:#6d5647;--ember:#ff7b47;--ember2:#ffa66b;--honey:#ffd27a;--sage:#93d9b2;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif","Times New Roman",serif;
+  --ui:"Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;
+  --mono:"Cascadia Mono",Consolas,"Roboto Mono","DejaVu Sans Mono",Menlo,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;color:var(--text);font:500 15.5px/1.55 var(--ui);background:
+  radial-gradient(58% 52% at 90% -8%,rgba(255,143,79,.2),transparent 62%),
+  radial-gradient(42% 46% at -4% 104%,rgba(201,156,255,.1),transparent 68%),
+  repeating-linear-gradient(115deg,rgba(255,225,200,.022) 0 1px,transparent 1px 17px),
+  linear-gradient(160deg,#1b120e 0%,#130d0a 55%,#100a08 100%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+input{font:inherit;color:inherit;border:0;background:none;outline:0}
+svg{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.top{position:sticky;top:0;z-index:5;background:rgba(18,11,9,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:6px;height:64px}
+.logo{display:flex;align-items:center;gap:11px;color:var(--hi);font:600 23px/1 var(--serif);letter-spacing:.005em;margin-right:12px}
+.logo img{width:36px;height:36px;border-radius:10px;display:block;box-shadow:0 4px 0 rgba(0,0,0,.35),0 0 0 1px rgba(244,232,215,.16)}
+nav .sp{flex:1}
+nav a.l{padding:7px 11px;border-radius:9px;font-weight:600;font-size:14px;color:var(--dim)}
+nav a.l:hover{background:rgba(244,232,215,.07);color:var(--hi)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 17px;border-radius:12px;border:1.5px solid var(--line2);color:var(--hi);font-weight:700;font-size:14.5px;white-space:nowrap;
+  transition:transform .14s var(--ease),background .15s,border-color .15s,box-shadow .15s}
+.b:hover{background:rgba(244,232,215,.07);border-color:rgba(244,232,215,.42)}
+.b:active{transform:translateY(2px)}
+.b.ember{background:linear-gradient(180deg,#ff9560,#ff7440 58%,#f05f2c);border-color:#ffb087;color:#250f07;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 5px 0 #8f3c1b,0 14px 28px rgba(255,123,71,.24)}
+.b.ember:hover{filter:brightness(1.06);background:linear-gradient(180deg,#ffa06d,#ff7a47 58%,#f56632)}
+.b.ember:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 0 #8f3c1b}
+.b.lg{height:50px;padding:0 24px;border-radius:14px;font-size:16px}
+.b.sm{height:34px;padding:0 13px;border-radius:10px;font-size:13px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:46px;align-items:center;padding:62px 0 16px}
+.kick{display:inline-flex;align-items:center;gap:8px;font:700 10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--honey)}
+.kick i{width:6px;height:6px;border-radius:50%;background:var(--ember)}
+h1{margin:16px 0 0;color:var(--hi);font:600 clamp(38px,4.6vw,56px)/1.04 var(--serif);letter-spacing:-.012em;text-wrap:balance}
+h1 em{font-style:italic;color:var(--ember2)}
+.hero p{margin:16px 0 0;font-size:16.5px;max-width:46ch;text-wrap:pretty;color:var(--text)}
+.cta{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.shotwrap{position:relative;justify-self:center;width:min(590px,100%);background:var(--paper);padding:10px 10px 0;border-radius:10px;transform:rotate(1.5deg);
+  box-shadow:12px 14px 0 rgba(0,0,0,.4),0 34px 70px rgba(0,0,0,.5)}
+.shotwrap img{display:block;width:100%;border-radius:5px;border:1px solid rgba(34,21,15,.18)}
+.shotwrap .cap{display:flex;justify-content:space-between;align-items:center;gap:10px;height:42px;padding:0 4px;font:700 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#5f4738}
+section{padding:58px 0 0}
+h2{margin:0;color:var(--hi);font:600 31px/1.1 var(--serif);letter-spacing:-.008em}
+h2 em{font-style:italic;color:var(--ember2)}
+.steps{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.stepc{padding:22px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);box-shadow:7px 7px 0 rgba(0,0,0,.26)}
+.stepc .n{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(180deg,#ff9560,#f05f2c);color:#250f07;font:700 14px var(--mono);box-shadow:2px 3px 0 rgba(0,0,0,.4)}
+.stepc h3{margin:14px 0 4px;color:var(--hi);font:600 21px/1.2 var(--serif)}
+.stepc p{margin:0;font-size:14.5px;color:var(--text)}
+.gtop{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.gtop .n{font:700 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.gtop .n:empty{display:none}
+.search{margin-left:auto;width:min(300px,100%);height:38px;display:flex;align-items:center;gap:9px;padding:0 2px;border-bottom:1.5px solid var(--line2);color:var(--dim);transition:border-color .2s}
+.search:focus-within{border-color:var(--ember);color:var(--honey)}
+.search input{flex:1;min-width:0;color:var(--hi);font-size:14px}
+.search input::placeholder{color:var(--dim)}
+.list{margin-top:18px;display:grid;gap:14px}
+.proj{border-radius:20px;border:1.5px solid var(--line);background:var(--card);padding:18px;box-shadow:8px 8px 0 rgba(0,0,0,.24);transition:border-color .2s}
+.proj:hover{border-color:var(--line2)}
+.prow{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:20px;align-items:center}
+.icon{position:relative;width:96px;height:96px;border-radius:12px;overflow:hidden;background:#140d0a;border:4px solid var(--paper);box-shadow:4px 5px 0 rgba(0,0,0,.4);transform:rotate(-1.6deg)}
+.icon img,.icon .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph{display:grid;place-items:center;font:700 29px var(--serif);color:rgba(255,255,255,.92)}
+.proj h3{margin:0;color:var(--hi);font:600 24px/1.15 var(--serif);overflow-wrap:anywhere}
+.proj h3 small{margin-left:9px;color:var(--dim);font:700 10.5px var(--mono);letter-spacing:.06em}
+.proj p{margin:4px 0 0;font-size:14.5px;color:var(--text)}
+.chips{margin-top:11px;display:flex;flex-wrap:wrap;gap:7px}
+.chips span{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:1.3px dashed var(--line2);border-radius:8px;font:700 10.5px var(--mono);letter-spacing:.05em;color:var(--text);white-space:nowrap}
+.chips .g{color:var(--honey);border-color:rgba(255,210,122,.45)}
+.side{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:178px}
+details{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+summary{cursor:pointer;font:700 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);list-style:none;display:flex;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+details[open] summary::before{transform:rotate(45deg)}
+summary:hover{color:var(--honey)}
+.vr{display:flex;align-items:center;gap:14px;margin-top:10px;padding:11px 13px;border-radius:14px;border:1.5px solid var(--line);border-left:4px solid var(--ember);background:rgba(244,232,215,.03)}
+.vr.old{border-left-color:transparent}
+.vb{width:44px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(255,123,71,.16);color:var(--honey);font:700 10.5px var(--mono);flex:none;border:1.5px solid rgba(255,210,122,.35)}
+.vr.old .vb{background:transparent;color:var(--dim);border-color:var(--line)}
+.vm{flex:1;min-width:0}
+.vm b{color:var(--hi);font:600 18px var(--serif)}
+.vm div{font-size:13px;color:var(--text)}
+.vm .sha{color:var(--dim);font:10.5px var(--mono);overflow-wrap:anywhere}
+.vr .d{font:11px var(--mono);color:var(--dim);text-align:right;white-space:nowrap}
+.empty{padding:34px 0;text-align:center;color:var(--dim);font-weight:600}
+#appbox .empty{display:grid;gap:4px;justify-items:center;padding:26px 20px;border-radius:18px;border:1.5px dashed var(--line2);font-weight:500}
+#appbox .empty b{color:var(--hi);font-weight:600;font-size:20px;font-family:var(--serif)}
+#appbox .empty span{font-size:14px}
+footer{margin-top:66px;border-top:1px solid var(--line);background:rgba(14,9,7,.6)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-top:22px;padding-bottom:26px;font:600 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+@media (max-width:880px){.hero{grid-template-columns:1fr;padding-top:42px}.prow{grid-template-columns:74px minmax(0,1fr)}.icon{width:74px;height:74px}.side{grid-column:1/-1}.vr{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><nav>
+  <a class="logo" href="#"><img src="app/icon.png" alt=""><span id="brand"></span></a>
+  <div class="sp"></div>
+  <a class="l" href="#how">How it works</a><a class="l" href="#app">App</a><a class="l" href="#games">Games</a><span id="navlinks" style="display:flex;gap:8px"></span>
+</nav></div></div>
+
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="kick"><i></i><span id="kick"></span></div>
+      <h1>Every mod for your games, <em>one shelf away.</em></h1>
+      <p id="lead"></p>
+      <div class="cta" id="cta"><a class="b" href="#games">Browse games</a></div>
+    </div>
+    <div class="shotwrap">
+      <img src="screenshots/1-home.png" alt="The Kestrel shelf screen" onerror="this.remove()">
+      <div class="cap"><span>Kestrel 2.0 - the shelf</span><span>1280 x 720</span></div>
+    </div>
+  </header>
+
+  <section id="how">
+    <h2>No setup screens. <em>Just the shelf.</em></h2>
+    <div class="steps">
+      <div class="stepc"><span class="n">1</span><h3>Open Kestrel</h3><p>It lands straight on your shelf with every game in the catalog. No welcome gate, no boot countdown.</p></div>
+      <div class="stepc"><span class="n">2</span><h3>Open a game</h3><p>See the pack files inside, pick an edition, and check what is installed.</p></div>
+      <div class="stepc"><span class="n">3</span><h3>Press Launch</h3><p>Kestrel asks for root once, then downloads the pack, checks its sha256, unpacks it and starts run.sh.</p></div>
+    </div>
+  </section>
+
+  <section id="app">
+    <div class="gtop"><h2>Get the app</h2><span class="n" id="appver"></span></div>
+    <div class="list" id="appbox"><div class="empty">Loading...</div></div>
+  </section>
+
+  <section id="games">
+    <div class="gtop"><h2>The <em>games</em></h2><span class="n" id="count"></span>
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Find a game" spellcheck="false"></label></div>
+    <div class="list" id="list"><div class="empty">Loading catalog...</div></div>
+  </section>
+</div>
+<footer><div class="wrap"><span id="foot-left"></span><span id="foot-right"></span></div></footer>
+
+<script src="app/config.js"></script>
+<script>
+"use strict";
+const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.0.0",repo:"",branch:"main"}, window.KESTREL_CONFIG||{});
+// On GitHub Pages the repository is read from the address, so no setup is needed there.
+const pages = location.hostname.match(/^([^.]+)\.github\.io$/);
+const detected = pages ? pages[1] + "/" + (location.pathname.split("/")[1] || pages[0]) : "";
+const repo = detected || (CFG.repo && !/YOUR_GITHUB_USER/.test(CFG.repo) ? CFG.repo : "");
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const link = (cls, text, href, dl) => { const a = el("a", cls, text); a.href = href; if (dl) a.setAttribute("download", ""); return a; };
+const size = n => n == null ? "" : n >= 1048576 ? (n/1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n/1024)) + " KB";
+const modCount = v => (v.files || []).filter(f => !/\.(c|cc|cpp|h|hpp|txt|md|mk|cmake|gradle)$|(^|\/)(build\.sh|license|notice[^\/]*)$/i.test(f.name)).length;
+
+document.title = CFG.name + " - " + CFG.tagline.toLowerCase();
+$("brand").textContent = CFG.name;
+$("kick").textContent = CFG.tagline + "  \u00b7  v" + CFG.version;
+$("lead").textContent = CFG.name + " is a mod shelf for rooted Android and Quest headsets. It opens on the games, shows what is inside every pack, and starts them with one Launch button. Every game and edition lives in this repository, so you can always update or roll back.";
+$("foot-left").textContent = CFG.name + " v" + CFG.version;
+if (repo){
+  $("navlinks").append(link("b", "GitHub", "https://github.com/" + repo));
+}
+let dlBtn = null;
+function setDownload(ver, href){
+  if (!dlBtn){
+    dlBtn = link("b ember lg", "", href, true);
+    $("cta").prepend(dlBtn);
+  }
+  dlBtn.href = href;
+  dlBtn.textContent = "Download the app  v" + ver;
+}
+
+function icon(g){
+  const box = el("div", "icon");
+  let h = 0; for (const c of g.id) h = (h * 31 + c.charCodeAt(0)) % 360;
+  const ph = el("div", "ph", g.name.split(/\s+/).map(w => w[0]).join("").slice(0,2).toUpperCase());
+  ph.style.background = "linear-gradient(135deg,hsl(" + h + ",48%,34%),hsl(" + (h + 48) % 360 + ",52%,13%))";
+  box.append(ph);
+  if (g.cover){ const img = el("img"); img.alt = ""; img.loading = "lazy"; img.onerror = () => img.remove(); img.src = g.cover; box.append(img); }
+  return box;
+}
+function project(g){
+  const latest = g.versions[0], p = el("article", "proj"), row = el("div", "prow"), mid = el("div"), side = el("div", "side");
+  const h = el("h3", "", g.name); h.append(el("small", "", g.package || ""));
+  const chips = el("div", "chips");
+  chips.append(el("span", "g", "v" + latest.version), el("span", "", modCount(latest) + " files"), el("span", "", size(latest.size)), el("span", "", "Updated " + (latest.date || "")));
+  mid.append(h, el("p", "", g.description || ""), chips);
+  side.append(link("b ember", "Download mods", latest.zip, true));
+  row.append(icon(g), mid, side);
+  const hist = el("details");
+  hist.append(el("summary", "", "Edition history (" + g.versions.length + ")"));
+  g.versions.forEach((v, i) => {
+    const r = el("div", "vr" + (i ? " old" : "")), m = el("div", "vm");
+    m.append(el("b", "", "v" + v.version + (i === 0 ? "  -  latest" : "")), el("div", "", (v.notes || []).join("  /  ") || "No notes"));
+    if (v.sha256) m.append(el("div", "sha", "sha256 " + v.sha256));
+    r.append(el("div", "vb", "v" + v.version), m, el("div", "d", [v.date, size(v.size)].filter(Boolean).join("  ")), link("b sm", "Download", v.zip, true));
+    hist.append(r);
+  });
+  p.append(row, hist);
+  return p;
+}
+function appCard(app){
+  const latest = app.versions[0], p = el("article", "proj"), row = el("div", "prow"), mid = el("div"), side = el("div", "side");
+  const box = el("div", "icon"), img = el("img"); img.src = "app/icon.png"; img.alt = ""; box.append(img);
+  const h = el("h3", "", CFG.name); h.append(el("small", "", "v" + latest.version));
+  const chips = el("div", "chips");
+  chips.append(el("span", "g", "v" + latest.version), el("span", "", size(latest.size)), el("span", "", "Updated " + (latest.date || "")));
+  mid.append(h, el("p", "", (latest.notes || []).join("  /  ") || "Install this on the headset and sideload it."), chips);
+  side.append(link("b ember", "Download v" + latest.version, latest.apk, true));
+  row.append(box, mid, side);
+  const hist = el("details");
+  hist.append(el("summary", "", "Version history (" + app.versions.length + ")"));
+  app.versions.forEach((v, i) => {
+    const r = el("div", "vr" + (i ? " old" : "")), m = el("div", "vm");
+    m.append(el("b", "", "v" + v.version + (i === 0 ? "  -  latest" : "")), el("div", "", (v.notes || []).join("  /  ") || "No notes"));
+    if (v.sha256) m.append(el("div", "sha", "sha256 " + v.sha256));
+    r.append(el("div", "vb", "v" + v.version), m, el("div", "d", [v.date, size(v.size)].filter(Boolean).join("  ")), link("b sm", "Download", v.apk, true));
+    hist.append(r);
+  });
+  p.append(row, hist);
+  return p;
+}
+function renderApp(app){
+  const box = $("appbox"); box.textContent = "";
+  if (!app.versions.length){
+    $("appver").textContent = "";
+    const e = el("div", "empty");
+    e.append(el("b", "", "No app build is published yet."), el("span", "", "Build it from android/ or upload a build on the upload page."));
+    box.append(e); return;
+  }
+  const latest = app.versions[0];
+  $("appver").textContent = "v" + latest.version;
+  setDownload(latest.version, latest.apk);
+  box.append(appCard(app));
+}
+
+fetch("games.json", {cache:"no-store"}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(m => {
+  const games = (m.games || []).filter(g => g.versions && g.versions.length), list = $("list");
+  $("count").textContent = games.length + " games  \u00b7  " + games.reduce((n,g) => n + g.versions.length, 0) + " mod packs";
+  const draw = () => {
+    const s = $("q").value.toLowerCase(), vis = games.filter(g => g.name.toLowerCase().includes(s));
+    list.textContent = "";
+    if (!vis.length) list.append(el("div", "empty", games.length ? "No games match." : "No games yet. Add one with tools/add_game.py"));
+    vis.forEach(g => list.append(project(g)));
+  };
+  $("q").oninput = draw; draw();
+  renderApp((m.app && m.app.versions) ? m.app : {versions: []});
+  const dates = games.flatMap(g => g.versions.map(v => v.date)).filter(Boolean).sort();
+  if (dates.length) $("foot-right").textContent = "Catalog updated " + dates.pop();
+}).catch(() => {
+  $("list").textContent = ""; $("list").append(el("div", "empty", "Could not load games.json."));
+  const box = $("appbox"); box.textContent = ""; box.append(el("div", "empty", "Could not load the catalog."));
+});
+</script>
+</body>
+</html>
