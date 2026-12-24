@@ -620,7 +620,7 @@
           "date": "2026-12-22",
           "zip": "https://github.com/CKestral/Kestral/releases/download/animal-company-v1.0.2/mods-1.0.2.zip",
           "size": 54096782,
-          "sha256": "3c21ae2fbc85cb751bfd79e652652d87aac2c64856ec4ea5e89e6608bb4f4ee9",
+          "sha256": "734590b1b2d821b68749d5b1f2bdb00680a178d6c11b9e1fe2b64df3908fc6a1",
           "entry": "Bu1qRootMenu/run.sh",
           "notes": [
             "bu1q root pack: run.sh + bu1q_injector + libbu1q.so, same layout as LethalApeRootMenu",
