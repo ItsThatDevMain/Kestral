@@ -661,7 +661,7 @@
           "size": 1210414,
           "sha256": "dd61d586f907a8219d73907ce626b7b61b2fe3478eb4ee2a82d75a1636bc2b23",
           "notes": [
-            "v2.0.1 fixes: restore repairs a damaged OBB tail (local header name length past EOF), a bad mod list no longer restores the stock OBB before it fails, version warning when the installed versionCode is not 101077954, optional console wait is 150 s (fits the Kestrel launcher)",
+            "v2.0.1 fixes: restore repairs a damaged OBB tail (local header name length past EOF), a bad mod list no longer restores the stock OBB before it fails, version warning when the installed versionCode is not 101077954, optional console wait is 150 s (manual --console use; the app does not pass --console)",
             "Same pack as 2.0.0: root-only OBB patch with Driftrinth mod containers (driftrinth-client + cosmeticz default; every-ending, no-speedcap, reward-shower optional), 35 KB restore sidecar, --restore, console injector opt-in (--console). Orion Drift bans all mods; cannot promise to be undetected"
           ],
           "files": [
@@ -947,7 +947,8 @@
           "sha256": "c79dc40c8a5e71de4d06753c105a395c9e95505b764ba272587b60ecb19290bd",
           "notes": [
             "Kestrel root console pack: run.sh + orion_injector + liborion_rt.so",
-            "v1.0.0: first Orion Drift pack (console bridge): runs the game's console commands from mods.txt when GEngine is ready; default mods.txt sets a2.HUD.Scale 1.15"
+            "v1.0.0: first Orion Drift pack (console bridge): runs the game's console commands from mods.txt when GEngine is ready; default mods.txt sets a2.HUD.Scale 1.15",
+            "Orion Drift bans all mods (server-side); the pack cannot promise to be undetected and was not tested on a headset. Use at your own risk"
           ],
           "files": [
             {
