@@ -153,8 +153,10 @@ python3.10 manage.py verify KST1...
 python3.10 manage.py events --limit 30
 ```
 
-From your PC, `python kestrelapk/tools/kestrel_key.py status` reads
-`kestrelapk/keys/issued.tsv` and asks this server about each key id. It prints
+From your PC, in the project folder that holds `kestrel/` and `kestrelapk/`,
+`python kestrelapk/tools/kestrel_key.py status` reads
+`kestrelapk/keys/issued.tsv` and asks the server named by `backendUrl` in
+`kestrel/app/config.js` (this server) about each key id. It prints
 one table (`active`, `not active` or `revoked`, with headset and note) and only
 reads, so it adds nothing to the database or the events list. Use
 `--server URL` for another server; `KESTREL_SERVER` changes the default.
