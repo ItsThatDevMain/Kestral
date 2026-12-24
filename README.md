@@ -7,7 +7,7 @@ Kestrel 2.0 is a full look-and-flow remake. It does not use the Kernel Launcher 
 ## What changed in 2.0
 
 - **New look:** a warm paper-and-ember theme. Serif headlines (Georgia), cream text on dark umber, chunky letterpress buttons, dashed "ticket" chips, paper "polaroid" frames for covers and a warm hatch background. No navy/cyan glass panels, no cold glow.
-- **New navigation:** one bottom cream dock with three tabs: **Home**, **Games**, **System**. There is no left rail and no top bar.
+- **New navigation:** one bottom cream dock with three tabs: **Home**, **Games**, **System**. There is no left rail and no Kernel-style top bar; one slim brand row holds the name and the Root chip.
 - **New flow:** the app opens straight on the shelf.
   - Home: a spotlight card for the picked game and an "On the shelf" grid with search and All / Installed / Updates filters.
   - Games: the full catalog grid with search and filters.
@@ -24,7 +24,7 @@ Kestrel 2.0 is a full look-and-flow remake. It does not use the Kernel Launcher 
 This repository is live at https://github.com/CKestral/Kestral (branch `main`). It holds the complete Kestrel 2.0 files: the launcher UI (`app/`), the website (`index.html`), the catalog (`games.json`, `games/`), the Android project (`android/`), the upload worker (`worker/`), the GitHub Actions build and the screenshots.
 
 - `app/config.js` points at `CKestral/Kestral`, so the app and the local preview read the catalog from `https://raw.githubusercontent.com/CKestral/Kestral/main/games.json`.
-- Do not change `games.json` names or `games/` paths, or `tools/add_game.py`; the launcher and the upload page expect them.
+- Do not rename `games.json` or move files in `games/`. The launcher reads them, and `tools/add_game.py` and the upload page write to them.
 - `worker/wrangler.toml` also points at `CKestral/Kestral`.
 
 Done on GitHub:
@@ -36,7 +36,7 @@ Still to do once (optional):
 
 - **Upload page:** the worker in `worker/` needs a free Cloudflare account; see "Upload page" below. Without it, add mods with `tools/add_game.py`.
 
-To ship a new app build: bump the version in `android/app/build.gradle`, `app/config.js` and `../kestrelapk/src/assets/app/config.js`, rebuild with `bash kestrelapk/build.sh`, then publish the APK on the upload page (**App update** tab) and push. Pushing a tag like `v2.0.0` also attaches the GitHub Actions build to a release, but that build uses the CI debug key and does not update the catalog by itself.
+To ship a new app build: bump the version in `android/app/build.gradle`, `app/config.js`, `../kestrelapk/src/assets/app/config.js` and `../kestrelapk/src/AndroidManifest.xml` (`versionName` and `versionCode`), rebuild with `bash kestrelapk/build.sh`, then publish the APK on the upload page (**App update** tab) and push. Pushing a tag like `v2.0.0` also attaches the GitHub Actions build to a release, but that build uses the CI debug key and does not update the catalog by itself.
 
 The built APK on this PC is `../kestrelapk/apk/kestrel.apk`. The folder `../kestrelapk/` holds the APK build: Java sources, `build.sh`, its own `config.js` and the keystore. Git ignores `*.apk`, so the APK is not in this repository; it lives on the GitHub Release.
 
