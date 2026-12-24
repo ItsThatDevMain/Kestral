@@ -440,7 +440,38 @@
       "package": "com.playgilla.gilla",
       "description": "Play Gilla's multiplayer VR ape horror game.",
       "cover": "games/gilla/cover.webp",
-      "versions": []
+      "versions": [
+        {
+          "version": "1.0.2",
+          "date": "2026-12-24",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.2/mods-1.0.2.zip",
+          "entry": "GillaRootMenu/run.sh",
+          "size": 226972,
+          "sha256": "fbd7eabc83b027028623760ae0c9601a15dc11e933483727f8ed26619c73ccb3",
+          "notes": [
+            "Gilla root pack: run.sh + gilla_injector + libgilla_rt.so",
+            "v1.0.2: Kestrel Menu (Aurora theme) for Gilla 0.1.0 (513271): player mods (speed, jump, slide, long arms, freeze self), world toggles (freeze monsters, apes invisible), giant/tiny self, save/tp tools"
+          ],
+          "files": [
+            {
+              "name": "GillaRootMenu/README.md",
+              "size": 1128
+            },
+            {
+              "name": "GillaRootMenu/run.sh",
+              "size": 9915
+            },
+            {
+              "name": "GillaRootMenu/libs/gilla_injector",
+              "size": 452928
+            },
+            {
+              "name": "GillaRootMenu/libs/libgilla_rt.so",
+              "size": 48224
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "orion-drift",
@@ -462,9 +493,39 @@
       "id": "animal-company",
       "name": "Animal Company",
       "package": "woosterGames.animalCompany",
-      "description": "bu1q menu for Animal Company",
+      "description": "Kestrel Menu for Animal Company",
       "cover": "games/animal-company/cover.webp",
       "versions": [
+        {
+          "version": "1.0.5",
+          "date": "2026-12-24",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.5/mods-1.0.5.zip",
+          "entry": "Bu1qRootMenu/run.sh",
+          "size": 71173785,
+          "sha256": "29a53cbd216197d803a82d9f211e2fcbc88a8c500b7bbd6230282bbcc0491dce",
+          "notes": [
+            "bu1q root pack: run.sh + bu1q_injector + libbu1q.so",
+            "v1.0.5: Kestrel Menu remake (new menu name + Ember theme; libbu1q.so patched; same injector and run.sh as v1.0.4)"
+          ],
+          "files": [
+            {
+              "name": "Bu1qRootMenu/README.md",
+              "size": 947
+            },
+            {
+              "name": "Bu1qRootMenu/run.sh",
+              "size": 10253
+            },
+            {
+              "name": "Bu1qRootMenu/libs/bu1q_injector",
+              "size": 2251352
+            },
+            {
+              "name": "Bu1qRootMenu/libs/libbu1q.so",
+              "size": 86975248
+            }
+          ]
+        },
         {
           "version": "1.0.4",
           "date": "2026-12-23",

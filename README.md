@@ -181,6 +181,7 @@ In the preview the root sheet is a stand-in for your root manager's own dialog.
 | `games/<id>/` | Each game's cover picture. The mod zips are release assets, not files in git. |
 | `index.html` | The website. Works as-is on GitHub Pages. |
 | `worker/` | The private upload page. Only your IP address can open it. |
+| `backend/` | Optional license server (Flask, runs on PythonAnywhere): key verify, activation record, status, revocation. Off until `backendUrl` is set in `app/config.js`. See `backend/README.md`. |
 | `tools/add_game.py` | Adds a game or a new mod version from the command line instead. |
 | `screenshots/` | PNG of each screen: `1-home`, `2-games`, `3-game`, `4-editions`, `5-launching`, `6-root`, `7-root-refused`, `8-system`, `9-website` from `preview.py --shots`, plus `10-upload.png` from the upload page. The website uses `1-home.png`. |
 | `.github/workflows/android.yml` | GitHub Actions workflow that checks the app build (`assembleDebug`). It does not upload the APK. |

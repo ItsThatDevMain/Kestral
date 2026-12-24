@@ -1,5 +1,6 @@
 "use strict";
-const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.1.2",repo:"",branch:"main"}, window.KESTREL_CONFIG||{});
+const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.1.2",repo:"",branch:"main",backendUrl:""}, window.KESTREL_CONFIG||{});
+const SERVER = String(CFG.backendUrl || "").replace(/\/+$/, "");   // optional license server (kestrel/backend); empty = offline
 const $ = id => document.getElementById(id);
 const stage = $("stage"), page = $("page"), dock = $("dock"), sheetWrap = $("sheetWrap"), toastEl = $("toast");
 const q = new URLSearchParams(location.search);
@@ -74,6 +75,23 @@ let lic = null;   // license status from the bridge: state ok / locked / bad / n
 async function refreshLicense(){
   if (!backend.license) return;
   try { lic = await backend.license("status"); } catch(e){ if (!lic) lic = {state:"none", detail:String(e && e.message || e)}; }
+  if (SERVER && lic && lic.state === "ok") await serverStatus();
+}
+/* ---------- license server (optional, only when CFG.backendUrl is set) ---------- */
+async function serverCall(path, body){
+  if (!SERVER) return null;
+  const ctl = typeof AbortController === "function" ? new AbortController() : null;
+  const timer = ctl ? setTimeout(() => ctl.abort(), 4000) : 0;
+  try {
+    const r = await fetch(SERVER + "/api/" + path, {method: body ? "POST" : "GET", headers: body ? {"Content-Type":"application/json"} : undefined, body: body ? JSON.stringify(body) : undefined, signal: ctl ? ctl.signal : undefined});
+    return await r.json();
+  } catch(e){ return null; } finally { if (timer) clearTimeout(timer); }
+}
+async function serverStatus(){
+  if (!SERVER || !lic || lic.state !== "ok" || !lic.keyId) return null;
+  const s = await serverCall("license/status?key_id=" + encodeURIComponent(lic.keyId) + "&hwid=" + encodeURIComponent(lic.hwid || ""));
+  if (s && s.state) lic.server = s.state;
+  return s;
 }
 let route = {name:"home"}, filter = "all", query = "", tab = "pack";
 let running = null, job = null, sheetOpen = false;
@@ -336,6 +354,7 @@ function pSystem(){
     <div class="sys">
       <div class="panel lic"><h3>License</h3><div class="rows">
           <div><span>Status</span><b style="color:${li[1]}">${li[0]}</b></div>
+          ${L.server ? `<div><span>Server</span><b style="color:${L.server === "ok" ? "var(--sage)" : "var(--honey)"}">${esc({"ok":"Active","none":"Not on server yet","locked":"Locked to another headset","revoked":"Revoked","bad":"Refused"}[L.server] || L.server)}</b></div>` : ""}
           <div><span>Key ID</span><b>${esc(L.keyId || "None")}</b></div>
           ${L.state === "locked" && L.bound ? `<div><span>Locked to</span><b>${esc(L.bound)}</b></div>` : ""}
           <div><span>This headset</span><b>${esc(L.hwid || "Unknown")}</b></div>
@@ -602,8 +621,12 @@ stage.addEventListener("click", async e => {
         const box = $("keyin"), key = box ? box.value.trim() : "";
         if (!key){ toast("Paste your key first."); if (box) box.focus(); return; }
         try { lic = await backend.license("activate", key); } catch(e){ lic = {state:"bad", detail:String(e && e.message || e), hwid:lic && lic.hwid, file:lic && lic.file}; }
+        if (lic.state === "ok" && SERVER){
+          const s = await serverCall("license/activate", {key: key, hwid: lic.hwid || ""});
+          lic.server = s && s.state ? s.state : "offline";
+        }
         render();
-        if (lic.state === "ok") toast("Key locked to this headset.");
+        if (lic.state === "ok") toast(lic.server === "revoked" ? "Key saved on this headset, but the server says it was revoked." : lic.server === "locked" ? "Key saved on this headset, but the server says it is locked to another headset." : lic.server === "offline" ? "Key locked to this headset. The license server did not answer." : "Key locked to this headset.");
         else { const nb = $("keyin"); if (nb){ nb.value = key; nb.focus(); } toast(lic.state === "locked" ? "That key is locked to another headset." : "That key is not valid."); }
       } else {
         await refreshLicense(); render();
