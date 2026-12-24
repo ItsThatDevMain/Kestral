@@ -123,7 +123,17 @@ async function loadManifest(){
   throw new Error("Could not load games.json");
 }
 // Versions can be added or deleted between loads, so a picked position from the old list is dropped.
-function setCatalog(m){ M = m; for (const k in chosen) delete chosen[k]; }
+// An installed record that no longer matches a version in the catalog (a removed game or edition) is dropped too:
+// a game with no packs yet must never show an "Installed" stamp from an old, removed pack.
+function pruneInstalled(){
+  let changed = false;
+  for (const id in installed){
+    const g = M.games.find(x => x.id === id);
+    if (!g || !g.versions.some(v => v.version === installed[id])){ delete installed[id]; changed = true; }
+  }
+  if (changed) save();
+}
+function setCatalog(m){ M = m; for (const k in chosen) delete chosen[k]; pruneInstalled(); }
 const coverUrl = g => g.cover ? new URL(g.cover, M.base).href : "";
 const preload = g => new Promise(res => { if (!g || !g.cover) return res(); const i = new Image(); i.onload = i.onerror = res; i.src = coverUrl(g); setTimeout(res, 4000); });
 const hue = g => { let h = 0; for (const c of g.id) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
