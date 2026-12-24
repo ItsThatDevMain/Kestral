@@ -479,7 +479,42 @@
       "package": "com.AnotherAxiom.A2",
       "description": "Another Axiom's robot sports game in space.",
       "cover": "games/orion-drift/cover.webp",
-      "versions": []
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/orion-v1.0.0/mods-1.0.0.zip",
+          "entry": "OrionRootMenu/run.sh",
+          "size": 223468,
+          "sha256": "c79dc40c8a5e71de4d06753c105a395c9e95505b764ba272587b60ecb19290bd",
+          "notes": [
+            "Kestrel root console pack: run.sh + orion_injector + liborion_rt.so",
+            "v1.0.0: first Orion Drift pack (console bridge): runs the game's console commands from mods.txt when GEngine is ready; default mods.txt sets a2.HUD.Scale 1.15"
+          ],
+          "files": [
+            {
+              "name": "OrionRootMenu/README.md",
+              "size": 2243
+            },
+            {
+              "name": "OrionRootMenu/mods.txt",
+              "size": 2111
+            },
+            {
+              "name": "OrionRootMenu/run.sh",
+              "size": 12653
+            },
+            {
+              "name": "OrionRootMenu/libs/liborion_rt.so",
+              "size": 11816
+            },
+            {
+              "name": "OrionRootMenu/libs/orion_injector",
+              "size": 453440
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "ug",
