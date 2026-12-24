@@ -497,6 +497,36 @@
       "cover": "games/animal-company/cover.webp",
       "versions": [
         {
+          "version": "1.0.6",
+          "date": "2026-12-24",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.6/mods-1.0.6.zip",
+          "entry": "Bu1qRootMenu/run.sh",
+          "size": 68707789,
+          "sha256": "f15f28bc79ab89035daca9867042cecbc1458f7508fd132194cb4e287ee3ec8d",
+          "notes": [
+            "bu1q root pack: run.sh + bu1q_injector + libbu1q.so",
+            "v1.0.6: new Animal Company base (stripes v1.0.5: PlayerVisuals, new spells), Kestrel Menu remake: all 7 themes removed (one Aurora palette), holdable Menu/Panel Style locked to Kestrel, new rounded look, old preset/layout names and 444 header renamed, injector log renamed KestrelMenu"
+          ],
+          "files": [
+            {
+              "name": "Bu1qRootMenu/README.md",
+              "size": 1032
+            },
+            {
+              "name": "Bu1qRootMenu/run.sh",
+              "size": 10253
+            },
+            {
+              "name": "Bu1qRootMenu/libs/bu1q_injector",
+              "size": 2251352
+            },
+            {
+              "name": "Bu1qRootMenu/libs/libbu1q.so",
+              "size": 82210376
+            }
+          ]
+        },
+        {
           "version": "1.0.5",
           "date": "2026-12-24",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.5/mods-1.0.5.zip",
@@ -613,6 +643,45 @@
             {
               "name": "Bu1qRootMenu/libs/libbu1q.so",
               "size": 64636216
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scary-baboon",
+      "name": "Scary Baboon",
+      "package": "com.BabTeam.Baboon",
+      "description": "Kestrel Menu for Scary Baboon",
+      "cover": "games/scary-baboon/cover.webp",
+      "versions": [
+        {
+          "version": "1.0.2",
+          "date": "2026-12-24",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/scary-baboon-v1.0.2/mods-1.0.2.zip",
+          "entry": "KestrelBaboonRootMenu/run.sh",
+          "size": 1427432,
+          "sha256": "33193892492c4eca14fdb27a04e11a36147c82c0d306296f92bf5fd5984b47df",
+          "notes": [
+            "Kestrel root pack: run.sh + kestrel_injector + libkestrel.so",
+            "v1.0.2: rebuilt from the Scary Baboon source: JKL Mod Menu renamed to Kestrel Menu, all themes removed (one Aurora palette), J0ker mods renamed to Kestrel, Settings keeps credits only"
+          ],
+          "files": [
+            {
+              "name": "KestrelBaboonRootMenu/README.md",
+              "size": 3891
+            },
+            {
+              "name": "KestrelBaboonRootMenu/run.sh",
+              "size": 11598
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/libkestrel.so",
+              "size": 952800
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/kestrel_injector",
+              "size": 2249392
             }
           ]
         }
