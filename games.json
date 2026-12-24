@@ -451,6 +451,14 @@
       "versions": []
     },
     {
+      "id": "ug",
+      "name": "UG",
+      "package": "com.ContinuumXR.UG",
+      "description": "Play UG, the caveman VR game with monkeys and dinosaurs.",
+      "cover": "games/ug/cover.webp",
+      "versions": []
+    },
+    {
       "id": "animal-company",
       "name": "Animal Company",
       "package": "woosterGames.animalCompany",
