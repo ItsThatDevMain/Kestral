@@ -1,5 +1,5 @@
 "use strict";
-const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.1.1",repo:"",branch:"main"}, window.KESTREL_CONFIG||{});
+const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.1.2",repo:"",branch:"main"}, window.KESTREL_CONFIG||{});
 const $ = id => document.getElementById(id);
 const stage = $("stage"), page = $("page"), dock = $("dock"), sheetWrap = $("sheetWrap"), toastEl = $("toast");
 const q = new URLSearchParams(location.search);
@@ -87,7 +87,7 @@ const repoSet = !!(CFG.repo && !/YOUR_GITHUB_USER/.test(CFG.repo));
 const source = () => repoSet ? "github.com/" + CFG.repo : "Local preview";
 const game = id => M && M.games.find(g => g.id === id);
 const ver = g => g.versions[chosen[g.id] || 0];
-const hasUpdate = g => installed[g.id] && installed[g.id] !== g.versions[0].version;
+const hasUpdate = g => !!(installed[g.id] && g.versions[0] && installed[g.id] !== g.versions[0].version);
 // A pack is a zip with a run.sh in it. Source code and docs inside the zip are not shown.
 const NOISE = /\.(c|cc|cpp|h|hpp|txt|md|mk|cmake|gradle)$|(^|\/)(build\.sh|license|notice[^\/]*)$/i;
 const mods = v => (v.files || []).filter(f => !NOISE.test(f.name));
@@ -115,7 +115,8 @@ async function loadManifest(){
       if (!r.ok) continue;
       const m = await r.json();
       m.base = u.replace(/games\.json.*$/, "");
-      m.games = (m.games || []).filter(g => g.versions && g.versions.length);
+      m.games = (m.games || []).filter(g => g && g.id);   // a game with no mod packs yet stays listed
+      m.games.forEach(g => { if (!Array.isArray(g.versions)) g.versions = []; });
       return m;
     } catch(e){}
   }
@@ -189,10 +190,11 @@ function pHome(){
     page.innerHTML = topbar() + `<div class="state"><b>The shelf is empty.</b><span>Add a game with tools/add_game.py, or reload the catalog in System.</span><button class="b ember" data-act="reload">${ic.refresh}Reload catalog</button></div>`;
     return;
   }
-  const f = game(running) || (job && game(job.id)) || games.find(g => installed[g.id]) || games[0];
+  const f = game(running) || (job && game(job.id)) || games.find(g => installed[g.id] && g.versions.length) || games.find(g => g.versions.length) || games[0];
   const fv = ver(f), fBusy = job && job.id === f.id, fInst = installed[f.id];
   const spotBtn = fBusy ? `<button class="b ember lg" disabled><span class="spin"></span>${esc(job.label)}</button>`
     : running === f.id ? `<button class="b rose lg" data-play="${esc(f.id)}">${ic.stop}Stop</button>`
+    : !fv ? `<button class="b lg" disabled>No packs yet</button>`
     : `<button class="b ember lg" data-play="${esc(f.id)}">${ic.play}${!fInst ? "Install &amp; launch" : fInst === fv.version ? "Launch" : "Update &amp; launch"}</button>`;
   page.innerHTML = topbar() + `
     <section class="spot">
@@ -202,7 +204,7 @@ function pHome(){
         <p>${esc(f.description || "")}</p>
         <div class="cta">${spotBtn}<button class="lnk" data-game="${esc(f.id)}">Look inside ${ic.chev}</button></div>
       </div>
-      <div class="polaroid">${art(f)}<div class="cap"><span>${esc(f.name)}</span><span>v${esc(fv.version)}</span></div></div>
+      <div class="polaroid">${art(f)}<div class="cap"><span>${esc(f.name)}</span><span>${fv ? "v" + esc(fv.version) : "No packs yet"}</span></div></div>
     </section>
     <div class="sec-head">
       <h3>On the shelf</h3><span class="count">${games.length} game${games.length === 1 ? "" : "s"}</span>
@@ -225,12 +227,13 @@ function drawShelf(){
 function card(g, i){
   const v = g.versions[0], busy = job && job.id === g.id, isRun = running === g.id;
   const stamp = isRun ? '<span class="stamp run">Running</span>' : hasUpdate(g) ? '<span class="stamp upd">Update</span>' : installed[g.id] ? '<span class="stamp">Installed</span>' : "";
+  // A game with no mod packs yet has no play button and says so.
+  const btn = v ? `<button class="play${isRun ? " stop" : ""}" data-play="${esc(g.id)}" title="${isRun ? "Stop" : "Launch"}">${busy ? '<span class="spin"></span>' : isRun ? ic.stop : ic.play}</button>` : "";
+  const sub = v ? `<span>v${esc(v.version)}</span><span>&middot;</span><span>${size(v.size)}</span><span class="st${installed[g.id] ? "" : " off"}">${installed[g.id] ? "Ready" : "Not installed"}</span>` : `<span>No packs yet</span>`;
   return `<article class="card" style="--i:${i}" data-game="${esc(g.id)}">
-    <div class="cover">${art(g)}${stamp}
-      <button class="play${isRun ? " stop" : ""}" data-play="${esc(g.id)}" title="${isRun ? "Stop" : "Launch"}">${busy ? '<span class="spin"></span>' : isRun ? ic.stop : ic.play}</button>
-    </div>
+    <div class="cover">${art(g)}${stamp}${btn}</div>
     <h4>${esc(g.name)}</h4>
-    <div class="sub"><span>v${esc(v.version)}</span><span>&middot;</span><span>${size(v.size)}</span><span class="st${installed[g.id] ? "" : " off"}">${installed[g.id] ? "Ready" : "Not installed"}</span></div>
+    <div class="sub">${sub}</div>
   </article>`;
 }
 
@@ -256,30 +259,32 @@ const EXT = {sh:"#ffd27a", bin:"#c99cff", so:"#ffa66b", pak:"#93d9b2", json:"#ff
 function pStage(){
   if (!M) return go("home");
   const g = game(route.id); if (!g) return go("games");
-  const vi = chosen[g.id] || 0, v = g.versions[vi], inst = installed[g.id], ms = mods(v), busy = job && job.id === g.id;
-  const label = !inst ? "Install & launch" : inst === v.version ? "Launch" : (vi === 0 ? "Update" : "Switch") + " & launch";
+  const vi = chosen[g.id] || 0, v = g.versions[vi] || null, inst = installed[g.id], ms = v ? mods(v) : [], busy = job && job.id === g.id;
+  const vv = v ? v.version : "";
+  const label = !inst ? "Install & launch" : inst === vv ? "Launch" : (vi === 0 ? "Update" : "Switch") + " & launch";
   const action = busy ? `<div class="prog"><div class="plabel"><span class="spin"></span><span>${esc(job.label)}</span><b>${job.pct}%</b></div><div class="ptrack"><i style="width:${job.pct}%"></i></div></div>`
     : running === g.id ? `<button class="b rose lg" data-play="${esc(g.id)}">${ic.stop}Stop</button>`
+    : !v ? `<button class="b lg" disabled>No packs yet</button>`
     : !entry(v) ? `<button class="b lg" disabled>${ic.warn}No run.sh in this pack</button>`
     : `<button class="b ember lg" data-play="${esc(g.id)}">${ic.play}${label}</button>`;
+  const meta = v ? `<span>v${esc(vv)}${vi === 0 ? " &middot; latest" : ""}</span>${v.date ? `<span>${esc(v.date)}</span>` : ""}<span>${size(v.size)}</span>` : `<span>No packs yet</span>`;
   page.innerHTML = topbar() + `
     <button class="back" data-go="games">${ic.arrow}All games</button>
     <section class="stage">
-      <div class="frame">${art(g)}<div class="cap"><span>${esc(g.name)}</span><span>v${esc(v.version)}</span></div></div>
+      <div class="frame">${art(g)}<div class="cap"><span>${esc(g.name)}</span><span>${v ? "v" + esc(vv) : "No packs yet"}</span></div></div>
       <div class="sinfo">
-        <div class="eyebrow"><i></i>${running === g.id ? "On stage now" : inst === v.version ? "On your shelf" : hasUpdate(g) ? "Update waiting" : "In the catalog"}</div>
+        <div class="eyebrow"><i></i>${running === g.id ? "On stage now" : inst && v && inst === vv ? "On your shelf" : hasUpdate(g) ? "Update waiting" : "In the catalog"}</div>
         <h1>${esc(g.name)}</h1>
         <p class="desc">${esc(g.description || "")}</p>
         <div class="tickets">
           <span>${esc(g.package || g.id)}</span>
-          <span>v${esc(v.version)}${vi === 0 ? " &middot; latest" : ""}</span>
-          ${v.date ? `<span>${esc(v.date)}</span>` : ""}
-          <span>${size(v.size)}</span>
+          ${meta}
           ${running === g.id ? `<span class="ok">Running</span>` : hasUpdate(g) ? `<span class="warn">Update ready</span>` : inst ? `<span class="ok">Installed v${esc(inst)}</span>` : ""}
         </div>
       </div>
       <div class="sact">${action}${busy ? `<button class="b sm" data-cancel>Cancel</button>` : ""}<small>${inst ? "Installed: v" + esc(inst) : "Not installed yet"}</small></div>
     </section>
+    ${!v ? `<div class="files"><div class="empty">No mod packs for ${esc(g.name)} yet. When a pack is added to the catalog, it shows up here.</div></div>` : `
     <div class="tabs2">
       <button class="tab${tab === "pack" ? " on" : ""}" data-tab="pack">Pack files <b>${ms.length}</b></button>
       <button class="tab${tab === "editions" ? " on" : ""}" data-tab="editions">Editions <b>${g.versions.length}</b></button>
@@ -291,7 +296,7 @@ function pStage(){
           <div class="vn">${esc((x.notes || []).join(" / ") || "No notes")}</div></div>
         <div class="vd">${esc(x.date || "")}<br>${size(x.size)} &middot; ${esc((x.sha256 || "").slice(0, 8))}</div>
         <button class="b sm${i === vi ? " picked" : ""}" data-ver="${i}">${i === vi ? ic.check + "Selected" : "Select"}</button>
-      </div>`).join("")}</div>`}`;
+      </div>`).join("")}</div>`}`}`;
 }
 function fileCard(f){
   const file = base(f.name), ext = file.includes(".") ? file.split(".").pop().toLowerCase() : "bin", r = role(f.name);
@@ -429,7 +434,9 @@ async function ensureRoot(){
 async function play(g){
   if (!g || job) return;
   if (running === g.id){ await quietStop(g); running = null; render(); return; }
-  if (!entry(ver(g))){ toast("This pack has no run.sh, so it cannot start."); return; }
+  const v = ver(g);
+  if (!v){ toast("No mod packs for " + g.name + " yet."); return; }
+  if (!entry(v)){ toast("This pack has no run.sh, so it cannot start."); return; }
   // The license key must be on this headset and locked to it. The app checks again before run.sh.
   await refreshLicense();
   if (!lic || lic.state !== "ok"){
@@ -441,7 +448,7 @@ async function play(g){
   }
   if (!await ensureRoot()) return;
   if (route.name !== "game" || route.id !== g.id){ route = {name:"game", id:g.id}; render(); page.scrollTop = 0; reveal(); }
-  start(g, ver(g));
+  start(g, v);
 }
 async function cancel(){
   const g = job && game(job.id); if (!g) return;
@@ -617,7 +624,7 @@ stage.addEventListener("click", async e => {
       const g = M.games[+q.get("sel") || 0] || M.games[0];
       route = {name:"game", id:g.id}; tab = q.get("tab") === "editions" ? "editions" : "pack";
       render();
-      if (q.get("start")) start(g, ver(g));
+      if (q.get("start")){ const v = ver(g); if (v) start(g, v); }
     } else { route = {name:"home"}; render(); }
     return;
   }

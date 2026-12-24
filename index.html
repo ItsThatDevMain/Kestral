@@ -156,7 +156,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
 <script src="app/config.js"></script>
 <script>
 "use strict";
-const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.1.1",repo:"",branch:"main",price:0,cashApp:"",cashUrl:""}, window.KESTREL_CONFIG||{});
+const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.1.2",repo:"",branch:"main",price:0,cashApp:"",cashUrl:""}, window.KESTREL_CONFIG||{});
 const params = new URLSearchParams(location.search);
 const PRICE = +CFG.price > 0 ? "$" + (+CFG.price) : "";
 const cashTag = (String(CFG.cashApp || "").trim().replace(/^\$/, "").match(/^[A-Za-z0-9_]{1,20}$/) || [""])[0];
@@ -203,8 +203,16 @@ function icon(g){
 }
 function project(g){
   const latest = g.versions[0], p = el("article", "proj"), row = el("div", "prow"), mid = el("div"), side = el("div", "side");
-  const h = el("h3", "", g.name); h.append(el("small", "", g.package || ""));
+  const h = el("h3", "", g.name); if (g.package) h.append(el("small", "", g.package));
   const chips = el("div", "chips");
+  if (!latest){
+    // A game can be listed before its first mod pack: no download button and no edition history.
+    chips.append(el("span", "g", "No packs yet"));
+    mid.append(h, el("p", "", g.description || ""), chips);
+    row.append(icon(g), mid);
+    p.append(row);
+    return p;
+  }
   chips.append(el("span", "g", "v" + latest.version), el("span", "", modCount(latest) + " files"), el("span", "", size(latest.size)), el("span", "", "Updated " + (latest.date || "")));
   mid.append(h, el("p", "", g.description || ""), chips);
   side.append(link("b ember", "Download mods", latest.zip, true));
@@ -266,7 +274,7 @@ function renderApp(app){
 }
 
 fetch("games.json", {cache:"no-store"}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(m => {
-  const games = (m.games || []).filter(g => g.versions && g.versions.length), list = $("list");
+  const games = (m.games || []).filter(g => g && g.id && Array.isArray(g.versions)), list = $("list");   // games with no packs yet stay listed
   $("count").textContent = games.length + " games  \u00b7  " + games.reduce((n,g) => n + g.versions.length, 0) + " mod packs";
   const draw = () => {
     const s = $("q").value.toLowerCase(), vis = games.filter(g => g.name.toLowerCase().includes(s));

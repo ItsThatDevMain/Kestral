@@ -28,7 +28,7 @@ SHOTS = [  # (file name, page, virtual milliseconds to let it run[, window size]
     ("6-root", "app/index.html?screen=root&shot=1", 5000),
     ("7-root-refused", "app/index.html?screen=denied&shot=1", 5000),
     ("8-system", "app/index.html?screen=system&shot=1", 5000),
-    ("9-website", "index.html", 5000, "1280,1900"),
+    ("9-website", "index.html", 5000, "1280,2120"),
 ]
 
 
