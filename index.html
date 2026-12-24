@@ -102,6 +102,10 @@ summary:hover{color:var(--honey)}
 #appbox .empty span{font-size:14px}
 footer{margin-top:66px;border-top:1px solid var(--line);background:rgba(14,9,7,.6)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-top:22px;padding-bottom:26px;font:600 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.proj p.paynote{margin-top:8px;color:var(--honey);font-size:13.5px}
+.thanks{display:flex;flex-direction:column;gap:3px;margin-bottom:16px;padding:16px 20px;border-radius:18px;border:1.5px solid rgba(147,217,178,.45);background:rgba(147,217,178,.08)}
+.thanks b{color:var(--sage);font:600 21px/1.2 var(--serif)}
+.thanks span{font-size:14.5px;color:var(--text)}
 @media (max-width:880px){.hero{grid-template-columns:1fr;padding-top:42px}.prow{grid-template-columns:74px minmax(0,1fr)}.icon{width:74px;height:74px}.side{grid-column:1/-1}.vr{flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -152,7 +156,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
 <script src="app/config.js"></script>
 <script>
 "use strict";
-const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.0.0",repo:"",branch:"main"}, window.KESTREL_CONFIG||{});
+const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.0.0",repo:"",branch:"main",price:0,buyUrl:""}, window.KESTREL_CONFIG||{});
+const params = new URLSearchParams(location.search);
+const PRICE = +CFG.price > 0 ? "$" + (+CFG.price) : "";
+const buyUrl = CFG.buyUrl && !/YOUR_|PASTE/i.test(CFG.buyUrl) ? CFG.buyUrl : "";
 // On GitHub Pages the repository is read from the address, so no setup is needed there.
 const pages = location.hostname.match(/^([^.]+)\.github\.io$/);
 const detected = pages ? pages[1] + "/" + (location.pathname.split("/")[1] || pages[0]) : "";
@@ -171,15 +178,17 @@ $("foot-left").textContent = CFG.name + " v" + CFG.version;
 if (repo){
   $("navlinks").append(link("b", "GitHub", "https://github.com/" + repo));
 }
-let dlBtn = null;
-function setDownload(ver, href){
-  if (!dlBtn){
-    dlBtn = link("b ember lg", "", href, true);
-    $("cta").prepend(dlBtn);
+let heroBtn = null;
+function setHero(label, href, dl){
+  if (!heroBtn){
+    heroBtn = link("b ember lg", "", href, dl);
+    $("cta").prepend(heroBtn);
   }
-  dlBtn.href = href;
-  dlBtn.textContent = "Download the app  v" + ver;
+  heroBtn.href = href;
+  heroBtn.textContent = label;
+  if (dl) heroBtn.setAttribute("download", ""); else heroBtn.removeAttribute("download");
 }
+function setDownload(ver, href){ setHero("Download the app  v" + ver, href, true); }
 
 function icon(g){
   const box = el("div", "icon");
@@ -216,8 +225,11 @@ function appCard(app){
   const h = el("h3", "", CFG.name); h.append(el("small", "", "v" + latest.version));
   const chips = el("div", "chips");
   chips.append(el("span", "g", "v" + latest.version), el("span", "", size(latest.size)), el("span", "", "Updated " + (latest.date || "")));
-  mid.append(h, el("p", "", (latest.notes || []).join("  /  ") || "Install this on the headset and sideload it."), chips);
-  side.append(link("b ember", "Download v" + latest.version, latest.apk, true));
+  if (buyUrl && PRICE) chips.append(el("span", "g", "One-time " + PRICE));
+  mid.append(h, el("p", "", (latest.notes || []).join("  /  ") || "Install this on the headset and sideload it."));
+  if (buyUrl) mid.append(el("p", "paynote", "Checkout by Polar. After payment, your download link and receipt arrive by email."));
+  mid.append(chips);
+  side.append(buyUrl ? link("b ember", "Buy v" + latest.version + (PRICE ? " - " + PRICE : ""), buyUrl) : link("b ember", "Download v" + latest.version, latest.apk, true));
   row.append(box, mid, side);
   const hist = el("details");
   hist.append(el("summary", "", "Version history (" + app.versions.length + ")"));
@@ -225,11 +237,16 @@ function appCard(app){
     const r = el("div", "vr" + (i ? " old" : "")), m = el("div", "vm");
     m.append(el("b", "", "v" + v.version + (i === 0 ? "  -  latest" : "")), el("div", "", (v.notes || []).join("  /  ") || "No notes"));
     if (v.sha256) m.append(el("div", "sha", "sha256 " + v.sha256));
-    r.append(el("div", "vb", "v" + v.version), m, el("div", "d", [v.date, size(v.size)].filter(Boolean).join("  ")), link("b sm", "Download", v.apk, true));
+    r.append(el("div", "vb", "v" + v.version), m, el("div", "d", [v.date, size(v.size)].filter(Boolean).join("  ")), buyUrl ? link("b sm", "Buy", buyUrl) : link("b sm", "Download", v.apk, true));
     hist.append(r);
   });
   p.append(row, hist);
   return p;
+}
+function thanks(){
+  const t = el("div", "thanks");
+  t.append(el("b", "", "Thanks for buying " + CFG.name + "!"), el("span", "", "Your download link and receipt are on the way by email from Polar. Keep that email for future Kestrel updates."));
+  return t;
 }
 function renderApp(app){
   const box = $("appbox"); box.textContent = "";
@@ -241,7 +258,8 @@ function renderApp(app){
   }
   const latest = app.versions[0];
   $("appver").textContent = "v" + latest.version;
-  setDownload(latest.version, latest.apk);
+  if (buyUrl){ setHero("Buy " + CFG.name + (PRICE ? " - " + PRICE : ""), buyUrl, false); if (params.get("bought")) box.append(thanks()); }
+  else setDownload(latest.version, latest.apk);
   box.append(appCard(app));
 }
 

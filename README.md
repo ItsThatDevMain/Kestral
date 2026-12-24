@@ -2,12 +2,12 @@
 
 Kestrel is a mod shelf for rooted Android and Quest headsets, plus the catalog it reads from. This repository holds the launcher UI (`app/`), the catalog website (`index.html`), the Android app (`android/`), the catalog (`games.json`) and the upload tools.
 
-Kestrel 2.0 is a full look-and-flow remake. It does not use the Kernel Launcher layout or screens.
+Kestrel 2.0 is a full look-and-flow remake. It does not use the old launcher layout or screens.
 
 ## What changed in 2.0
 
 - **New look:** a warm paper-and-ember theme. Serif headlines (Georgia), cream text on dark umber, chunky letterpress buttons, dashed "ticket" chips, paper "polaroid" frames for covers and a warm hatch background. No navy/cyan glass panels, no cold glow.
-- **New navigation:** one bottom cream dock with three tabs: **Home**, **Games**, **System**. There is no left rail and no Kernel-style top bar; one slim brand row holds the name and the Root chip.
+- **New navigation:** one bottom cream dock with three tabs: **Home**, **Games**, **System**. There is no left rail and no old-style top bar; one slim brand row holds the name and the Root chip.
 - **New flow:** the app opens straight on the shelf.
   - Home: a spotlight card for the picked game and an "On the shelf" grid with search and All / Installed / Updates filters.
   - Games: the full catalog grid with search and filters.
@@ -31,6 +31,7 @@ Done on GitHub:
 
 - **GitHub Pages is on.** The website is live at https://ckestral.github.io/Kestral/ and reads the catalog from `games.json` in this repository.
 - **The app build is published.** Release `app-v2.0.0` holds `kestrel-2.0.0.apk` (SHA-256 `8f0c09f9d50f378d30eca4fcfc665043ceda9c8404bfa4a4ac0cd0ef89ed91e9`), and `games.json` lists it under `app`, so the website shows "Download the app v2.0.0". Install it on the headset with `adb install`, or copy the APK to the headset.
+- **All mod zips live here.** Every game version in `games.json` points at a release in this repository: `gorilla-tag-v1.0.3`, `gorilla-tag-v1.0.1`, `gorilla-tag-v1.0.0`, `lethal-ape-v1.0.0`, `animal-company-v1.0.4`, `animal-company-v1.0.3`, `animal-company-v1.0.2`. The catalog no longer links to any other repository.
 
 Still to do once (optional):
 
@@ -44,16 +45,44 @@ The APK reads the catalog repo from `../kestrelapk/src/assets/app/config.js` (cu
 
 GitHub Pages serves `index.html` and `app/` from the repository root, and the app reads `games.json` from `raw.githubusercontent.com/CKestral/Kestral/main`.
 
-The games already in `games.json` came from the original Kernel Launcher catalog. Their mod zip links point at the original repository's Releases, so they keep working. New mods you upload go to your own repository.
+## Mod packs in this repository
 
-## Moving the existing mods
+All seven mod packs are release assets in this repository, and `games.json` links only to `CKestral/Kestral`:
 
-To host an existing mod's zip in your own repository, pick one way:
+| Release tag | Asset | Pack |
+| --- | --- | --- |
+| `gorilla-tag-v1.0.3`, `gorilla-tag-v1.0.1`, `gorilla-tag-v1.0.0` | `mods-<version>.zip` | Gorilla Tag (`SeralythRootMenu`, `ii-menu-quest-tag-android`) |
+| `lethal-ape-v1.0.0` | `mods-1.0.0.zip` | Lethal Ape (`LethalApeRootMenu`) |
+| `animal-company-v1.0.4`, `animal-company-v1.0.3`, `animal-company-v1.0.2` | `mods-<version>.zip` | Animal Company (`Bu1qRootMenu`) |
 
-- Publish the zip again with the upload page or `tools/add_game.py` under a new version number (for example `1.0.4`). That uploads it to your Releases and updates `games.json`.
-- Or make a release on your repository with the same tag and asset name (for example tag `gorilla-tag-v1.0.3`, asset `mods-1.0.3.zip`), upload the same zip, then replace the old `owner/repo` in the `zip` links in `games.json`.
+The Animal Company packs use the bu1q names everywhere: the folder is `Bu1qRootMenu`, the injector is `libs/bu1q_injector` and the payload is `libs/libbu1q.so`. The payload text strings (SONAME, banner, source paths, credit text) and `run.sh` use the new names too, and the catalog description, notes and file list match. The sizes and SHA-256 values in `games.json` are from the new zips. The Lethal Ape pack's root menu credit now reads `Kestrel`; the Gorilla Tag zips are unchanged. The folder `../bu1q_pack/` on this PC holds the same bu1q 1.0.4 pack and the full change list.
 
 The upload page never overwrites a published version number, and the `removed` list in `games.json` still blocks the deleted version numbers.
+
+## Price: $5
+
+The website can sell the Kestrel app as a one-time $5 purchase through Polar (polar.sh; a payment service that handles checkout, sales tax and receipts, and sends the buyer a download link). `app/config.js` holds the price and the checkout link:
+
+```js
+price: 5,
+buyUrl: ""
+```
+
+- **While `buyUrl` is empty**, the website shows the free "Download the app" button (this is also what the current screenshots show).
+- **After `buyUrl` is set**, the hero button reads "Buy Kestrel - $5" and the app card shows "Buy v2.0.0 - $5" with a "One-time $5" ticket; the free APK link is no longer on the page. Buyers pay on Polar, get the APK from the File Downloads benefit and get a receipt by email; after payment they land on `https://ckestral.github.io/Kestral/?bought=1#app`, which shows a thank-you note.
+
+To turn it on:
+
+1. Make a Polar account, then **Catalog > Products > New**: one-time product "Kestrel" at **$5**.
+2. Add a **File Downloads** benefit and upload `kestrelapk/apk/kestrel.apk` (the signed 2.0.0 build).
+3. **Catalog > Checkout Links > New**: pick the product, set the Success URL to `https://ckestral.github.io/Kestral/?bought=1#app`, create the link and copy it (`https://buy.polar.sh/polar_cl_...`).
+4. Put that link in `app/config.js` as `buyUrl` and push. The live pages update in about a minute. Run `python preview.py --shots` if you want the website screenshot to show the paid button.
+
+Notes:
+
+- The $5 is for the Kestrel app only. The mod packs are free mods made by other authors and stay free.
+- A static GitHub Pages site cannot hide a public GitHub Release asset. The release URL stays public, so the buy button is the storefront and not a lock. Real enforcement needs a license key check before the app is delivered.
+- Read Polar's acceptable use policy before you publish the product.
 
 ## See it
 
@@ -65,7 +94,7 @@ python preview.py --shots    # save a PNG of every screen into screenshots/
 
 Only Python 3 and Edge or Chrome are needed.
 
-The screenshots in `screenshots/` were made with `python preview.py --shots`; the catalog tile shows `github.com/CKestral/Kestral`. The preview uses `?shot=1`, which turns off the entrance animations so the pictures are the same every time.
+The screenshots in `screenshots/` were made with `python preview.py --shots`; the catalog tile shows `github.com/CKestral/Kestral`. The preview uses `?shot=1`, which turns off the entrance animations so the pictures are the same every time. The website screenshots show the free download button until `buyUrl` is set; run `python preview.py --shots` again after that.
 
 Flow: **Open** -> shelf -> pick a game -> **Launch** -> root side sheet -> install and run.
 In the preview the root sheet is a stand-in for your root manager's own dialog.
@@ -75,9 +104,9 @@ In the preview the root sheet is a stand-in for your root manager's own dialog.
 | Path | What it is |
 | --- | --- |
 | `app/` | The launcher UI. The APK shows this in a full-screen landscape WebView. Files: `index.html`, `styles.css`, `app.js`, `native.js`, `config.js`, `icon.png`. |
-| `app/config.js` | Name, tagline, loader version and the GitHub repository to read the catalog from. |
+| `app/config.js` | Name, tagline, loader version, catalog repository, price (`price`) and Polar checkout link (`buyUrl`). |
 | `games.json` | The catalog: every game and every mod version. |
-| `games/<id>/` | Each game's cover picture and `mods-<version>.zip` files. |
+| `games/<id>/` | Each game's cover picture. The mod zips are release assets, not files in git. |
 | `index.html` | The website. Works as-is on GitHub Pages. |
 | `worker/` | The private upload page. Only your IP address can open it. |
 | `tools/add_game.py` | Adds a game or a new mod version from the command line instead. |
@@ -128,6 +157,7 @@ Note on app updates: for one APK to install over another on the device, both mus
 - Repository: https://github.com/CKestral/Kestral
 - Website: https://ckestral.github.io/Kestral/
 - App release: https://github.com/CKestral/Kestral/releases/tag/app-v2.0.0
+- Mod releases: https://github.com/CKestral/Kestral/releases
 - App build folder on this PC: `../kestrelapk/` (not in git)
 
 ## The Android app

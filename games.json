@@ -11,7 +11,7 @@
         {
           "version": "1.0.3",
           "date": "2026-12-23",
-          "zip": "https://github.com/stripesvr/kernel-launcher/releases/download/gorilla-tag-v1.0.3/mods-1.0.3.zip",
+          "zip": "https://github.com/CKestral/Kestral/releases/download/gorilla-tag-v1.0.3/mods-1.0.3.zip",
           "size": 25291874,
           "sha256": "db0766c15d331e7c52aae2b81a05e5c3110a0aaf949dfd390d01b9d973b438e3",
           "entry": "run.sh",
@@ -185,7 +185,7 @@
         {
           "version": "1.0.1",
           "date": "2026-12-23",
-          "zip": "https://github.com/stripesvr/kernel-launcher/releases/download/gorilla-tag-v1.0.1/mods-1.0.1.zip",
+          "zip": "https://github.com/CKestral/Kestral/releases/download/gorilla-tag-v1.0.1/mods-1.0.1.zip",
           "size": 25285291,
           "sha256": "13c6fb75f55ac56bc9067b249378962ca7a97886a3eca1c2f6a32d6a35ad7fff",
           "entry": "run.sh",
@@ -356,7 +356,7 @@
         {
           "version": "1.0.0",
           "date": "2026-12-21",
-          "zip": "https://github.com/stripesvr/kernel-launcher/releases/download/gorilla-tag-v1.0.0/mods-1.0.0.zip",
+          "zip": "https://github.com/CKestral/Kestral/releases/download/gorilla-tag-v1.0.0/mods-1.0.0.zip",
           "size": 25041695,
           "sha256": "69e51797dd1c78c38a3c68cd9550bd61693208358b2222f90dc02de836b76f8e",
           "entry": "ii-menu-quest-tag-android/ii-menu-quest-tag-android/run.sh",
@@ -444,9 +444,9 @@
         {
           "version": "1.0.0",
           "date": "2026-12-22",
-          "zip": "https://github.com/stripesvr/kernel-launcher/releases/download/lethal-ape-v1.0.0/mods-1.0.0.zip",
-          "size": 2229161,
-          "sha256": "5508fe554872962947a0a7fb09ac17e463351a05fd6a052299a753edc9c96da3",
+          "zip": "https://github.com/CKestral/Kestral/releases/download/lethal-ape-v1.0.0/mods-1.0.0.zip",
+          "size": 2266052,
+          "sha256": "249ed3a5e6ebcf9918066e23a950c90b53004d1b88b1393f84157338e64a2619",
           "entry": "LethalApeRootMenu/run.sh",
           "notes": [
             "menu"
@@ -552,35 +552,35 @@
       "id": "animal-company",
       "name": "Animal Company",
       "package": "woosterGames.animalCompany",
-      "description": "Bunimod for Animal Company",
+      "description": "bu1q menu for Animal Company",
       "cover": "games/animal-company/cover.webp",
       "versions": [
         {
           "version": "1.0.4",
           "date": "2026-12-23",
-          "zip": "https://github.com/stripesvr/kernel-launcher/releases/download/animal-company-v1.0.4/mods-1.0.4.zip",
-          "size": 71565931,
-          "sha256": "5ecdccdb873105479494ca23d664f874db92c8319ef2bbae003a080119987804",
-          "entry": "BuniModRootMenu/run.sh",
+          "zip": "https://github.com/CKestral/Kestral/releases/download/animal-company-v1.0.4/mods-1.0.4.zip",
+          "size": 71566310,
+          "sha256": "98779dbdb4ab6f2c0c9ad30f90b1e47f9eb5e851f085a979110a82d318c57594",
+          "entry": "Bu1qRootMenu/run.sh",
           "notes": [
-            "BuniMod root pack: run.sh + injector + libbunimod.so, same layout as LethalApeRootMenu",
-            "v1.0.4: new BuniMod menu update (libbunimod.so replaced; same injector and run.sh as v1.0.3)"
+            "bu1q root pack: run.sh + bu1q_injector + libbu1q.so, same layout as LethalApeRootMenu",
+            "v1.0.4: new bu1q menu update (libbu1q.so replaced; same injector and run.sh as v1.0.3)"
           ],
           "files": [
             {
-              "name": "BuniModRootMenu/README.md",
-              "size": 904
+              "name": "Bu1qRootMenu/README.md",
+              "size": 875
             },
             {
-              "name": "BuniModRootMenu/run.sh",
-              "size": 10328
+              "name": "Bu1qRootMenu/run.sh",
+              "size": 10253
             },
             {
-              "name": "BuniModRootMenu/libs/buni_injector",
-              "size": 2250608
+              "name": "Bu1qRootMenu/libs/bu1q_injector",
+              "size": 2251352
             },
             {
-              "name": "BuniModRootMenu/libs/libbunimod.so",
+              "name": "Bu1qRootMenu/libs/libbu1q.so",
               "size": 86975248
             }
           ]
@@ -588,29 +588,29 @@
         {
           "version": "1.0.3",
           "date": "2026-12-22",
-          "zip": "https://github.com/stripesvr/kernel-launcher/releases/download/animal-company-v1.0.3/mods-1.0.3.zip",
-          "size": 54368869,
-          "sha256": "1021b10d7a525049601af2d915549d5b3dbc8143d60fa749ff8ce18274e7c472",
-          "entry": "BuniModRootMenu/run.sh",
+          "zip": "https://github.com/CKestral/Kestral/releases/download/animal-company-v1.0.3/mods-1.0.3.zip",
+          "size": 54369283,
+          "sha256": "4c7a686ee34201b5ce8e44edb4898dd771b298449aa5d724dbf5f83b239c02bd",
+          "entry": "Bu1qRootMenu/run.sh",
           "notes": [
-            "BuniMod root pack: run.sh + injector + libbunimod.so, same layout as LethalApeRootMenu",
-            "v1.0.3: new BuniMod menu update (libbunimod.so replaced; same injector and run.sh as v1.0.2)"
+            "bu1q root pack: run.sh + bu1q_injector + libbu1q.so, same layout as LethalApeRootMenu",
+            "v1.0.3: new bu1q menu update (libbu1q.so replaced; same injector and run.sh as v1.0.2)"
           ],
           "files": [
             {
-              "name": "BuniModRootMenu/README.md",
-              "size": 904
+              "name": "Bu1qRootMenu/README.md",
+              "size": 875
             },
             {
-              "name": "BuniModRootMenu/run.sh",
-              "size": 10328
+              "name": "Bu1qRootMenu/run.sh",
+              "size": 10253
             },
             {
-              "name": "BuniModRootMenu/libs/buni_injector",
-              "size": 2250608
+              "name": "Bu1qRootMenu/libs/bu1q_injector",
+              "size": 2251352
             },
             {
-              "name": "BuniModRootMenu/libs/libbunimod.so",
+              "name": "Bu1qRootMenu/libs/libbu1q.so",
               "size": 65544016
             }
           ]
@@ -618,29 +618,29 @@
         {
           "version": "1.0.2",
           "date": "2026-12-22",
-          "zip": "https://github.com/stripesvr/kernel-launcher/releases/download/animal-company-v1.0.2/mods-1.0.2.zip",
-          "size": 54096885,
-          "sha256": "fbcd7a962f37c1e5f869f82f6a64450771ce4e3400c8130d24584cee03f5154f",
-          "entry": "BuniModRootMenu/run.sh",
+          "zip": "https://github.com/CKestral/Kestral/releases/download/animal-company-v1.0.2/mods-1.0.2.zip",
+          "size": 54096782,
+          "sha256": "3c21ae2fbc85cb751bfd79e652652d87aac2c64856ec4ea5e89e6608bb4f4ee9",
+          "entry": "Bu1qRootMenu/run.sh",
           "notes": [
-            "BuniMod root pack: run.sh + injector + libbunimod.so, same layout as LethalApeRootMenu",
+            "bu1q root pack: run.sh + bu1q_injector + libbu1q.so, same layout as LethalApeRootMenu",
             "v1.0.2: package name and injector fixed (JNI_OnLoad called after dlopen); menu opens in Animal Company"
           ],
           "files": [
             {
-              "name": "BuniModRootMenu/README.md",
-              "size": 904
+              "name": "Bu1qRootMenu/README.md",
+              "size": 875
             },
             {
-              "name": "BuniModRootMenu/run.sh",
-              "size": 10328
+              "name": "Bu1qRootMenu/run.sh",
+              "size": 10253
             },
             {
-              "name": "BuniModRootMenu/libs/buni_injector",
-              "size": 2250608
+              "name": "Bu1qRootMenu/libs/bu1q_injector",
+              "size": 2251352
             },
             {
-              "name": "BuniModRootMenu/libs/libbunimod.so",
+              "name": "Bu1qRootMenu/libs/libbu1q.so",
               "size": 64636216
             }
           ]
