@@ -442,6 +442,37 @@
       "cover": "games/gilla/cover.webp",
       "versions": [
         {
+          "version": "1.0.3",
+          "date": "2026-12-24",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.3/mods-1.0.3.zip",
+          "entry": "GillaRootMenu/run.sh",
+          "size": 241199,
+          "sha256": "dad53db0b8f5edfc1a4ff014701ff5d3104d734b287590be45bb6e86f54efe70",
+          "notes": [
+            "Gilla root pack: run.sh v1.1 + gilla_injector + libgilla_rt.so",
+            "v1.0.3: root screen bypass, 5 s menu delay, JNI_OnLoad export, run.sh profile switch",
+            "Night Sky look: black panel with ice/mint star dots and faint dotted mint links, near-black rows, mint title and cursor"
+          ],
+          "files": [
+            {
+              "name": "GillaRootMenu/README.md",
+              "size": 1737
+            },
+            {
+              "name": "GillaRootMenu/run.sh",
+              "size": 11676
+            },
+            {
+              "name": "GillaRootMenu/libs/gilla_injector",
+              "size": 453056
+            },
+            {
+              "name": "GillaRootMenu/libs/libgilla_rt.so",
+              "size": 55608
+            }
+          ]
+        },
+        {
           "version": "1.0.2",
           "date": "2026-12-24",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.2/mods-1.0.2.zip",
@@ -531,6 +562,36 @@
       "description": "Kestrel Menu for Animal Company",
       "cover": "games/animal-company/cover.webp",
       "versions": [
+        {
+          "version": "1.0.7",
+          "date": "2026-12-24",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.7/mods-1.0.7.zip",
+          "entry": "Bu1qRootMenu/run.sh",
+          "size": 68707819,
+          "sha256": "9e91ea843cc341273458b561bc5f2aaed0416c0793cc053e4b3b6dbac1bca9ba",
+          "notes": [
+            "bu1q root pack: run.sh + bu1q_injector + libbu1q.so",
+            "v1.0.7: Night Sky look: black menu, near-black panels, mint accent, ice text, ice/mint star dots joined by faint lines (built-in background dots on, dot line alpha lowered)"
+          ],
+          "files": [
+            {
+              "name": "Bu1qRootMenu/README.md",
+              "size": 1109
+            },
+            {
+              "name": "Bu1qRootMenu/run.sh",
+              "size": 10253
+            },
+            {
+              "name": "Bu1qRootMenu/libs/bu1q_injector",
+              "size": 2251352
+            },
+            {
+              "name": "Bu1qRootMenu/libs/libbu1q.so",
+              "size": 82210376
+            }
+          ]
+        },
         {
           "version": "1.0.6",
           "date": "2026-12-24",
@@ -690,6 +751,36 @@
       "description": "Kestrel Menu for Scary Baboon",
       "cover": "games/scary-baboon/cover.webp",
       "versions": [
+        {
+          "version": "1.0.3",
+          "date": "2026-12-24",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/scary-baboon-v1.0.3/mods-1.0.3.zip",
+          "entry": "KestrelBaboonRootMenu/run.sh",
+          "size": 1428304,
+          "sha256": "231630f53cc4338a6b3ef41d46403ed70cb1c382ebd4d2e0ad03df1f3e9ef9c5",
+          "notes": [
+            "Kestrel root pack: run.sh + kestrel_injector + libkestrel.so",
+            "v1.0.3: Night Sky look: black menu with a fixed constellation of connected ice/mint star dots, near-black panels, mint accent, ice text"
+          ],
+          "files": [
+            {
+              "name": "KestrelBaboonRootMenu/README.md",
+              "size": 3952
+            },
+            {
+              "name": "KestrelBaboonRootMenu/run.sh",
+              "size": 11598
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/libkestrel.so",
+              "size": 954016
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/kestrel_injector",
+              "size": 2249392
+            }
+          ]
+        },
         {
           "version": "1.0.2",
           "date": "2026-12-24",
