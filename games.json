@@ -516,6 +516,7 @@
           "date": "2026-12-24",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/orion-v2.0.2/mods-2.0.2.zip",
           "entry": "OrionRootMenu/run.sh",
+          "restore": true,
           "size": 1210882,
           "sha256": "174a99330551db899e22c3db5583978ed0dd1fd6359adac30e3bf2fa9b75114d",
           "notes": [
@@ -658,6 +659,7 @@
           "date": "2026-12-24",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/orion-v2.0.1/mods-2.0.1.zip",
           "entry": "OrionRootMenu/run.sh",
+          "restore": true,
           "size": 1210414,
           "sha256": "dd61d586f907a8219d73907ce626b7b61b2fe3478eb4ee2a82d75a1636bc2b23",
           "notes": [
@@ -800,6 +802,7 @@
           "date": "2026-12-24",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/orion-v2.0.0/mods-2.0.0.zip",
           "entry": "OrionRootMenu/run.sh",
+          "restore": true,
           "size": 1210318,
           "sha256": "e6302ddd2a6a44827cc1883aff8093776ee69a17533d8dc793ee0e316864378d",
           "notes": [
@@ -1244,6 +1247,17 @@
   ],
   "app": {
     "versions": [
+      {
+        "version": "2.1.4",
+        "date": "2026-12-24",
+        "size": 243437,
+        "sha256": "62bfeeab7a3459ee1ed46f5d9b29445f8bebcc781518073387c9f69e779e2ca6",
+        "notes": [
+          "Restore stock files: on the game page of an installed Orion Drift pack (2.0.x), press Restore stock files and confirm. The app runs the pack's run.sh --restore as root, so the stock OBB comes back with no shell and no terminal. Press Launch again to put the mods back.",
+          "New bridge task kind restore; catalog versions with \"restore\": true show the button. Restore needs root but no license key check.",
+          "Version 2.1.4 (versionCode 7). Same package, signing key, R8 hardening and license key lock as 2.1.3. Send only this build."
+        ]
+      },
       {
         "version": "2.1.3",
         "date": "2026-12-24",

@@ -79,6 +79,7 @@ def main():
     ap.add_argument("--package", help="Android package name Kestrel starts")
     ap.add_argument("--desc", help="one-line description")
     ap.add_argument("--note", action="append", default=[], help="changelog line, repeatable")
+    ap.add_argument("--restore", action="store_true", help="the pack's run.sh accepts --restore (the app shows a Restore stock files button for it)")
     ap.add_argument("--date", default=datetime.date.today().isoformat())
     a = ap.parse_args()
 
@@ -136,8 +137,11 @@ def main():
         if not runs:
             print("warning: no run.sh in this zip, so Kestrel cannot start it")
         url = release_url(repo, a.id, a.version)
-        game["versions"].append({"version": a.version, "date": a.date, "zip": url, "entry": runs[0] if runs else "",
-                                 "size": os.path.getsize(a.zip), "sha256": digest, "notes": a.note, "files": files})
+        entry = {"version": a.version, "date": a.date, "zip": url, "entry": runs[0] if runs else ""}
+        if a.restore:
+            entry["restore"] = True
+        entry.update({"size": os.path.getsize(a.zip), "sha256": digest, "notes": a.note, "files": files})
+        game["versions"].append(entry)
         game["versions"].sort(key=lambda v: version_key(v["version"]), reverse=True)
 
     with open(MANIFEST, "w", encoding="utf-8", newline="\n") as f:

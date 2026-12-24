@@ -1,5 +1,5 @@
 "use strict";
-const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.1.2",repo:"",branch:"main",backendUrl:""}, window.KESTREL_CONFIG||{});
+const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.1.4",repo:"",branch:"main",backendUrl:""}, window.KESTREL_CONFIG||{});
 const SERVER = window.KestrelBridge ? String(CFG.backendUrl || "").replace(/\/+$/, "") : "";   // license server (kestrel/backend) in the real APK only; the website and preview simulate the bridge and stay offline
 const $ = id => document.getElementById(id);
 const stage = $("stage"), page = $("page"), dock = $("dock"), sheetWrap = $("sheetWrap"), toastEl = $("toast");
@@ -58,7 +58,7 @@ const backend = window.KestrelBridge || {
     return {state:"ok", keyId:K, note:"Preview buyer", hwid:H, bound:H, detail:"", file:PREVIEW_KEYFILE};
   },
   async task(kind){
-    await sleep({download:850, verify:350, extract:450, run:700, wait:900}[kind] || 300);
+    await sleep({download:850, verify:350, extract:450, run:700, wait:900, restore:800}[kind] || 300);
     const e = q.get("err"), at = {noroot:"run", stuck:"wait", failed:"wait", missing:"run", download:"download", badpack:"extract"}[e];
     if (at === kind && (this.failed = (this.failed || 0) + 1) <= (+q.get("times") || 99))
       throw new Error(e === "download" ? "Download failed (HTTP 500)" : e.toUpperCase() + ": simulated " + e);
@@ -106,6 +106,10 @@ const source = () => repoSet ? "github.com/" + CFG.repo : "Local preview";
 const game = id => M && M.games.find(g => g.id === id);
 const ver = g => g.versions[chosen[g.id] || 0];
 const hasUpdate = g => !!(installed[g.id] && g.versions[0] && installed[g.id] !== g.versions[0].version);
+// A pack can put its stock game files back when its catalog version says "restore": true.
+// The app then runs "run.sh --restore" as root (no shell needed).
+const instVer = g => (installed[g.id] && (g.versions || []).find(x => x.version === installed[g.id])) || null;
+const canRestore = g => { const iv = instVer(g); return !!(iv && iv.restore); };
 // A pack is a zip with a run.sh in it. Source code and docs inside the zip are not shown.
 const NOISE = /\.(c|cc|cpp|h|hpp|txt|md|mk|cmake|gradle)$|(^|\/)(build\.sh|license|notice[^\/]*)$/i;
 const mods = v => (v.files || []).filter(f => !NOISE.test(f.name));
@@ -310,7 +314,7 @@ function pStage(){
           ${running === g.id ? `<span class="ok">Running</span>` : hasUpdate(g) ? `<span class="warn">Update ready</span>` : inst ? `<span class="ok">Installed v${esc(inst)}</span>` : ""}
         </div>
       </div>
-      <div class="sact">${action}${busy ? `<button class="b sm" data-cancel>Cancel</button>` : ""}<small>${inst ? "Installed: v" + esc(inst) : "Not installed yet"}</small></div>
+      <div class="sact">${action}${busy ? `<button class="b sm" data-cancel>Cancel</button>` : ""}${!busy && canRestore(g) ? `<button class="b sm" data-restore="${esc(g.id)}">${ic.refresh}Restore stock files</button>` : ""}<small>${inst ? "Installed: v" + esc(inst) : "Not installed yet"}</small></div>
     </section>
     ${!v ? `<div class="files"><div class="empty">No mod packs for ${esc(g.name)} yet. When a pack is added to the catalog, it shows up here.</div></div>` : `
     <div class="tabs2">
@@ -534,6 +538,42 @@ async function start(g, v){
   installed[g.id] = v.version; save(); running = g.id; job = null; render();
 }
 
+/* ---------- put the stock files back (packs with "restore": true) ---------- */
+async function askRestore(g){
+  if (!g || job) return;
+  const v = instVer(g);
+  if (!v || !v.restore){ toast("This pack has no stock restore."); return; }
+  if (!await ensureRoot()) return;
+  const yes = await new Promise(res => {
+    const el = sheetShell(`<div class="s-kick">Stock files</div><h2 class="s-title">Put the stock files <em>back?</em></h2>
+      <p class="s-p">${esc(CFG.name)} stops ${esc(g.name)} and puts its stock game file back. The mods stay off until you press Launch again.</p>
+      <div class="s-kv"><div><span>Game</span><span>${esc(g.name)}</span></div><div><span>Pack</span><span>v${esc(v.version)}</span></div></div>
+      <div class="s-ft"><span class="grow"></span><button class="pb" data-pick="no">Keep mods</button><button class="pb go" data-pick="yes">${ic.refresh}Restore stock</button></div>`, "alertdialog");
+    el.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { closeSheet(); res(b.dataset.pick === "yes"); });
+  });
+  if (!yes) return;
+  await restoreStock(g, v);
+}
+async function restoreStock(g, v){
+  if (job) return;
+  ++launchSeq;   // a launch that is still running stops here
+  job = {id: g.id, label: "Putting the stock files back", pct: 50}; render();
+  try {
+    await backend.task("restore", g, v);
+    if (job && job.id === g.id) job = null;
+    if (running === g.id) running = null;
+    render();
+    toast("Stock files restored. Press Launch to put the mods back.");
+  } catch(e){
+    if (job && job.id === g.id) job = null;
+    render();
+    const {code, detail} = parseError(e);
+    if (code === "CANCELLED") return;
+    const pick = await problem(code, "restore", detail);
+    if (pick === "retry") return restoreStock(g, v);
+  }
+}
+
 /* ---------- problem sheet ---------- */
 function problem(code, kind, detail){
   const i = window.__ksRootInfo || {}, mgr = i.manager && i.manager !== "none found" ? i.manager : sys.manager && sys.manager !== "Simulated" && sys.manager !== "none found" ? sys.manager : "";
@@ -544,9 +584,15 @@ function problem(code, kind, detail){
     text = CFG.name + " no longer has root. Switch it back on in " + (mgr || "your root manager") + ", then try again.";
     btns = (mgr && backend.openManager ? [["manager", "Open " + mgr]] : []).concat([["root", "Try again"], ["close", "Close"]]);
   } else if (code === "STUCK"){
-    title = "Start script looks stuck";
-    text = "It has not reported that the mods loaded. If they work in the game, choose It's working.";
-    btns = [["retry", "Try again"], ["wait", "Keep waiting"], ["working", "It's working"], ["close", "Stop"]];
+    if (kind === "restore"){
+      title = "Restore is taking a long time";
+      text = "The app did not hear that the stock files are back. Try again, or check the game file.";
+      btns = [["retry", "Try again"], ["close", "Close"]];
+    } else {
+      title = "Start script looks stuck";
+      text = "It has not reported that the mods loaded. If they work in the game, choose It's working.";
+      btns = [["retry", "Try again"], ["wait", "Keep waiting"], ["working", "It's working"], ["close", "Stop"]];
+    }
   } else if (code === "MISSING"){
     title = "Pack files are missing";
     text = "The pack is not on this device and could not be downloaded again. Open the game page and start it again.";
@@ -560,12 +606,12 @@ function problem(code, kind, detail){
         : "The key file on this headset is damaged or is not a Kestrel key. Paste your key from your email again in System > License.";
     btns = code === "NOKEY" ? [["license", "Open License"], ["retry", "Try again"], ["close", "Close"]] : [["license", "Open License"], ["close", "Close"]];
   } else {
-    title = FETCH.includes(kind) ? (code === "BADPACK" ? "This pack is broken" : kind === "extract" ? "Could not unpack" : "Download failed") : "Start script failed";
-    text = code === "BADPACK" ? "Trying again will not help until a fixed version is uploaded." : FETCH.includes(kind) ? "It did not work after 3 tries. Check the connection and try again." : "The start script stopped with an error.";
+    title = FETCH.includes(kind) ? (code === "BADPACK" ? "This pack is broken" : kind === "extract" ? "Could not unpack" : "Download failed") : kind === "restore" ? "Could not restore the stock files" : "Start script failed";
+    text = code === "BADPACK" ? "Trying again will not help until a fixed version is uploaded." : FETCH.includes(kind) ? "It did not work after 3 tries. Check the connection and try again." : kind === "restore" ? "The pack reported an error while it put the stock files back." : "The start script stopped with an error.";
     btns = code === "BADPACK" ? [["close", "Close"]] : [["retry", "Try again"], ["close", "Close"]];
   }
   return new Promise(res => {
-    const el = sheetShell(`<div class="s-kick">${["NOKEY", "KEYLOCK", "KEYBAD"].includes(code) ? "License check" : code === "STUCK" ? "A small check" : "Heads up"}</div><h2 class="s-title">${esc(title)}</h2>
+    const el = sheetShell(`<div class="s-kick">${["NOKEY", "KEYLOCK", "KEYBAD"].includes(code) ? "License check" : kind === "restore" ? "Stock files" : code === "STUCK" ? "A small check" : "Heads up"}</div><h2 class="s-title">${esc(title)}</h2>
       <p class="s-p">${esc(text)}</p>
       ${detail ? `<div class="s-why">${esc(detail)}</div>` : ""}
       <div class="s-ft">${btns.map((b, n) => `<button class="pb${n ? "" : " go"}" data-pick="${b[0]}">${esc(b[1])}</button>`).join("")}</div>`, "alertdialog");
@@ -604,6 +650,7 @@ stage.addEventListener("click", async e => {
   const t = s => e.target.closest(s);
   let x;
   if ((x = t("[data-play]"))){ e.stopPropagation(); play(game(x.dataset.play)); }
+  else if ((x = t("[data-restore]"))){ e.stopPropagation(); askRestore(game(x.dataset.restore)); }
   else if (t("[data-cancel]")) cancel();
   else if ((x = t("[data-game]"))) go("game", x.dataset.game);
   else if ((x = t("[data-go]"))) go(x.dataset.go);

@@ -25,6 +25,8 @@ import org.json.JSONObject;
  * files/packs/<game>/mods-<version>.zip and is unpacked to files/packs/<game>/<version>/.
  * "run" is done when run.sh prints "armed" or "starting" or "injection".
  * "wait" is done when the log then shows "injection ok" or "injected".
+ * "restore" is a separate step for packs that put stock files back: it runs
+ * "sh run.sh --restore" as root and is done when the script exits 0.
  */
 final class PackTasks {
     /** Marker file for a fully extracted pack folder. */
@@ -210,20 +212,7 @@ final class PackTasks {
             check(j);
         }
         final Process p = j.proc;
-        Thread reader = new Thread(() -> {
-            try (BufferedReader br = new BufferedReader(new InputStreamReader(p.getInputStream()))) {
-                String line;
-                while ((line = br.readLine()) != null && j.proc == p) {
-                    synchronized (log) {
-                        log.append(line).append('\n');
-                    }
-                    j.lastOutput = System.currentTimeMillis();
-                }
-            } catch (Exception e) {
-                // the script closed its output
-            }
-        });
-        reader.setDaemon(true);
+        Thread reader = logThread(j, p);
         reader.start();
         long deadline = System.currentTimeMillis() + 12000;
         while (System.currentTimeMillis() < deadline) {
@@ -240,6 +229,100 @@ final class PackTasks {
             }
             Thread.sleep(150L);
         }
+    }
+
+    /**
+     * Put the stock game files back: run "sh run.sh --restore" as root and wait
+     * for it to finish. Only catalog versions with "restore": true show this
+     * in the app. No license check: restoring must always work.
+     * Done when the script exits 0; gives up with STUCK after 60 s without
+     * output or 120 s in total, and with NOROOT when root is gone.
+     */
+    void restore(PackJob j, String gid, JSONObject v) throws Exception {
+        if (j.dir == null || j.entry == null) {
+            File dir = new File(packDir(gid), safe(v.getString("version")));
+            if (!new File(dir, READY).exists()) {
+                throw err("MISSING", "The pack is not on this device");
+            }
+            String entry = v.optString("entry", "");
+            if (entry.isEmpty()) {
+                entry = findRunSh(dir, dir.getPath().length() + 1);
+            }
+            if (entry == null || entry.isEmpty()) {
+                throw err("BADPACK", "This pack has no run.sh");
+            }
+            j.dir = dir;
+            j.entry = entry;
+        }
+        File script = new File(j.dir, j.entry);
+        if (!script.exists()) {
+            throw err("MISSING", "run.sh is missing from the pack");
+        }
+        if (!root.hasRoot()) {
+            throw err("NOROOT", "Root was refused");
+        }
+        check(j);
+        kill(j);
+        final StringBuilder log = j.log;
+        synchronized (log) {
+            log.setLength(0);
+        }
+        j.lastOutput = System.currentTimeMillis();
+        String cmd = "sh " + RootShell.shQuote(script.getAbsolutePath()) + " --restore";
+        final Process p;
+        try {
+            p = root.start(cmd);
+        } catch (IOException e) {
+            throw err("NOROOT", "su could not be started");
+        }
+        j.proc = p;
+        Thread reader = logThread(j, p);
+        reader.start();
+        long start = System.currentTimeMillis();
+        long rootCheck = start;
+        while (true) {
+            check(j);
+            if (!p.isAlive()) {
+                reader.join(2000L);
+                break;
+            }
+            long now = System.currentTimeMillis();
+            if (now - rootCheck > 20000L) {
+                rootCheck = now;
+                if (!root.hasRoot()) {
+                    p.destroy();
+                    throw err("NOROOT", "Root went away while run.sh was running");
+                }
+            }
+            long idle = now - Math.max(j.lastOutput, start);
+            if (idle > 60000L || now - start > 120000L) {
+                p.destroy();
+                throw err("STUCK", tail(j.log));
+            }
+            Thread.sleep(150L);
+        }
+        if (p.exitValue() != 0) {
+            throw scriptFailure(j);
+        }
+    }
+
+    /** Copy stdout+stderr of p into j.log until the stream closes. */
+    private Thread logThread(final PackJob j, final Process p) {
+        Thread t = new Thread(() -> {
+            try (BufferedReader br = new BufferedReader(new InputStreamReader(p.getInputStream()))) {
+                String line;
+                while ((line = br.readLine()) != null && j.proc == p) {
+                    synchronized (j.log) {
+                        j.log.append(line).append('\n');
+                    }
+                    j.lastOutput = System.currentTimeMillis();
+                }
+            } catch (Exception e) {
+                // the script closed its output
+            }
+        });
+        t.setDaemon(true);
+        return t;
     }
 
     /**

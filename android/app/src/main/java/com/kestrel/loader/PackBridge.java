@@ -17,7 +17,8 @@ import org.json.JSONObject;
  * back with window.__ksResolve(id, ok, arg) (see assets/app/native.js).
  *
  * Methods: info, requestRoot, openManager, checkRoot, task, stop, license.
- * task() runs one step of the pack pipeline (download, verify, extract, run, wait).
+ * task() runs one step of the pack pipeline (download, verify, extract, run, wait)
+ * or one stock restore (kind "restore": runs the pack's run.sh --restore as root).
  * license() reads or activates the license key (actions: status, activate).
  */
 public final class PackBridge {
@@ -190,6 +191,9 @@ public final class PackBridge {
                     break;
                 case "wait":
                     tasks.awaitReady(j);
+                    break;
+                case "restore":
+                    tasks.restore(j, gid, v);
                     break;
                 default:
                     Thread.sleep(150L);
