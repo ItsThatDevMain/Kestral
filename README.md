@@ -30,16 +30,16 @@ This repository is live at https://github.com/CKestral/Kestral (branch `main`). 
 Done on GitHub:
 
 - **GitHub Pages is on.** The website is live at https://ckestral.github.io/Kestral/ and reads the catalog from `games.json` in this repository.
-- **The app build is published.** Release `app-v2.0.0` holds `kestrel-2.0.0.apk` (SHA-256 `8f0c09f9d50f378d30eca4fcfc665043ceda9c8404bfa4a4ac0cd0ef89ed91e9`), and `games.json` lists it under `app`, so the website shows "Download the app v2.0.0". Install it on the headset with `adb install`, or copy the APK to the headset.
+- **The app is a paid download.** The website sells Kestrel for a one-time $5 with Cash App (`https://cash.app/$xlyons2005/5`); see "Price: $5 (Cash App)" below. `games.json` no longer holds an APK link, and the public `kestrel-2.0.0.apk` asset was removed from release `app-v2.0.0`, together with the old build artifacts on GitHub Actions. The APK (SHA-256 `8f0c09f9d50f378d30eca4fcfc665043ceda9c8404bfa4a4ac0cd0ef89ed91e9`, 235,245 bytes) is sent to the buyer by email after payment. The only copy is `../kestrelapk/apk/kestrel.apk` on this PC, so keep it safe.
 - **All mod zips live here.** Every game version in `games.json` points at a release in this repository: `gorilla-tag-v1.0.3`, `gorilla-tag-v1.0.1`, `gorilla-tag-v1.0.0`, `lethal-ape-v1.0.0`, `animal-company-v1.0.4`, `animal-company-v1.0.3`, `animal-company-v1.0.2`. The catalog no longer links to any other repository.
 
 Still to do once (optional):
 
 - **Upload page:** the worker in `worker/` needs a free Cloudflare account; see "Upload page" below. Without it, add mods with `tools/add_game.py`.
 
-To ship a new app build: bump the version in `android/app/build.gradle`, `app/config.js`, `../kestrelapk/src/assets/app/config.js` and `../kestrelapk/src/AndroidManifest.xml` (`versionName` and `versionCode`), rebuild with `bash kestrelapk/build.sh`, then publish the APK on the upload page (**App update** tab) and push. Pushing a tag like `v2.0.0` also attaches the GitHub Actions build to a release, but that build uses the CI debug key and does not update the catalog by itself.
+To ship a new app build: bump the version in `android/app/build.gradle`, `app/config.js`, `../kestrelapk/src/assets/app/config.js` and `../kestrelapk/src/AndroidManifest.xml` (`versionName` and `versionCode`), rebuild with `bash kestrelapk/build.sh`, then add the new version to `games.json` under `app` (version, date, size, sha256, notes, and no `apk` link) and push. GitHub Actions still compiles the app on each push to check the build, but it uploads nothing (no artifact, no release asset), so the APK stays paid.
 
-The built APK on this PC is `../kestrelapk/apk/kestrel.apk`. The folder `../kestrelapk/` holds the APK build: Java sources, `build.sh`, its own `config.js` and the keystore. Git ignores `*.apk`, so the APK is not in this repository; it lives on the GitHub Release.
+The built APK on this PC is `../kestrelapk/apk/kestrel.apk`. The folder `../kestrelapk/` holds the APK build: Java sources, `build.sh`, its own `config.js` and the keystore. Git ignores `*.apk`, so the APK is not in this repository. It is not on the GitHub Release either: the release asset was removed, and buyers get the APK by email after they pay. Keep a backup of this file.
 
 The APK reads the catalog repo from `../kestrelapk/src/assets/app/config.js` (currently `CKestral/Kestral`). To change it, edit that file and run `bash kestrelapk/build.sh`. Editing `app/config.js` in this repository changes the website and the local preview, not the APK.
 
@@ -59,30 +59,35 @@ The Animal Company packs use the bu1q names everywhere: the folder is `Bu1qRootM
 
 The upload page never overwrites a published version number, and the `removed` list in `games.json` still blocks the deleted version numbers.
 
-## Price: $5
+## Price: $5 (Cash App)
 
-The website can sell the Kestrel app as a one-time $5 purchase through Polar (polar.sh; a payment service that handles checkout, sales tax and receipts, and sends the buyer a download link). `app/config.js` holds the price and the checkout link:
+The Kestrel app costs $5 one-time, paid with Cash App. `app/config.js` holds the price and the Cash App settings:
 
 ```js
 price: 5,
-buyUrl: ""
+cashApp: "xlyons2005",
+cashUrl: ""
 ```
 
-- **While `buyUrl` is empty**, the website shows the free "Download the app" button (this is also what the current screenshots show).
-- **After `buyUrl` is set**, the hero button reads "Buy Kestrel - $5" and the app card shows "Buy v2.0.0 - $5" with a "One-time $5" ticket; the free APK link is no longer on the page. Buyers pay on Polar, get the APK from the File Downloads benefit and get a receipt by email; after payment they land on `https://ckestral.github.io/Kestral/?bought=1#app`, which shows a thank-you note.
+- `cashApp` is the Cash App $cashtag that gets the money (with or without the `$`). The site builds the pay link `https://cash.app/$xlyons2005/5`, which opens Cash App with $5 filled in. If `cashApp` and `cashUrl` are both empty, the site shows "Cash App checkout is not set up yet." and no pay button.
+- `cashUrl` is optional. If you make a Cash App payment link (Cash App > **$** > type 5 > **Request** > **Share link**), paste the full `https://cash.app/...` link here and the site uses it as-is. That link also fills in the note, and people without a Cash App account can pay it with Apple Pay or Google Pay.
+- With a pay link set, the hero button reads "Buy Kestrel - $5", the app card shows "Buy v2.0.0 - $5" and a "One-time $5" ticket, and the version history shows "Buy". The page has no APK download link. `https://ckestral.github.io/Kestral/?bought=1#app` shows a thank-you note.
 
-To turn it on:
+How a buyer gets the APK:
 
-1. Make a Polar account, then **Catalog > Products > New**: one-time product "Kestrel" at **$5**.
-2. Add a **File Downloads** benefit and upload `kestrelapk/apk/kestrel.apk` (the signed 2.0.0 build).
-3. **Catalog > Checkout Links > New**: pick the product, set the Success URL to `https://ckestral.github.io/Kestral/?bought=1#app`, create the link and copy it (`https://buy.polar.sh/polar_cl_...`).
-4. Put that link in `app/config.js` as `buyUrl` and push. The live pages update in about a minute. Run `python preview.py --shots` if you want the website screenshot to show the paid button.
+1. The buyer taps a Buy button, pays $5 in Cash App and types their email in the payment note.
+2. You see the $5 payment in your Cash App activity.
+3. You email `../kestrelapk/apk/kestrel.apk` to that address.
+
+Cash App has no shop or file delivery, and a static site cannot check payments, so delivery is by hand. That is why the public APK was removed from `games.json` (no `apk` field) and from release `app-v2.0.0` (no assets). The old APK build artifacts on GitHub Actions were deleted too, and the workflow no longer uploads the APK.
 
 Notes:
 
 - The $5 is for the Kestrel app only. The mod packs are free mods made by other authors and stay free.
-- A static GitHub Pages site cannot hide a public GitHub Release asset. The release URL stays public, so the buy button is the storefront and not a lock. Real enforcement needs a license key check before the app is delivered.
-- Read Polar's acceptable use policy before you publish the product.
+- Use a Cash App for Business account (free to create in Cash App). Cash App's terms say personal accounts are for non-commercial payments. Business payments have a processing fee (about 2.6% + $0.15 per payment). Cash App is US only.
+- Do not use the upload page's **App update** tab for a paid build: it puts the APK back in a public release and in `games.json`.
+- A Cash App payment is final once sent. Check the payment in your Cash App activity before you send the APK.
+- The `app-v2.0.0` release tag stays on GitHub with a note that points to the website; it has no files.
 
 ## See it
 
@@ -94,7 +99,7 @@ python preview.py --shots    # save a PNG of every screen into screenshots/
 
 Only Python 3 and Edge or Chrome are needed.
 
-The screenshots in `screenshots/` were made with `python preview.py --shots`; the catalog tile shows `github.com/CKestral/Kestral`. The preview uses `?shot=1`, which turns off the entrance animations so the pictures are the same every time. The website screenshots show the free download button until `buyUrl` is set; run `python preview.py --shots` again after that.
+The screenshots in `screenshots/` were made with `python preview.py --shots`; the catalog tile shows `github.com/CKestral/Kestral`. The preview uses `?shot=1`, which turns off the entrance animations so the pictures are the same every time. The website screenshot (`9-website.png`) shows the Cash App buy button from `app/config.js`; run `python preview.py --shots` again after you change the price or the Cash App link.
 
 Flow: **Open** -> shelf -> pick a game -> **Launch** -> root side sheet -> install and run.
 In the preview the root sheet is a stand-in for your root manager's own dialog.
@@ -104,14 +109,14 @@ In the preview the root sheet is a stand-in for your root manager's own dialog.
 | Path | What it is |
 | --- | --- |
 | `app/` | The launcher UI. The APK shows this in a full-screen landscape WebView. Files: `index.html`, `styles.css`, `app.js`, `native.js`, `config.js`, `icon.png`. |
-| `app/config.js` | Name, tagline, loader version, catalog repository, price (`price`) and Polar checkout link (`buyUrl`). |
+| `app/config.js` | Name, tagline, loader version, catalog repository, price (`price`) and Cash App settings (`cashApp`, `cashUrl`). |
 | `games.json` | The catalog: every game and every mod version. |
 | `games/<id>/` | Each game's cover picture. The mod zips are release assets, not files in git. |
 | `index.html` | The website. Works as-is on GitHub Pages. |
 | `worker/` | The private upload page. Only your IP address can open it. |
 | `tools/add_game.py` | Adds a game or a new mod version from the command line instead. |
 | `screenshots/` | PNG of each screen: `1-home`, `2-games`, `3-game`, `4-editions`, `5-launching`, `6-root`, `7-root-refused`, `8-system`, `9-website` from `preview.py --shots`, plus `10-upload.png` from the upload page. The website uses `1-home.png`. |
-| `.github/workflows/android.yml` | GitHub Actions workflow that builds `kestrel.apk`. |
+| `.github/workflows/android.yml` | GitHub Actions workflow that checks the app build (`assembleDebug`). It does not upload the APK. |
 
 ## What a mod pack is
 
@@ -133,7 +138,7 @@ GitHub Pages is a plain file host: it cannot check who is visiting, and anything
 The page has three tabs:
 
 - **Mod** - the game name, the app package (`com.`), a description, the icon and the mods `.zip`, plus a version number. The zip becomes a GitHub Release asset and `games.json` is updated for you.
-- **App update** - a built `.apk` plus a version number and notes. The APK becomes a Release asset (`kestrel-<version>.apk`) too, and its version is recorded in `games.json` under `app`. The website's "Download the app" button then points at it, with full version history, so you can ship a new Kestrel build without touching git.
+- **App update** - a built `.apk` plus a version number and notes. The APK becomes a public Release asset (`kestrel-<version>.apk`) and its version is recorded in `games.json` under `app`, with an `apk` link. Caution: that undoes the $5 gate, because anyone can then download the APK from the release. For the paid app, ship builds by hand (see "Price: $5 (Cash App)").
 - **Delete mods** - every published mod with its versions. Delete one version, or a whole mod. It comes out of `games.json` first, then its release, zip and icon are deleted from GitHub. This cannot be undone from the page. Copies already installed on a headset are not touched, and app updates are not listed here.
 
 The website shows a change about a minute later, and the launcher within about five. Versions are never overwritten, and a deleted version number cannot be used again (`removed` in `games.json` keeps them): the launcher only compares numbers, so a headset with the old one would never fetch the new one.
@@ -174,7 +179,7 @@ The page talks to the bridge through `app/native.js` (`window.KestrelBridge`) an
 
 Build it two ways:
 
-- **On GitHub (no tools needed):** the workflow in `.github/workflows/android.yml` builds `kestrel.apk` on every push (Actions tab > latest run > Artifacts). Push a tag like `v2.0.0` and it also attaches the APK to a Release.
+- **On GitHub (check only):** the workflow in `.github/workflows/android.yml` runs `assembleDebug` on every push to check that the app compiles. It does not upload the APK (no artifact, no release asset), so a build from GitHub cannot be downloaded by buyers or anyone else.
 - **Locally:** needs the Android SDK and a Java 17 runtime.
   ```
   cd android
@@ -182,6 +187,6 @@ Build it two ways:
   ```
   The APK lands at `android/app/build/outputs/apk/debug/app-debug.apk`. Copy it to the headset and install it (allow installing from unknown sources).
 
-A release made by a tag only holds the APK file. To list a build on the website, publish it with the upload page (**App update** tab) so `games.json` gets the version.
+For a paid build, do not push `v*` tags and do not use the upload page's **App update** tab: both put the APK in a public release. Add the version to `games.json` under `app` by hand instead, without an `apk` link.
 
 The app reads the catalog from the GitHub repository in `app/config.js`, the same as the website, so a mod pushed through the upload page shows up in the app with no rebuild.

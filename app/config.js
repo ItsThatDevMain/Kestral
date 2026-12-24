@@ -8,7 +8,11 @@ window.KESTREL_CONFIG = {
   branch: "main",
   // One-time price of the app in US dollars, shown on the website.
   price: 5,
-  // Polar checkout link for the $5 product. With a link set, the website shows
-  // "Buy Kestrel - $5" instead of a free APK download.
-  buyUrl: ""
+  // Cash App $cashtag that receives the payment (with or without the $).
+  // The website builds the pay link https://cash.app/$<cashtag>/<price> so the
+  // amount is filled in. Leave it empty to hide the pay button.
+  cashApp: "xlyons2005",
+  // Optional Cash App payment link (Cash App > Request > Share link). If it is
+  // set, the website uses it as-is instead of the $cashtag link.
+  cashUrl: ""
 };
