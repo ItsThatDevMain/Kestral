@@ -16,12 +16,14 @@ import org.json.JSONObject;
  * Each call takes a request id and runs on a background thread. The answer goes
  * back with window.__ksResolve(id, ok, arg) (see assets/app/native.js).
  *
- * Methods: info, requestRoot, openManager, checkRoot, task, stop.
+ * Methods: info, requestRoot, openManager, checkRoot, task, stop, license.
  * task() runs one step of the pack pipeline (download, verify, extract, run, wait).
+ * license() reads or activates the license key (actions: status, activate).
  */
 public final class PackBridge {
     private final WebView web;
     private final RootShell root;
+    private final License lic;
     private final PackTasks tasks;
     private final ExecutorService pool = Executors.newCachedThreadPool();
     private final Map<String, PackJob> jobs = new ConcurrentHashMap<>();
@@ -29,7 +31,8 @@ public final class PackBridge {
     PackBridge(Context ctx, WebView web) {
         this.web = web;
         this.root = new RootShell(ctx);
-        this.tasks = new PackTasks(ctx, this.root);
+        this.lic = new License(ctx);
+        this.tasks = new PackTasks(ctx, this.root, this.lic);
     }
 
     // ---- replies ---------------------------------------------------------------
@@ -113,6 +116,26 @@ public final class PackBridge {
     @JavascriptInterface
     public void task(String id, String arg) {
         pool.execute(() -> handleTask(id, arg));
+    }
+
+    /**
+     * The license key. arg is JSON: {"action":"status"} or {"action":"activate","key":"..."}.
+     * The answer is the status JSON from License.Status.json().
+     */
+    @JavascriptInterface
+    public void license(String id, String arg) {
+        pool.execute(() -> {
+            try {
+                JSONObject a = arg == null || arg.trim().isEmpty() ? new JSONObject() : new JSONObject(arg);
+                String action = a.optString("action", "status");
+                License.Status st = "activate".equals(action)
+                        ? lic.activate(a.optString("key", ""))
+                        : lic.status();
+                okJson(id, st.json().toString());
+            } catch (Exception e) {
+                fail(id, e.getMessage());
+            }
+        });
     }
 
     @JavascriptInterface

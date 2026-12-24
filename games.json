@@ -651,14 +651,15 @@
   "app": {
     "versions": [
       {
-        "version": "2.0.0",
+        "version": "2.1.0",
         "date": "2026-12-24",
-        "size": 235245,
-        "sha256": "edf7c438a09a8b46ccbeee58f672ac20555a8f9a58c4be8b7dac99e62f2efddc",
+        "size": 243437,
+        "sha256": "687b51a8e5118f5adc5c72ab3ccdb3551bedafe39deaffdbe93a581fad9b986f",
         "notes": [
           "New shelf-first look and flow: paper-and-ember theme, bottom dock, no welcome or boot screen.",
           "Root is asked only when you press Launch.",
-          "Catalog now reads ItsThatDevMain/Kestral. Rebuilt 2026-12-24: use the file with SHA-256 edf7c438a09a8b46ccbeee58f672ac20555a8f9a58c4be8b7dac99e62f2efddc, not the older 2.0.0 build."
+          "Needs a key: paste it in System > License, or copy kestrel.key into the app folder. The key locks to the headset device code (HWID). Mods will not start without the key.",
+          "Catalog reads ItsThatDevMain/Kestral."
         ]
       }
     ]

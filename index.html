@@ -127,7 +127,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
     </div>
     <div class="shotwrap">
       <img src="screenshots/1-home.png" alt="The Kestrel shelf screen" onerror="this.remove()">
-      <div class="cap"><span>Kestrel 2.0 - the shelf</span><span>1280 x 720</span></div>
+      <div class="cap"><span>Kestrel 2.1 - the shelf</span><span>1280 x 720</span></div>
     </div>
   </header>
 
@@ -156,14 +156,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
 <script src="app/config.js"></script>
 <script>
 "use strict";
-const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.0.0",repo:"",branch:"main",price:0,cashApp:"",cashUrl:""}, window.KESTREL_CONFIG||{});
+const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.1.0",repo:"",branch:"main",price:0,cashApp:"",cashUrl:""}, window.KESTREL_CONFIG||{});
 const params = new URLSearchParams(location.search);
 const PRICE = +CFG.price > 0 ? "$" + (+CFG.price) : "";
 const cashTag = (String(CFG.cashApp || "").trim().replace(/^\$/, "").match(/^[A-Za-z0-9_]{1,20}$/) || [""])[0];
 const cashUrl = /^https:\/\/(www\.)?cash\.app\/\S+$/.test(String(CFG.cashUrl || "").trim()) ? String(CFG.cashUrl).trim() : "";
 // Cash App pay link: a full payment link if set, else the $cashtag with the price filled in.
 const payUrl = cashUrl || (cashTag && +CFG.price > 0 ? "https://cash.app/$" + cashTag + "/" + (+CFG.price) : "");
-const payNote = "Pay" + (PRICE ? " " + PRICE : "") + " with Cash App" + (cashTag && !cashUrl ? " ($" + cashTag + ")" : "") + ". Put your email in the payment note (required): after payment, the APK is sent to that email.";
+const payNote = "Pay" + (PRICE ? " " + PRICE : "") + " with Cash App" + (cashTag && !cashUrl ? " ($" + cashTag + ")" : "") + ". Put your email in the payment note (required): after payment, the APK and your key are sent to that email.";
 // On GitHub Pages the repository is read from the address, so no setup is needed there.
 const pages = location.hostname.match(/^([^.]+)\.github\.io$/);
 const detected = pages ? pages[1] + "/" + (location.pathname.split("/")[1] || pages[0]) : "";
@@ -248,7 +248,7 @@ function appCard(app){
 }
 function thanks(){
   const t = el("div", "thanks");
-  t.append(el("b", "", "Thanks for buying " + CFG.name + "!"), el("span", "", "The APK is on its way to the email you put in the Cash App note. It can take a little time to arrive."));
+  t.append(el("b", "", "Thanks for buying " + CFG.name + "!"), el("span", "", "The APK and your key are on their way to the email you put in the Cash App note. It can take a little time to arrive."));
   return t;
 }
 function renderApp(app){

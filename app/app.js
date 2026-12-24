@@ -1,5 +1,5 @@
 "use strict";
-const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.0.0",repo:"",branch:"main"}, window.KESTREL_CONFIG||{});
+const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.1.0",repo:"",branch:"main"}, window.KESTREL_CONFIG||{});
 const $ = id => document.getElementById(id);
 const stage = $("stage"), page = $("page"), dock = $("dock"), sheetWrap = $("sheetWrap"), toastEl = $("toast");
 const q = new URLSearchParams(location.search);
@@ -25,7 +25,10 @@ const LOGO = '<img src="icon.png" alt="">';
 
 /* ---------- bridge ----------
    Everything the UI needs from the device goes through here. The APK provides
-   window.KestrelBridge (see native.js); this fallback only simulates it. */
+   window.KestrelBridge (see native.js); this fallback only simulates it.
+   License states for preview: ?lic=ok (default), none, locked, bad. */
+const PREVIEW_KEYFILE = "/storage/emulated/0/Android/data/com.kestrel.loader/files/kestrel.key";
+let demoLic = q.get("lic") || "ok";   // preview key state; activating a key changes it to ok
 const backend = window.KestrelBridge || {
   async info(){ return {device:"Preview device", android:"14", kernel:"5.15.137-android14", manager:"Simulated"}; },
   async openManager(){ await sleep(100); return true; },
@@ -34,11 +37,32 @@ const backend = window.KestrelBridge || {
     if (q.get("fail")){ window.__ksRootInfo = {ok:false, manager:"SukiSU Ultra", canOpen:true, detail:"su: Permission denied"}; return false; }
     return true;
   },
+  async license(action, key){
+    await sleep(200);
+    const H = "A1B2-C3D4-E5F6-0718", K = "7F3A-9C2E-51D0-4B68", B = "9F3C-7A21-55B0-DE14";
+    if (action === "activate"){
+      const t = String(key || "").trim();
+      const ok = {state:"ok", keyId:K, note:"Preview buyer", hwid:H, bound:H, detail:"", file:PREVIEW_KEYFILE};
+      if (/^KST1\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(t) || /^KESTREL-KEY-1\n/.test(t + "\n")){
+        if (/locked/i.test(t)) return {state:"locked", keyId:K, note:"Other buyer", hwid:H, bound:B, detail:"This key is locked to another headset.", file:PREVIEW_KEYFILE};
+        demoLic = "ok";   // like the real app: the key is now saved on this headset
+        return ok;
+      }
+      return {state:"bad", hwid:H, detail:"That is not a Kestrel key.", file:PREVIEW_KEYFILE};
+    }
+    const s = demoLic;
+    if (s === "none") return {state:"none", hwid:H, detail:"No key file on this headset yet.", file:PREVIEW_KEYFILE};
+    if (s === "locked") return {state:"locked", keyId:K, note:"Other buyer", hwid:H, bound:B, detail:"This key is locked to another headset.", file:PREVIEW_KEYFILE};
+    if (s === "bad") return {state:"bad", hwid:H, detail:"The key file was changed or damaged.", file:PREVIEW_KEYFILE};
+    return {state:"ok", keyId:K, note:"Preview buyer", hwid:H, bound:H, detail:"", file:PREVIEW_KEYFILE};
+  },
   async task(kind){
     await sleep({download:850, verify:350, extract:450, run:700, wait:900}[kind] || 300);
     const e = q.get("err"), at = {noroot:"run", stuck:"wait", failed:"wait", missing:"run", download:"download", badpack:"extract"}[e];
     if (at === kind && (this.failed = (this.failed || 0) + 1) <= (+q.get("times") || 99))
       throw new Error(e === "download" ? "Download failed (HTTP 500)" : e.toUpperCase() + ": simulated " + e);
+    if (kind === "run" && lic && lic.state !== "ok")
+      throw new Error(lic.state === "locked" ? "KEYLOCK: This key is locked to another headset." : lic.state === "bad" ? "KEYBAD: The key file is not valid." : "NOKEY: No key on this headset.");
   },
   async stop(){ await sleep(120); },
   async checkRoot(){ return q.get("err") !== "gone"; }
@@ -46,6 +70,11 @@ const backend = window.KestrelBridge || {
 
 /* ---------- state ---------- */
 let sys = {}, rooted = false, ready = false, loadErr = false, M = null, gen = 0;
+let lic = null;   // license status from the bridge: state ok / locked / bad / none
+async function refreshLicense(){
+  if (!backend.license) return;
+  try { lic = await backend.license("status"); } catch(e){ lic = {state:"none", detail:String(e && e.message || e)}; }
+}
 let route = {name:"home"}, filter = "all", query = "", tab = "pack";
 let running = null, job = null, sheetOpen = false;
 let installed = {};
@@ -134,6 +163,10 @@ function shell(){
 function go(name, id){
   closeSheet();
   route = {name, id}; render(); page.scrollTop = 0; reveal();
+  if (name === "system"){
+    const before = JSON.stringify(lic);
+    refreshLicense().then(() => { if (route.name === "system" && !sheetOpen && JSON.stringify(lic) !== before) render(); });
+  }
 }
 function render(){
   shell();
@@ -269,12 +302,33 @@ function fileCard(f){
 }
 
 /* ---------- system ---------- */
+function licInfo(L){
+  L = L || {state:"none"};
+  const map = {
+    ok: ["Locked to this headset", "var(--sage)", "This key is locked to this headset. Mods will not start if the key file is deleted."],
+    locked: ["Locked to another headset", "#ffa3ac", "This key file belongs to a different headset. Paste your own key from your email."],
+    bad: ["Key is not valid", "#ffa3ac", "The key file is damaged or is not a Kestrel key. Paste your key from your email again."],
+    none: ["No key yet", "var(--honey)", "Paste the key from your email and press Activate. Or copy kestrel.key into the key file path above with SideQuest, then press Check again."]
+  };
+  return map[L.state] || ["Checking...", "var(--honey)", ""];
+}
 function pSystem(){
   const mgr = sys.manager && sys.manager !== "Simulated" ? sys.manager : "";
   const gamesN = M ? M.games.length : "-", packsN = M ? M.games.reduce((n, g) => n + g.versions.length, 0) : "-";
+  const L = lic || {state:"none"}, li = licInfo(L);
   page.innerHTML = topbar() + `
-    <div class="pagehead"><div><h2 class="big">The <em>engine</em> room</h2><p class="lede">Device, catalog and superuser state.</p></div></div>
+    <div class="pagehead"><div><h2 class="big">The <em>engine</em> room</h2><p class="lede">Device, catalog, license and superuser state.</p></div></div>
     <div class="sys">
+      <div class="panel lic"><h3>License</h3><div class="rows">
+          <div><span>Status</span><b style="color:${li[1]}">${li[0]}</b></div>
+          <div><span>Key ID</span><b>${esc(L.keyId || "None")}</b></div>
+          ${L.state === "locked" && L.bound ? `<div><span>Locked to</span><b>${esc(L.bound)}</b></div>` : ""}
+          <div><span>This headset</span><b>${esc(L.hwid || "Unknown")}</b></div>
+          <div><span>Key file</span><b>${esc(L.file || "kestrel.key")}</b></div></div>
+        ${L.note ? `<p class="licnote">Key note: ${esc(L.note)}</p>` : ""}
+        <label class="keybox"><span>Paste your key</span><textarea id="keyin" rows="2" placeholder="KST1..." spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></label>
+        <button class="b ember" data-act="activate">${ic.check}Activate key</button><button class="b" data-act="keycheck">${ic.refresh}Check again</button>
+        <p class="licnote">${esc(li[2])}</p></div>
       <div class="panel"><h3>Superuser</h3><div class="rows">
           <div><span>State</span><b style="color:${rooted ? "var(--sage)" : "var(--honey)"}">${rooted ? "Granted" : "Not granted"}</b></div>
           <div><span>Manager</span><b>${esc(mgr || "Not found yet")}</b></div>
@@ -376,6 +430,14 @@ async function play(g){
   if (!g || job) return;
   if (running === g.id){ await quietStop(g); running = null; render(); return; }
   if (!entry(ver(g))){ toast("This pack has no run.sh, so it cannot start."); return; }
+  // The license key must be on this headset and locked to it. The app checks again before run.sh.
+  await refreshLicense();
+  if (!lic || lic.state !== "ok"){
+    const code = lic && lic.state === "locked" ? "KEYLOCK" : lic && lic.state === "bad" ? "KEYBAD" : "NOKEY";
+    const pick = await problem(code, "run", code === "NOKEY" && lic && lic.file ? "Key file: " + lic.file : "");
+    if (pick === "license") go("system");
+    return;
+  }
   if (!await ensureRoot()) return;
   if (route.name !== "game" || route.id !== g.id){ route = {name:"game", id:g.id}; render(); page.scrollTop = 0; reveal(); }
   start(g, ver(g));
@@ -425,6 +487,7 @@ async function start(g, v){
       if (stale()) return;
       if (pick === "wait") continue;
       if (pick === "working") break;
+      if (pick === "license"){ go("system"); return; }
       await quietStop(g); if (stale()) return;
       if (pick === "retry") return start(g, v);
       render(); return;
@@ -451,13 +514,21 @@ function problem(code, kind, detail){
     title = "Pack files are missing";
     text = "The pack is not on this device and could not be downloaded again. Open the game page and start it again.";
     btns = [["retry", "Try again"], ["close", "Close"]];
+  } else if (code === "NOKEY" || code === "KEYLOCK" || code === "KEYBAD"){
+    title = code === "NOKEY" ? "No key on this headset" : code === "KEYLOCK" ? "Key is locked to another headset" : "Key is not valid";
+    text = code === "NOKEY"
+      ? "Kestrel needs your key before mods can start. Paste the key from your email in System > License, or copy kestrel.key into the app folder on the headset. Then press Try again."
+      : code === "KEYLOCK"
+        ? "This key belongs to a different headset. Paste your own key from your email in System > License."
+        : "The key file on this headset is damaged or is not a Kestrel key. Paste your key from your email again in System > License.";
+    btns = code === "NOKEY" ? [["license", "Open License"], ["retry", "Try again"], ["close", "Close"]] : [["license", "Open License"], ["close", "Close"]];
   } else {
     title = FETCH.includes(kind) ? (code === "BADPACK" ? "This pack is broken" : kind === "extract" ? "Could not unpack" : "Download failed") : "Start script failed";
     text = code === "BADPACK" ? "Trying again will not help until a fixed version is uploaded." : FETCH.includes(kind) ? "It did not work after 3 tries. Check the connection and try again." : "The start script stopped with an error.";
     btns = code === "BADPACK" ? [["close", "Close"]] : [["retry", "Try again"], ["close", "Close"]];
   }
   return new Promise(res => {
-    const el = sheetShell(`<div class="s-kick">${code === "STUCK" ? "A small check" : "Heads up"}</div><h2 class="s-title">${esc(title)}</h2>
+    const el = sheetShell(`<div class="s-kick">${["NOKEY", "KEYLOCK", "KEYBAD"].includes(code) ? "License check" : code === "STUCK" ? "A small check" : "Heads up"}</div><h2 class="s-title">${esc(title)}</h2>
       <p class="s-p">${esc(text)}</p>
       ${detail ? `<div class="s-why">${esc(detail)}</div>` : ""}
       <div class="s-ft">${btns.map((b, n) => `<button class="pb${n ? "" : " go"}" data-pick="${b[0]}">${esc(b[1])}</button>`).join("")}</div>`, "alertdialog");
@@ -492,7 +563,7 @@ async function watchRoot(){
 addEventListener("focus", watchRoot); document.addEventListener("visibilitychange", watchRoot);
 
 /* ---------- clicks ---------- */
-stage.addEventListener("click", e => {
+stage.addEventListener("click", async e => {
   const t = s => e.target.closest(s);
   let x;
   if ((x = t("[data-play]"))){ e.stopPropagation(); play(game(x.dataset.play)); }
@@ -508,6 +579,19 @@ stage.addEventListener("click", e => {
     if (a === "reset"){ installed = {}; running = null; save(); render(); toast("Installed packs cleared."); }
     else if (a === "reload"){ loadErr = false; loadManifest().then(m => { setCatalog(m); loadErr = false; render(); toast("Catalog reloaded."); }).catch(() => { loadErr = true; render(); toast("Could not load games.json."); }); }
     else if (a === "manager"){ if (backend.openManager) backend.openManager(); }
+    else if (a === "activate" || a === "keycheck"){
+      if (a === "activate"){
+        const box = $("keyin"), key = box ? box.value.trim() : "";
+        if (!key){ toast("Paste your key first."); if (box) box.focus(); return; }
+        try { lic = await backend.license("activate", key); } catch(e){ lic = {state:"bad", detail:String(e && e.message || e), hwid:lic && lic.hwid, file:lic && lic.file}; }
+        render();
+        if (lic.state === "ok") toast("Key locked to this headset.");
+        else { const nb = $("keyin"); if (nb){ nb.value = key; nb.focus(); } toast(lic.state === "locked" ? "That key is locked to another headset." : "That key is not valid."); }
+      } else {
+        await refreshLicense(); render();
+        toast(lic && lic.state === "ok" ? "Key is locked to this headset." : "No working key found.");
+      }
+    }
   }
 });
 
@@ -515,6 +599,7 @@ stage.addEventListener("click", e => {
 (async function(){
   fit();
   try { sys = await backend.info(); } catch(e){ sys = {}; }
+  await refreshLicense();
   const s = q.get("screen") || "home";
   if (s === "root" || s === "su" || s === "denied"){
     try { setCatalog(await loadManifest()); loadErr = false; } catch(e){ loadErr = true; }

@@ -37,10 +37,12 @@ final class PackTasks {
 
     private final Context ctx;
     private final RootShell root;
+    private final License license;
 
-    PackTasks(Context ctx, RootShell root) {
+    PackTasks(Context ctx, RootShell root, License license) {
         this.ctx = ctx;
         this.root = root;
+        this.license = license;
     }
 
     /** An error with a code prefix, for example "NOROOT: Root was refused". */
@@ -161,8 +163,13 @@ final class PackTasks {
         new File(j.dir, READY).createNewFile();
     }
 
-    /** Start "su -c 'sh run.sh'" and wait up to 12 s for the first marker in its log. */
+    /**
+     * Start "su -c 'sh run.sh'" and wait up to 12 s for the first marker in its log.
+     * The license key is checked first: with no key, a key locked to another headset
+     * or a damaged key file, the mods do not start (NOKEY, KEYLOCK, KEYBAD).
+     */
     void run(PackJob j, String gid, JSONObject v) throws Exception {
+        license.ensure();
         if (j.dir == null || j.entry == null) {
             File dir = new File(packDir(gid), safe(v.getString("version")));
             if (!new File(dir, READY).exists()) {
