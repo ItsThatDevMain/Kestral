@@ -62,6 +62,11 @@ function putFile(env, path, content64, message, sha){
     .then(r => ok(r, "write " + path));
 }
 
+// Release tag of one game version: "<id>-v<version>", except TAG_PREFIX games (Orion Drift
+// releases are tagged "orion-v<version>"). tools/add_game.py uses the same mapping.
+const TAG_PREFIX = {"orion-drift": "orion"};
+const releaseTag = (id, version) => (TAG_PREFIX[id] || id) + "-v" + version;
+
 // The zip is stored as a GitHub Release asset: it is streamed straight through, so it
 // never sits in the Worker's memory and never bloats the repository's history.
 async function uploadZip(request, env, url){
@@ -75,7 +80,7 @@ async function uploadZip(request, env, url){
   if (game && game.versions.some(v => v.version === version)) throw fail("v" + version + " is already published; versions are never overwritten", 409);
   if (retired(data, id, version)) throw fail(RETIRED(version), 409);
 
-  const tag = id + "-v" + version, asset = "mods-" + version + ".zip", repo = "/repos/" + env.REPO;
+  const tag = releaseTag(id, version), asset = "mods-" + version + ".zip", repo = "/repos/" + env.REPO;
   let r = await gh(env, repo + "/releases/tags/" + tag), rel;
   if (r.status === 404){
     r = await gh(env, repo + "/releases", {method: "POST", body: JSON.stringify({tag_name: tag, target_commitish: env.BRANCH,
@@ -189,9 +194,9 @@ function missing(r, also){   // GitHub says it is already gone
   return true;
 }
 
-// One version's zip: the asset "mods-<version>.zip" on the release tagged "<id>-v<version>".
+// One version's zip: the asset "mods-<version>.zip" on the release tagged with releaseTag().
 async function dropRelease(env, id, version, data){
-  const repo = "/repos/" + env.REPO, tag = id + "-v" + version, asset = "mods-" + version + ".zip";
+  const repo = "/repos/" + env.REPO, tag = releaseTag(id, version), asset = "mods-" + version + ".zip";
   if (used(data, "/releases/download/" + tag + "/" + asset + '"')) return;
   let r = await gh(env, repo + "/releases/tags/" + tag);
   if (!missing(r)){

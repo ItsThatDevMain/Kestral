@@ -37,6 +37,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "games.json")
 CONFIG = os.path.join(ROOT, "app", "config.js")
 DEFAULT_REPO = "ItsThatDevMain/Kestral"
+# Games whose release tags use a shorter prefix than the game id: Orion Drift releases are
+# tagged "orion-v<version>" (for example orion-v1.0.0), so the catalog URL uses that tag.
+TAG_PREFIX = {"orion-drift": "orion"}
 
 
 def version_key(v):
@@ -55,9 +58,14 @@ def repo_from_config():
     return DEFAULT_REPO
 
 
+def release_tag(game_id, version):
+    """Release tag of one game version: "<id>-v<version>", or the TAG_PREFIX form."""
+    return "%s-v%s" % (TAG_PREFIX.get(game_id, game_id), version)
+
+
 def release_url(repo, game_id, version):
     """The GitHub release asset URL the upload page and games.json use."""
-    return "https://github.com/%s/releases/download/%s-v%s/mods-%s.zip" % (repo, game_id, version, version)
+    return "https://github.com/%s/releases/download/%s/mods-%s.zip" % (repo, release_tag(game_id, version), version)
 
 
 def main():
@@ -140,7 +148,7 @@ def main():
                                                      "" if len(game["versions"]) == 1 else "s"))
         print("zip URL: %s" % url)
         print("The zip is not copied into the repo. Make sure the same file is on GitHub as release asset\n"
-              "  tag %s-v%s, asset mods-%s.zip, then commit and push." % (a.id, a.version, a.version))
+              "  tag %s, asset mods-%s.zip, then commit and push." % (release_tag(a.id, a.version), a.version))
     else:
         print("%s listed with no mod packs yet (%d version%s listed). Add the first pack with --version and --zip. Commit and push to publish."
               % (game["name"], len(game["versions"]), "" if len(game["versions"]) == 1 else "s"))
