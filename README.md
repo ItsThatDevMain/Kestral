@@ -27,13 +27,18 @@ This repository is live at https://github.com/CKestral/Kestral (branch `main`). 
 - Do not change `games.json` names or `games/` paths, or `tools/add_game.py`; the launcher and the upload page expect them.
 - `worker/wrangler.toml` also points at `CKestral/Kestral`.
 
-Still to do once:
+Done on GitHub:
 
-1. **Turn on GitHub Pages:** Settings > Pages > Deploy from a branch > `main` / root. The website is then https://ckestral.github.io/Kestral/.
-2. **Publish the app build:** build the APK (see "The Android app"), then install it on the headset (`adb install`), or publish it on the upload page's **App update** tab. That puts the APK on a GitHub Release and writes its version into `games.json` under `app`, so the website shows "Download the app". A tag build (like `v2.0.0`) attaches `kestrel.apk` to a release, but it does not update the catalog by itself.
-3. **Upload page (optional):** the worker needs a free Cloudflare account; see "Upload page" below.
+- **GitHub Pages is on.** The website is live at https://ckestral.github.io/Kestral/ and reads the catalog from `games.json` in this repository.
+- **The app build is published.** Release `app-v2.0.0` holds `kestrel-2.0.0.apk` (SHA-256 `8f0c09f9d50f378d30eca4fcfc665043ceda9c8404bfa4a4ac0cd0ef89ed91e9`), and `games.json` lists it under `app`, so the website shows "Download the app v2.0.0". Install it on the headset with `adb install`, or copy the APK to the headset.
 
-The built APK on this PC is `../kestrelapk/apk/kestrel.apk`. The folder `../kestrelapk/` holds the APK build: Java sources, `build.sh`, its own `config.js` and the keystore. Git ignores `*.apk`, so the APK is not in this repository.
+Still to do once (optional):
+
+- **Upload page:** the worker in `worker/` needs a free Cloudflare account; see "Upload page" below. Without it, add mods with `tools/add_game.py`.
+
+To ship a new app build: bump the version in `android/app/build.gradle`, `app/config.js` and `../kestrelapk/src/assets/app/config.js`, rebuild with `bash kestrelapk/build.sh`, then publish the APK on the upload page (**App update** tab) and push. Pushing a tag like `v2.0.0` also attaches the GitHub Actions build to a release, but that build uses the CI debug key and does not update the catalog by itself.
+
+The built APK on this PC is `../kestrelapk/apk/kestrel.apk`. The folder `../kestrelapk/` holds the APK build: Java sources, `build.sh`, its own `config.js` and the keystore. Git ignores `*.apk`, so the APK is not in this repository; it lives on the GitHub Release.
 
 The APK reads the catalog repo from `../kestrelapk/src/assets/app/config.js` (currently `CKestral/Kestral`). To change it, edit that file and run `bash kestrelapk/build.sh`. Editing `app/config.js` in this repository changes the website and the local preview, not the APK.
 
@@ -122,6 +127,7 @@ Note on app updates: for one APK to install over another on the device, both mus
 
 - Repository: https://github.com/CKestral/Kestral
 - Website: https://ckestral.github.io/Kestral/
+- App release: https://github.com/CKestral/Kestral/releases/tag/app-v2.0.0
 - App build folder on this PC: `../kestrelapk/` (not in git)
 
 ## The Android app

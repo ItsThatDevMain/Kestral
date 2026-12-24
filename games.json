@@ -649,7 +649,20 @@
     }
   ],
   "app": {
-    "versions": []
+    "versions": [
+      {
+        "version": "2.0.0",
+        "date": "2026-12-24",
+        "apk": "https://github.com/CKestral/Kestral/releases/download/app-v2.0.0/kestrel-2.0.0.apk",
+        "size": 235245,
+        "sha256": "8f0c09f9d50f378d30eca4fcfc665043ceda9c8404bfa4a4ac0cd0ef89ed91e9",
+        "notes": [
+          "New shelf-first look and flow: paper-and-ember theme, bottom dock, no welcome or boot screen.",
+          "Root is asked only when you press Launch.",
+          "Catalog now reads CKestral/Kestral."
+        ]
+      }
+    ]
   },
   "removed": {
     "monkrot": [
