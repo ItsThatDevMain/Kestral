@@ -125,11 +125,13 @@ async function publish(request, env){
   if (b.package) game.package = b.package;
   if (b.description != null && b.description !== "") game.description = String(b.description).slice(0, 300);
   if (cover) game.cover = cover;
-  game.versions.push({version, date: new Date().toISOString().slice(0, 10), zip: b.zip, size: +b.size || 0,
+  const vrec = {version, date: new Date().toISOString().slice(0, 10), zip: b.zip, size: +b.size || 0,
     sha256: /^[0-9a-f]{64}$/.test(b.sha256 || "") ? b.sha256 : "",
     entry: /^[^\0]{1,200}$/.test(b.entry || "") && /(^|\/)run\.sh$/.test(b.entry) ? b.entry : "",
     notes: (b.notes || []).map(n => String(n).slice(0, 200)).filter(Boolean).slice(0, 20),
-    files: (b.files || []).slice(0, 500).map(f => ({name: String(f.name).slice(0, 200), size: +f.size || 0}))});
+    files: (b.files || []).slice(0, 500).map(f => ({name: String(f.name).slice(0, 200), size: +f.size || 0}))};
+  if (b.restore === true) vrec.restore = true;   // run.sh accepts --restore: the app shows Restore stock files
+  game.versions.push(vrec);
   game.versions.sort(byVersionDesc);
   await putFile(env, "games.json", b64(JSON.stringify(data, null, 2) + "\n"), game.name + " v" + version, sha);
   return json({ok: true, game: game.name, version});
@@ -402,6 +404,7 @@ dialog .del.sure{background:#df5a2b;border-color:#b8431f;color:#fff7ee;box-shado
       <label>What changed <small>optional, one per line</small><textarea id="notes" placeholder="First release"></textarea></label>
       <label>Version<input id="ver" required value="1.0.0" spellcheck="false"></label>
     </div>
+    <label><input type="checkbox" id="restore" style="width:auto;margin-right:8px"> Restore stock files <small>the pack's run.sh accepts --restore; the app then shows a Restore stock files button</small></label>
   </div>
   <div class="box">
     <label class="drop" id="dIcon"><span class="pic" id="pic">PNG</span><span><b id="iconName">Game icon</b>png, jpg, webp or svg</span><input type="file" id="icon" accept=".png,.jpg,.jpeg,.webp,.svg"></label>
@@ -650,12 +653,12 @@ $("f").onsubmit = async function(e){
     say("Publishing to the catalog"); bar(90);
     await send("POST", "/api/publish", JSON.stringify({id: id, version: ver, name: $("name").value.trim(), package: $("pkg").value.trim(), description: $("desc").value.trim(),
       notes: $("notes").value.split("\n").map(function(s){ return s.trim(); }).filter(Boolean), zip: up.url, size: up.size, sha256: sha, files: files, entry: entry,
-      icon: icon ? {ext: icon.name.split(".").pop(), data: await dataOf(icon)} : null}), "application/json");
+      restore: $("restore").checked, icon: icon ? {ext: icon.name.split(".").pop(), data: await dataOf(icon)} : null}), "application/json");
     bar(100); say($("name").value + " v" + ver + " is published. The website updates in about a minute.", "ok");
     $("zip").value = ""; $("zipName").textContent = "Mods .zip";
     // The icon must not carry over: the next upload would re-send it and overwrite another game's cover.
     $("icon").value = ""; $("iconName").textContent = "Game icon"; $("pic").textContent = "PNG";
-    $("game").value = ""; $("name").value = ""; $("pkg").value = ""; $("desc").value = ""; $("notes").value = ""; $("ver").value = "1.0.0";
+    $("game").value = ""; $("name").value = ""; $("pkg").value = ""; $("desc").value = ""; $("notes").value = ""; $("ver").value = "1.0.0"; $("restore").checked = false;
     loadGames().catch(function(){});
   } catch(err){ bar(0); say(err.message, "err"); }
   $("go").disabled = false; publishing = false; showDelete();

@@ -1248,6 +1248,17 @@
   "app": {
     "versions": [
       {
+        "version": "2.1.5",
+        "date": "2026-12-24",
+        "size": 243437,
+        "sha256": "f5c508e5dd0778e1c0e26eac7df159e276c842e2682939dc766da3ed43208fac",
+        "notes": [
+          "Restore stock files: on the game page of an installed Orion Drift pack (2.0.x), press Restore stock files and confirm. The app runs the pack's run.sh --restore as root, so the stock OBB comes back with no shell and no terminal. After it works the game page shows Stock files until the next Launch; Launch clears it and puts the mods back.",
+          "New bridge task kind restore; catalog versions with \"restore\": true show the button (Orion Drift 2.0.2, 2.0.1 and 2.0.0; not 1.0.0). Restore needs root but no license key check. Cancel or timeout kills the root script; restore is refused unless the version has \"restore\": true.",
+          "Version 2.1.5 (versionCode 8): same package, signing key, R8 hardening and license key lock as 2.1.4. Replaces 2.1.4 before delivery. Send only this build."
+        ]
+      },
+      {
         "version": "2.1.4",
         "date": "2026-12-24",
         "size": 243437,

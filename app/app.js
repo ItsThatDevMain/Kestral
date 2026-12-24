@@ -1,5 +1,5 @@
 "use strict";
-const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.1.4",repo:"",branch:"main",backendUrl:""}, window.KESTREL_CONFIG||{});
+const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.1.5",repo:"",branch:"main",backendUrl:""}, window.KESTREL_CONFIG||{});
 const SERVER = window.KestrelBridge ? String(CFG.backendUrl || "").replace(/\/+$/, "") : "";   // license server (kestrel/backend) in the real APK only; the website and preview simulate the bridge and stay offline
 const $ = id => document.getElementById(id);
 const stage = $("stage"), page = $("page"), dock = $("dock"), sheetWrap = $("sheetWrap"), toastEl = $("toast");
@@ -97,8 +97,12 @@ let route = {name:"home"}, filter = "all", query = "", tab = "pack";
 let running = null, job = null, sheetOpen = false;
 let installed = {};
 try { installed = JSON.parse(localStorage.getItem("kestrel.installed") || "{}"); } catch(e){}
+// Games whose stock files were put back with Restore stock files (until the next Launch).
+let restored = {};
+try { restored = JSON.parse(localStorage.getItem("kestrel.restored") || "{}"); } catch(e){}
 const chosen = {};
 const save = () => { try { localStorage.setItem("kestrel.installed", JSON.stringify(installed)); } catch(e){} };
+const saveRestored = () => { try { localStorage.setItem("kestrel.restored", JSON.stringify(restored)); } catch(e){} };
 const size = n => n == null ? "" : n >= 1048576 ? (n/1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n/1024)) + " KB";
 const base = p => String(p || "").split("/").pop();
 const repoSet = !!(CFG.repo && !/YOUR_GITHUB_USER/.test(CFG.repo));
@@ -148,12 +152,16 @@ async function loadManifest(){
 // An installed record that no longer matches a version in the catalog (a removed game or edition) is dropped too:
 // a game with no packs yet must never show an "Installed" stamp from an old, removed pack.
 function pruneInstalled(){
-  let changed = false;
+  let changed = false, rchanged = false;
   for (const id in installed){
     const g = M.games.find(x => x.id === id);
     if (!g || !g.versions.some(v => v.version === installed[id])){ delete installed[id]; changed = true; }
   }
+  for (const id in restored){
+    if (restored[id] !== installed[id]){ delete restored[id]; rchanged = true; }
+  }
   if (changed) save();
+  if (rchanged) saveRestored();
 }
 function setCatalog(m){ M = m; for (const k in chosen) delete chosen[k]; pruneInstalled(); }
 const coverUrl = g => g.cover ? new URL(g.cover, M.base).href : "";
@@ -311,10 +319,10 @@ function pStage(){
         <div class="tickets">
           <span>${esc(g.package || g.id)}</span>
           ${meta}
-          ${running === g.id ? `<span class="ok">Running</span>` : hasUpdate(g) ? `<span class="warn">Update ready</span>` : inst ? `<span class="ok">Installed v${esc(inst)}</span>` : ""}
+          ${running === g.id ? `<span class="ok">Running</span>` : hasUpdate(g) ? `<span class="warn">Update ready</span>` : inst ? (restored[g.id] === inst ? `<span class="warn">Stock files</span>` : `<span class="ok">Installed v${esc(inst)}</span>`) : ""}
         </div>
       </div>
-      <div class="sact">${action}${busy ? `<button class="b sm" data-cancel>Cancel</button>` : ""}${!busy && canRestore(g) ? `<button class="b sm" data-restore="${esc(g.id)}">${ic.refresh}Restore stock files</button>` : ""}<small>${inst ? "Installed: v" + esc(inst) : "Not installed yet"}</small></div>
+      <div class="sact">${action}${busy ? `<button class="b sm" data-cancel>Cancel</button>` : ""}${!busy && canRestore(g) ? `<button class="b sm" data-restore="${esc(g.id)}">${ic.refresh}Restore stock files</button>` : ""}<small>${inst ? (restored[g.id] === inst ? "Stock files in place: v" + esc(inst) : "Installed: v" + esc(inst)) : "Not installed yet"}</small></div>
     </section>
     ${!v ? `<div class="files"><div class="empty">No mod packs for ${esc(g.name)} yet. When a pack is added to the catalog, it shows up here.</div></div>` : `
     <div class="tabs2">
@@ -535,24 +543,30 @@ async function start(g, v){
     }
   }
   rooted = true;
-  installed[g.id] = v.version; save(); running = g.id; job = null; render();
+  installed[g.id] = v.version; save();
+  if (restored[g.id]){ delete restored[g.id]; saveRestored(); }
+  running = g.id; job = null; render();
 }
 
 /* ---------- put the stock files back (packs with "restore": true) ---------- */
+let restoring = false;
 async function askRestore(g){
-  if (!g || job) return;
+  if (!g || job || restoring) return;
   const v = instVer(g);
   if (!v || !v.restore){ toast("This pack has no stock restore."); return; }
-  if (!await ensureRoot()) return;
-  const yes = await new Promise(res => {
-    const el = sheetShell(`<div class="s-kick">Stock files</div><h2 class="s-title">Put the stock files <em>back?</em></h2>
-      <p class="s-p">${esc(CFG.name)} stops ${esc(g.name)} and puts its stock game file back. The mods stay off until you press Launch again.</p>
-      <div class="s-kv"><div><span>Game</span><span>${esc(g.name)}</span></div><div><span>Pack</span><span>v${esc(v.version)}</span></div></div>
-      <div class="s-ft"><span class="grow"></span><button class="pb" data-pick="no">Keep mods</button><button class="pb go" data-pick="yes">${ic.refresh}Restore stock</button></div>`, "alertdialog");
-    el.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { closeSheet(); res(b.dataset.pick === "yes"); });
-  });
-  if (!yes) return;
-  await restoreStock(g, v);
+  restoring = true;
+  try {
+    if (!await ensureRoot()) return;
+    const yes = await new Promise(res => {
+      const el = sheetShell(`<div class="s-kick">Stock files</div><h2 class="s-title">Put the stock files <em>back?</em></h2>
+        <p class="s-p">${esc(CFG.name)} stops ${esc(g.name)} and puts its stock game file back. The mods stay off until you press Launch again.</p>
+        <div class="s-kv"><div><span>Game</span><span>${esc(g.name)}</span></div><div><span>Pack</span><span>v${esc(v.version)}</span></div></div>
+        <div class="s-ft"><span class="grow"></span><button class="pb" data-pick="no">Keep mods</button><button class="pb go" data-pick="yes">${ic.refresh}Restore stock</button></div>`, "alertdialog");
+      el.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { closeSheet(); res(b.dataset.pick === "yes"); });
+    });
+    if (!yes) return;
+    await restoreStock(g, v);
+  } finally { restoring = false; }
 }
 async function restoreStock(g, v){
   if (job) return;
@@ -562,6 +576,7 @@ async function restoreStock(g, v){
     await backend.task("restore", g, v);
     if (job && job.id === g.id) job = null;
     if (running === g.id) running = null;
+    if (installed[g.id] === v.version){ restored[g.id] = v.version; saveRestored(); }
     render();
     toast("Stock files restored. Press Launch to put the mods back.");
   } catch(e){
@@ -593,10 +608,16 @@ function problem(code, kind, detail){
       text = "It has not reported that the mods loaded. If they work in the game, choose It's working.";
       btns = [["retry", "Try again"], ["wait", "Keep waiting"], ["working", "It's working"], ["close", "Stop"]];
     }
-  } else if (code === "MISSING"){
-    title = "Pack files are missing";
-    text = "The pack is not on this device and could not be downloaded again. Open the game page and start it again.";
-    btns = [["retry", "Try again"], ["close", "Close"]];
+  } else     if (code === "MISSING"){
+    if (kind === "restore"){
+      title = "Pack files are missing";
+      text = "The pack files are not on this device. Press Launch to put the pack back, then try Restore again.";
+      btns = [["close", "Close"]];
+    } else {
+      title = "Pack files are missing";
+      text = "The pack is not on this device and could not be downloaded again. Open the game page and start it again.";
+      btns = [["retry", "Try again"], ["close", "Close"]];
+    }
   } else if (code === "NOKEY" || code === "KEYLOCK" || code === "KEYBAD"){
     title = code === "NOKEY" ? "No key on this headset" : code === "KEYLOCK" ? "Key is locked to another headset" : "Key is not valid";
     text = code === "NOKEY"
@@ -660,7 +681,7 @@ stage.addEventListener("click", async e => {
   else if ((x = t("[data-ver]"))){ chosen[route.id] = +x.dataset.ver; render(); }
   else if ((x = t("[data-act]"))){
     const a = x.dataset.act;
-    if (a === "reset"){ installed = {}; running = null; save(); render(); toast("Installed packs cleared."); }
+    if (a === "reset"){ installed = {}; restored = {}; running = null; save(); saveRestored(); render(); toast("Installed packs cleared."); }
     else if (a === "reload"){ loadErr = false; loadManifest().then(m => { setCatalog(m); loadErr = false; render(); toast("Catalog reloaded."); }).catch(() => { loadErr = true; render(); toast("Could not load games.json."); }); }
     else if (a === "manager"){ if (backend.openManager) backend.openManager(); }
     else if (a === "activate" || a === "keycheck"){

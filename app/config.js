@@ -3,7 +3,7 @@
 window.KESTREL_CONFIG = {
   name: "Kestrel",
   tagline: "Mod shelf",
-  version: "2.1.4",
+  version: "2.1.5",
   repo: "ItsThatDevMain/Kestral",
   branch: "main",
   // One-time price of the app in US dollars, shown on the website.
