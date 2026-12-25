@@ -442,6 +442,37 @@
       "cover": "games/gilla/cover.webp",
       "versions": [
         {
+          "version": "1.0.5",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.5/mods-1.0.5.zip",
+          "entry": "GillaRootMenu/run.sh",
+          "size": 245206,
+          "sha256": "cdacbdedfc17ded6f365abb8221e96da4df3c09f066e54c8516da44301c5c211",
+          "notes": [
+            "Gilla root pack: run.sh + gilla_injector + libgilla_rt.so",
+            "v1.0.5: full layout remake, the same Kestrel 2.0 Paper & Ember layout as Scary Baboon v1.0.4: left rail with ember K badge, KESTREL wordmark, MOD MENU tag and page pills (GILLA, MOVEMENT, WORLD, SELF, TOOLS), header with ember tick, title and mod count, paper sheet with cream row cards, ember switches, value chips and chevrons, home credit card, footer hint",
+            "Rounded corners from runtime 9-slice sprites; same mods and controls; no star field and no BACK rows (pages are the rail pills)"
+          ],
+          "files": [
+            {
+              "name": "GillaRootMenu/README.md",
+              "size": 2614
+            },
+            {
+              "name": "GillaRootMenu/run.sh",
+              "size": 11676
+            },
+            {
+              "name": "GillaRootMenu/libs/gilla_injector",
+              "size": 453056
+            },
+            {
+              "name": "GillaRootMenu/libs/libgilla_rt.so",
+              "size": 62272
+            }
+          ]
+        },
+        {
           "version": "1.0.4",
           "date": "2026-12-24",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.4/mods-1.0.4.zip",
@@ -1024,6 +1055,37 @@
       "description": "Kestrel Menu for Animal Company",
       "cover": "games/animal-company/cover.webp",
       "versions": [
+        {
+          "version": "1.0.9",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.9/mods-1.0.9.zip",
+          "entry": "Bu1qRootMenu/run.sh",
+          "size": 68707966,
+          "sha256": "a2e9b903827d46e12909a784a961063ccd23b47e6028a1974f085287f319bfcd",
+          "notes": [
+            "bu1q root pack: run.sh + bu1q_injector + libbu1q.so",
+            "v1.0.9: Kestrel 2.0 Paper & Ember palette, the same colours as the Scary Baboon and Gilla menus: walnut window #17100D (hard-coded window fill patched from #141414), dark title #122008, dark brown frames #2C1D16, ember buttons, headers and selected tabs #FF7B47 (hover #FF9F6C), ember check marks #FF8048, cream text #FFEFDF, tan borders #DFCFAF, warm ink tabs, ember dots",
+            "Closed stripes payload: menu layout is unchanged; colours, dots, shapes and window fill only"
+          ],
+          "files": [
+            {
+              "name": "Bu1qRootMenu/README.md",
+              "size": 1298
+            },
+            {
+              "name": "Bu1qRootMenu/run.sh",
+              "size": 10253
+            },
+            {
+              "name": "Bu1qRootMenu/libs/bu1q_injector",
+              "size": 2251352
+            },
+            {
+              "name": "Bu1qRootMenu/libs/libbu1q.so",
+              "size": 82210376
+            }
+          ]
+        },
         {
           "version": "1.0.8",
           "date": "2026-12-24",
