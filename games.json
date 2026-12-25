@@ -442,6 +442,37 @@
       "cover": "games/gilla/cover.webp",
       "versions": [
         {
+          "version": "1.0.7",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.7/mods-1.0.7.zip",
+          "entry": "GillaRootMenu/run.sh",
+          "size": 246072,
+          "sha256": "413acc62ac67ca78e4dfa3c78985939c0040f2ee1ac1bd85f129a06040fd26fa",
+          "notes": [
+            "Gilla root pack: run.sh + gilla_injector + libgilla_rt.so",
+            "v1.0.7: anti-detection: run.sh deletes the whole zz folder it plants (zz/libgilla_rt.so, old payloads, temp files) as soon as the injector ends and also on Ctrl+C, so the Gilla lib folder is stock again (no foreign file or folder next to libil2cpp.so); same Kestrel 2.0 Paper & Ember layout as v1.0.5, GillaIntegrity guard thread unchanged",
+            "Only run.sh changed; payload and injector are the same files as v1.0.5"
+          ],
+          "files": [
+            {
+              "name": "GillaRootMenu/README.md",
+              "size": 2947
+            },
+            {
+              "name": "GillaRootMenu/run.sh",
+              "size": 12123
+            },
+            {
+              "name": "GillaRootMenu/libs/gilla_injector",
+              "size": 453056
+            },
+            {
+              "name": "GillaRootMenu/libs/libgilla_rt.so",
+              "size": 63552
+            }
+          ]
+        },
+        {
           "version": "1.0.6",
           "date": "2026-12-25",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.6/mods-1.0.6.zip",
@@ -1087,6 +1118,37 @@
       "cover": "games/animal-company/cover.webp",
       "versions": [
         {
+          "version": "1.0.11",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.11/mods-1.0.11.zip",
+          "entry": "Bu1qRootMenu/run.sh",
+          "size": 68708324,
+          "sha256": "20593130f0ba0dbd70a1705c74e354246adcc9aee644268a93cf73532f362d06",
+          "notes": [
+            "bu1q root pack: run.sh + bu1q_injector + libbu1q.so",
+            "v1.0.11: anti-detection: run.sh deletes the whole zz folder it plants (zz/libbu1q.so, old payloads such as libbunimod.so, temp files) as soon as the injector ends and also on Ctrl+C, so the Animal Company lib folder is stock again (no foreign file or folder next to libil2cpp.so); same Kestrel 2.0 Paper & Ember menu and colours as v1.0.9",
+            "Only run.sh changed; payload and injector are the same files as v1.0.9"
+          ],
+          "files": [
+            {
+              "name": "Bu1qRootMenu/README.md",
+              "size": 1652
+            },
+            {
+              "name": "Bu1qRootMenu/run.sh",
+              "size": 10700
+            },
+            {
+              "name": "Bu1qRootMenu/libs/bu1q_injector",
+              "size": 2251352
+            },
+            {
+              "name": "Bu1qRootMenu/libs/libbu1q.so",
+              "size": 82210376
+            }
+          ]
+        },
+        {
           "version": "1.0.10",
           "date": "2026-12-25",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.10/mods-1.0.10.zip",
@@ -1368,6 +1430,37 @@
       "description": "Kestrel Menu for Scary Baboon",
       "cover": "games/scary-baboon/cover.webp",
       "versions": [
+        {
+          "version": "1.0.6",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/scary-baboon-v1.0.6/mods-1.0.6.zip",
+          "entry": "KestrelBaboonRootMenu/run.sh",
+          "size": 1427118,
+          "sha256": "7eb9ca5af0a9a26abef6f1875b20b3ae69c56b85e8abf2edab1f97f9c6c35a48",
+          "notes": [
+            "Kestrel root pack: run.sh + kestrel_injector + libkestrel.so",
+            "v1.0.6: anti-detection: run.sh deletes the whole zz folder it plants (zz/libkestrel.so, old payloads such as libscarybaboon.so, temp files) as soon as the injector ends and also on Ctrl+C, so the Scary Baboon lib folder is stock again (no foreign file or folder next to libil2cpp.so); same Kestrel 2.0 Paper & Ember menu and mods as v1.0.4",
+            "Only run.sh changed; payload and injector are the same files as v1.0.4"
+          ],
+          "files": [
+            {
+              "name": "KestrelBaboonRootMenu/README.md",
+              "size": 4472
+            },
+            {
+              "name": "KestrelBaboonRootMenu/run.sh",
+              "size": 12049
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/libkestrel.so",
+              "size": 951592
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/kestrel_injector",
+              "size": 2249392
+            }
+          ]
+        },
         {
           "version": "1.0.5",
           "date": "2026-12-25",
