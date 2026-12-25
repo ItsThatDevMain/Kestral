@@ -4328,6 +4328,59 @@
           ]
         }
       ]
+    },
+    {
+      "id": "animal-rivals",
+      "name": "Animal Rivals",
+      "package": "com.dogelabs.deadeye",
+      "description": "Kestrel Menu for Animal Rivals",
+      "cover": "games/animal-rivals/cover.webp",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-rivals-v1.0.0/mods-1.0.0.zip",
+          "entry": "KestrelRivalsRootMenu/run.sh",
+          "size": 27727843,
+          "sha256": "4ff05a1f30391f3bde76b671d2a81239a4f634860d5e01410f7fed03522c8776",
+          "notes": [
+            "Animal Rivals root pack: run.sh + kestrel_injector + libkestrel.so + rootbypass.js + frida_injector (com.dogelabs.deadeye, Kestrel Menu)",
+            "v1.0.0: new game animal-rivals. Full Kestrel UI remake of Stripes AR Menu 1.0.0: same mod engine and mod table (7 tabs + Settings, 128 rows), new Kestrel 2.0 dark Walnut & Ember menu (rail + sheet, dark row cards, ember accents, tooltips) in place of the Stripes template (glass cards, top pill tabs, dots, click sounds, theme picker). Y opens and closes the menu; no X button",
+            "libkestrel.so is new (1,034,496 bytes, SHA-256 6c109ae17980564d96fc322ae9b829ae92bd83fe9fa302dc8934165996383160), kestrel_injector is new (2,251,864 bytes, SHA-256 43904575e7b2341cf40bf83b25def8d5295c9348e84979239225e55a05870eab), run.sh is new (24,885 bytes, SHA-256 e0c0a732d8d8cd3803842710caeea7e536ed79bcdda65abd455629889b72473a). rootbypass.js, frida_injector and FRIDA-COPYING.txt are the same bytes as the other packs",
+            "Tested on a PC (NDK build, ELF/symbol checks, PC render harness with the real ImGui code and rasterizer: 28 checks pass, screens of all 8 tabs looked at, sh -n); not yet tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "KestrelRivalsRootMenu/README.md",
+              "size": 9081
+            },
+            {
+              "name": "KestrelRivalsRootMenu/run.sh",
+              "size": 24885
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/libkestrel.so",
+              "size": 1034496
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/kestrel_injector",
+              "size": 2251864
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        }
+      ]
     }
   ],
   "app": {
