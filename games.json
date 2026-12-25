@@ -4337,6 +4337,50 @@
       "cover": "games/animal-rivals/cover.webp",
       "versions": [
         {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-rivals-v1.0.1/mods-1.0.1.zip",
+          "entry": "KestrelRivalsRootMenu/run.sh",
+          "size": 27727921,
+          "sha256": "279d874e97684e59a04f67d763e842701d30e307fbedb55dddb11e3bcd259587",
+          "notes": [
+            "Animal Rivals root pack: run.sh + kestrel_injector + libkestrel.so + rootbypass.js + frida_injector (com.dogelabs.deadeye, Kestrel Menu)",
+            "v1.0.1: review follow-up to v1.0.0. run.sh: the ARMED box text is \"Animal Rivals starting...\" (25 chars, fits the 26-char field; 28 chars pushed the right border out by two columns) and the starting line reads \"starting Animal Rivals pack v1.0.1\". Pack README notes the source menu's debug command file /data/data/com.dogelabs.deadeye/files/stripes_cmd (root only)",
+            "libkestrel.so (1,034,496 bytes, SHA-256 6c109ae17980564d96fc322ae9b829ae92bd83fe9fa302dc8934165996383160), kestrel_injector, rootbypass.js, frida_injector and FRIDA-COPYING.txt are the same bytes as v1.0.0; the source cleanup (write-only redraw flag g_mr_anim removed from ar_ui.cpp, warm-up comment in menu.cpp) compiles to the same payload",
+            "Tested on a PC (NDK build 0 warnings, sh -n, PC render harness 28/28 checks); not yet tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "KestrelRivalsRootMenu/README.md",
+              "size": 9289
+            },
+            {
+              "name": "KestrelRivalsRootMenu/run.sh",
+              "size": 24882
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/libkestrel.so",
+              "size": 1034496
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/kestrel_injector",
+              "size": 2251864
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.0.0",
           "date": "2026-12-25",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-rivals-v1.0.0/mods-1.0.0.zip",
