@@ -1506,6 +1506,49 @@
       "cover": "games/gilla/cover.webp",
       "versions": [
         {
+          "version": "1.0.14",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.14/mods-1.0.14.zip",
+          "entry": "GillaRootMenu/run.sh",
+          "size": 26500496,
+          "sha256": "655eca1fef7eb1649b3b136c2adb17ad26755abaa1735f15785849b918d5f072",
+          "notes": [
+            "Gilla root pack: run.sh + gilla_injector + libgilla_rt.so + rootbypass.js + frida_injector",
+            "v1.0.14: dark Kestrel menu and live-check cleanup; run.sh and README.md changed, libgilla_rt.so is new (63,792 bytes, SHA-256 fed4d1e5a8f48a8fcb296db75acc04e1f96ee101211e7bc0ee62c668e3d335e7); gilla_injector, rootbypass.js, frida_injector and FRIDA-COPYING.txt are unchanged. The menu has the same dark Walnut & Ember look as Scary Baboon v1.0.13: dark walnut sheet (#1E1510) and row cards (#2A1C15, hover #3A2619, ON #4A2A1C), bright cream text (#FBF1E4), ember accents, warm brown borders (#6B4E3A), lighter hover borders (#B08A68). The guard thread now also clears the leftover finding strings (cheatAppByLauncher 0x60, Codes 0x78, CheatAppFound 0xE0, codeApk 0x108, LiveSaid 0x138, CodeChanged 0x168, FridaFound 0x178, LiveRefusal 0x240) to NULL, zeroes foreignSame 0x20 and foreignSeenLength 0xB8, and sets the finding-only lists (outdated 0x30, foreignStart 0xA8, tampered 0x190, watched 0x198, pageStripe 0x1A8) to NULL. This is meant to stop a later live check from refusing the session (the game sending the player out); not proven on a headset. The guard log line now ends with fg= lr= fs= fse=",
+            "Tested on a PC (build, palette contrast check, mock render, sh -n); not yet tested on a headset. If Gilla still sends you out, send the last guard: state line from /data/local/tmp/gilla_rt.menu.log and the box text or GillaRootMenu.run.log"
+          ],
+          "files": [
+            {
+              "name": "GillaRootMenu/README.md",
+              "size": 5740
+            },
+            {
+              "name": "GillaRootMenu/run.sh",
+              "size": 26968
+            },
+            {
+              "name": "GillaRootMenu/libs/gilla_injector",
+              "size": 455872
+            },
+            {
+              "name": "GillaRootMenu/libs/libgilla_rt.so",
+              "size": 63792
+            },
+            {
+              "name": "GillaRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "GillaRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "GillaRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.0.13",
           "date": "2026-12-25",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.13/mods-1.0.13.zip",
@@ -3829,6 +3872,49 @@
       "description": "Kestrel Menu for Scary Baboon",
       "cover": "games/scary-baboon/cover.webp",
       "versions": [
+        {
+          "version": "1.0.13",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/scary-baboon-v1.0.13/mods-1.0.13.zip",
+          "entry": "KestrelBaboonRootMenu/run.sh",
+          "size": 27681610,
+          "sha256": "170427089fdd28dff5353e7817c124eba2a1162598a70dddf71cee10c6a4e030",
+          "notes": [
+            "Kestrel root pack: run.sh + kestrel_injector + libkestrel.so + rootbypass.js + frida_injector",
+            "v1.0.13: dark Kestrel menu; run.sh and README.md changed, libkestrel.so is new (951,400 bytes, SHA-256 7add2c16374d92b6ec3fa46652c09aae121d92c370082662d3497e542064202c); kestrel_injector, rootbypass.js, frida_injector and FRIDA-COPYING.txt are unchanged. The menu is dark now: dark walnut sheet (#1E1510) and dark walnut row cards (#2A1C15, hover #3A2619, pressed #472E1E) with bright cream text (#FBF1E4), ember accents (#FF7B47), warm brown borders (#6B4E3A), lighter hover cards and brighter hover borders, bright tan slider default ticks, brighter rail hover pill (#33221A) and dark keyboard. Same layout, tabs, rows and mods",
+            "Tested on a PC (build, palette contrast check, mock render, sh -n); not yet tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "KestrelBaboonRootMenu/README.md",
+              "size": 8176
+            },
+            {
+              "name": "KestrelBaboonRootMenu/run.sh",
+              "size": 24852
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/libkestrel.so",
+              "size": 951400
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/kestrel_injector",
+              "size": 2251864
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
         {
           "version": "1.0.12",
           "date": "2026-12-25",
