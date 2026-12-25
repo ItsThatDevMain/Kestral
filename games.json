@@ -3344,6 +3344,49 @@
       "cover": "games/animal-company/cover.webp",
       "versions": [
         {
+          "version": "1.0.18",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.18/mods-1.0.18.zip",
+          "entry": "Bu1qRootMenu/run.sh",
+          "size": 94225405,
+          "sha256": "70cc09334f605f4bdf82242abd85f0ab9fc3290d8bdb0555d83157ab9fecba32",
+          "notes": [
+            "bu1q root pack: run.sh + bu1q_injector + libbu1q.so + rootbypass.js + frida_injector",
+            "v1.0.18: palette aligned to the dark Kestrel menu; run.sh and README.md changed, libbu1q.so is new (82,210,376 bytes, SHA-256 ca5bf5c37a88428d19c86a6365f4a24d670596d84e09077bccb286e88c50cafc); bu1q_injector, rootbypass.js, frida_injector and FRIDA-COPYING.txt are unchanged. The Animal Company menu is the closed Stripes animal-company-v1.0.5 payload, so its layout cannot be redrawn as the Scary Baboon rail-and-sheet menu; its theme-0 ImGui colours now match the dark Kestrel palette: borders/separators #DFCFAF -> #6C503A, FrameBg #2C1D16 -> #2A1C15, Tab #201520 -> #2A1C20, text #FFEFDF/#FFF1DF -> #F7EFE7/#F7F1E7 (nearest fmov values of the Kestrel hexes). Window #17100D, ember #FF7B47, hover #FF9F6C, selected tab #A94E27, tabs #3A2820/#202020 and ember dots are unchanged; title bar #122008 and dimmed tab #202020 are fmov #imm constants and stay",
+            "Tested on a PC (deterministic script rebuild, palette emulation check 19 calls / 0 mismatches, word diff: 23 words in the theme-0 palette region); not yet tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "Bu1qRootMenu/README.md",
+              "size": 5597
+            },
+            {
+              "name": "Bu1qRootMenu/run.sh",
+              "size": 25022
+            },
+            {
+              "name": "Bu1qRootMenu/libs/bu1q_injector",
+              "size": 455872
+            },
+            {
+              "name": "Bu1qRootMenu/libs/libbu1q.so",
+              "size": 82210376
+            },
+            {
+              "name": "Bu1qRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "Bu1qRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "Bu1qRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.0.17",
           "date": "2026-12-25",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.17/mods-1.0.17.zip",
