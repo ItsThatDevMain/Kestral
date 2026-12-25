@@ -207,7 +207,8 @@ function project(g){
   const chips = el("div", "chips");
   if (!latest){
     // A game can be listed before its first mod pack: no download button and no edition history.
-    chips.append(el("span", "g", "No packs yet"));
+    // A game with "comingSoon": true says "Coming soon" instead of "No packs yet".
+    chips.append(el("span", "g", g.comingSoon ? "Coming soon" : "No packs yet"));
     mid.append(h, el("p", "", g.description || ""), chips);
     row.append(icon(g), mid);
     p.append(row);
