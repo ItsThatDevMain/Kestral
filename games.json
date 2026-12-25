@@ -9,6 +9,182 @@
       "cover": "games/gorilla-tag/cover.webp",
       "versions": [
         {
+          "version": "1.0.6",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gorilla-tag-v1.0.6/mods-1.0.6.zip",
+          "size": 25294645,
+          "sha256": "cbed5582e9e40a7919468f479eae633b00b839bbad1b1a0801796ef48976c14d",
+          "entry": "run.sh",
+          "notes": [
+            "Seralyth Menu 5.0.1 port for Gorilla Tag: run.sh + SeralythRootMenu pack",
+            "v1.0.6: run.sh now starts Gorilla Tag through the Quest system shell (vrshell), the same way the Library does: library launch broadcast (com.oculus.vrshell.intent.action.LAUNCH, intent_pkg com.oculus.panelapp.library, intent_data com.AnotherAxiom.GorillaTag), then the older vrshell MainActivity with apk://com.AnotherAxiom.GorillaTag, then the game's own activity with the VR category, then the old plain starts",
+            "If a launch try fails, Gorilla Tag closes or crashes while it loads, IL2CPP is not ready or frida-inject fails, run.sh prints the crash log and the error / session lines from logcat (also the last injector output) on the screen and saves them in /data/local/tmp/SeralythRootMenu.run.log; the injector output is kept in that run log too",
+            "Same Seralyth Menu 5.0.1 port as v1.0.3 (libseralyth.js and seralyth_injector unchanged); run.sh and README.md are new. Tested on a PC (sh -n, dash -n, stub harness); not yet tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "run.sh",
+              "size": 397
+            },
+            {
+              "name": "SeralythRootMenu/LICENSE",
+              "size": 35149
+            },
+            {
+              "name": "SeralythRootMenu/README.md",
+              "size": 5948
+            },
+            {
+              "name": "SeralythRootMenu/THIRD_PARTY_NOTICES.md",
+              "size": 2316
+            },
+            {
+              "name": "SeralythRootMenu/build.sh",
+              "size": 1911
+            },
+            {
+              "name": "SeralythRootMenu/run.sh",
+              "size": 25051
+            },
+            {
+              "name": "SeralythRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "SeralythRootMenu/libs/libseralyth.js",
+              "size": 980054
+            },
+            {
+              "name": "SeralythRootMenu/libs/seralyth_injector",
+              "size": 58604792
+            },
+            {
+              "name": "SeralythRootMenu/libs/seralyth_injector.sha256",
+              "size": 84
+            },
+            {
+              "name": "SeralythRootMenu/src/frida-il2cpp-bridge.js",
+              "size": 162065
+            },
+            {
+              "name": "SeralythRootMenu/src/package.json",
+              "size": 317
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth.ts",
+              "size": 228890
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth_buttons.ts",
+              "size": 145309
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth_themes.ts",
+              "size": 11416
+            },
+            {
+              "name": "SeralythRootMenu/src/tsconfig.json",
+              "size": 244
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/api.ts",
+              "size": 8118
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/experimental_misc.ts",
+              "size": 28930
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_a.ts",
+              "size": 21084
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_b.ts",
+              "size": 29932
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_c.ts",
+              "size": 25669
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/master_admin.ts",
+              "size": 2185
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu2.ts",
+              "size": 29363
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu3.ts",
+              "size": 9792
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu_settings.ts",
+              "size": 28690
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/movement.ts",
+              "size": 41247
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/movement2.ts",
+              "size": 49612
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/overpowered_detected.ts",
+              "size": 3527
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/port3.ts",
+              "size": 54655
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/projectiles.ts",
+              "size": 30798
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety2.ts",
+              "size": 17631
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety3.ts",
+              "size": 9762
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety_important.ts",
+              "size": 22415
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings2.ts",
+              "size": 20378
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings3.ts",
+              "size": 18590
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings_misc.ts",
+              "size": 15042
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/sound_voice.ts",
+              "size": 6595
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals.ts",
+              "size": 52141
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals2.ts",
+              "size": 56337
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals3.ts",
+              "size": 37705
+            }
+          ]
+        },
+        {
           "version": "1.0.5",
           "date": "2026-12-25",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gorilla-tag-v1.0.5/mods-1.0.5.zip",
@@ -794,6 +970,38 @@
       "cover": "games/gilla/cover.webp",
       "versions": [
         {
+          "version": "1.0.10",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.10/mods-1.0.10.zip",
+          "entry": "GillaRootMenu/run.sh",
+          "size": 250260,
+          "sha256": "3b1ada63a7aa8a7b9d86821c612b90a23339878c94ff93b1f44c895bec19518d",
+          "notes": [
+            "Gilla root pack: run.sh + gilla_injector + libgilla_rt.so",
+            "v1.0.10: run.sh now starts Gilla through the Quest system shell (vrshell), the same way the Library does: library launch broadcast (com.oculus.vrshell.intent.action.LAUNCH, intent_pkg com.oculus.panelapp.library, intent_data com.playgilla.gilla), then the older vrshell MainActivity with apk://com.playgilla.gilla, then the game's own activity with the VR category, then the old plain starts, all in the Quest profile Gilla is installed in",
+            "If a launch try fails, Gilla closes or crashes while it starts, the injector fails or the menu does not confirm, run.sh prints the crash log and the error / session lines from logcat (also the last injector output) on the screen and saves them in /data/local/tmp/GillaRootMenu.run.log; every launch try is written to that log too",
+            "\"Injected. Waiting...\" is now \"Payload loaded. Waiting...\", so the Kestrel app stops at the final INJECTION OK box; libgilla_rt.so and gilla_injector are the same bytes as v1.0.9 (same Kestrel 2.0 Paper & Ember menu as v1.0.5). Tested on a PC (sh -n, dash -n, stub harness); not yet tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "GillaRootMenu/README.md",
+              "size": 3904
+            },
+            {
+              "name": "GillaRootMenu/run.sh",
+              "size": 20696
+            },
+            {
+              "name": "GillaRootMenu/libs/gilla_injector",
+              "size": 455872
+            },
+            {
+              "name": "GillaRootMenu/libs/libgilla_rt.so",
+              "size": 63552
+            }
+          ]
+        },
+        {
           "version": "1.0.9",
           "date": "2026-12-25",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.9/mods-1.0.9.zip",
@@ -1051,6 +1259,151 @@
       "description": "Another Axiom's robot sports game in space.",
       "cover": "games/orion-drift/cover.webp",
       "versions": [
+        {
+          "version": "2.0.5",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/orion-v2.0.5/mods-2.0.5.zip",
+          "entry": "OrionRootMenu/run.sh",
+          "restore": true,
+          "size": 1198145,
+          "sha256": "e722375672818083124c630d84c501d321ebf8eb23fd1f921fcc97e984355679",
+          "notes": [
+            "Runs fully from the Kestrel app: press Install & launch (or Launch), allow root once, and the app downloads, verifies, unpacks, patches the OBB and starts Orion Drift. The user runs no commands.",
+            "v2.0.5: run.sh now starts Orion Drift through the Quest system shell (vrshell), the same way the Library does: library launch broadcast (com.oculus.vrshell.intent.action.LAUNCH, intent_pkg com.oculus.panelapp.library, intent_data com.AnotherAxiom.A2), then the older vrshell MainActivity with apk://com.AnotherAxiom.A2, then the game's own activity with the VR category, then the old plain starts; works in the default OBB-patch flow and in the --console flow",
+            "If a launch try fails, the game closes or crashes while it starts, the injector fails or the console does not confirm, run.sh prints the crash log and the error / session lines from logcat (also the last injector output) on the screen and saves them in /data/local/tmp/OrionRootMenu.run.log; every launch try is written to that log too. The early \"Injected\" wording fix: the line is now \"Payload loaded. Waiting...\"",
+            "Same OBB patcher, mod containers and console payload as v2.0.4 (liborion_rt.so, orion_injector, orion_obbpatch.jar and the paks unchanged); only run.sh (banner now v2.0.5) and README.md are new. Root-only: default mods driftrinth-client + cosmeticz; optional every-ending, no-speedcap, reward-shower; --restore. Orion Drift bans all mods; no pack can promise to be undetected. Tested on a PC (sh -n, dash -n, stub harness); not yet tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "OrionRootMenu/README.md",
+              "size": 4912
+            },
+            {
+              "name": "OrionRootMenu/libs/liborion_rt.so",
+              "size": 11816
+            },
+            {
+              "name": "OrionRootMenu/libs/orion_injector",
+              "size": 456256
+            },
+            {
+              "name": "OrionRootMenu/libs/orion_obbpatch.jar",
+              "size": 9487
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.pak",
+              "size": 1080
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.ucas",
+              "size": 3192711
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.utoc",
+              "size": 3929
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/assets.txt",
+              "size": 1260
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/mod.txt",
+              "size": 106
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.ucas",
+              "size": 84544
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.utoc",
+              "size": 426
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/assets.txt",
+              "size": 36
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/mod.txt",
+              "size": 115
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.ucas",
+              "size": 84663
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.utoc",
+              "size": 426
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/assets.txt",
+              "size": 36
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/mod.txt",
+              "size": 79
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.ucas",
+              "size": 605386
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.utoc",
+              "size": 610
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/assets.txt",
+              "size": 76
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/mod.txt",
+              "size": 69
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/driftrinth-client/A2-Android_ASTC_DriftrinthClient_P.pak",
+              "size": 7742
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/driftrinth-client/A2-Android_ASTC_DriftrinthClient_P.ucas",
+              "size": 1967624
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/driftrinth-client/A2-Android_ASTC_DriftrinthClient_P.utoc",
+              "size": 2138
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/driftrinth-client/assets.txt",
+              "size": 793
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/driftrinth-client/mod.txt",
+              "size": 108
+            },
+            {
+              "name": "OrionRootMenu/mods.conf",
+              "size": 870
+            },
+            {
+              "name": "OrionRootMenu/mods.txt",
+              "size": 2111
+            },
+            {
+              "name": "OrionRootMenu/run.sh",
+              "size": 31391
+            }
+          ]
+        },
         {
           "version": "2.0.4",
           "date": "2026-12-25",
@@ -1824,6 +2177,38 @@
       "cover": "games/animal-company/cover.webp",
       "versions": [
         {
+          "version": "1.0.14",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.14/mods-1.0.14.zip",
+          "entry": "Bu1qRootMenu/run.sh",
+          "size": 67975167,
+          "sha256": "583b1c5f859a30ec3ac07d72d2be0a69e26140c3d13f7542cd6960a0a56f4848",
+          "notes": [
+            "bu1q root pack: run.sh + bu1q_injector + libbu1q.so",
+            "v1.0.14: run.sh now starts Animal Company through the Quest system shell (vrshell), the same way the Library does: library launch broadcast (com.oculus.vrshell.intent.action.LAUNCH, intent_pkg com.oculus.panelapp.library, intent_data woosterGames.animalCompany), then the older vrshell MainActivity with apk://woosterGames.animalCompany, then the game's own activity with the VR category, then the old plain starts. Before it only ran a plain am start -n, which can end in Device/app validation failed ... Session started with invalid parameters",
+            "If a launch try fails, the game closes or crashes while it starts, the injector fails or the menu does not confirm, run.sh prints the crash log and the error / session lines from logcat (also the last injector output) on the screen and saves them in /data/local/tmp/Bu1qRootMenu.run.log; every launch try is written to that log too",
+            "\"Injected. Waiting...\" is now \"Payload loaded. Waiting...\", so the Kestrel app stops at the final INJECTION OK box; libbu1q.so and bu1q_injector are the same bytes as v1.0.13 (same Kestrel 2.0 Paper & Ember menu as v1.0.9). Tested on a PC (sh -n, dash -n, stub harness); not yet tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "Bu1qRootMenu/README.md",
+              "size": 3398
+            },
+            {
+              "name": "Bu1qRootMenu/run.sh",
+              "size": 18793
+            },
+            {
+              "name": "Bu1qRootMenu/libs/bu1q_injector",
+              "size": 455872
+            },
+            {
+              "name": "Bu1qRootMenu/libs/libbu1q.so",
+              "size": 82210376
+            }
+          ]
+        },
+        {
           "version": "1.0.13",
           "date": "2026-12-25",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.13/mods-1.0.13.zip",
@@ -2200,6 +2585,38 @@
       "description": "Kestrel Menu for Scary Baboon",
       "cover": "games/scary-baboon/cover.webp",
       "versions": [
+        {
+          "version": "1.0.9",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/scary-baboon-v1.0.9/mods-1.0.9.zip",
+          "entry": "KestrelBaboonRootMenu/run.sh",
+          "size": 1431595,
+          "sha256": "054bb05d5c9feb2ac424c07f0392226eb8c74959495ce889c896ba76bf76be79",
+          "notes": [
+            "Kestrel root pack: run.sh + kestrel_injector + libkestrel.so",
+            "v1.0.9: run.sh now starts Scary Baboon through the Quest system shell (vrshell), the same way the Library does: library launch broadcast (com.oculus.vrshell.intent.action.LAUNCH, intent_pkg com.oculus.panelapp.library, intent_data com.BabTeam.Baboon), then the older vrshell MainActivity with apk://com.BabTeam.Baboon, then the game's own activity with the VR category, then the old plain starts. Before it only ran a plain am start -n, which can make Unity crash on launch",
+            "If a launch try fails, the game closes or crashes while it starts, the injector fails or the menu does not confirm, run.sh prints the crash log and the error / session lines from logcat (also the last injector output) on the screen and saves them in /data/local/tmp/KestrelBaboonRootMenu.run.log; every launch try is written to that log too",
+            "\"Injected. Waiting...\" is now \"Payload loaded. Waiting...\", so the Kestrel app stops at the final INJECTION OK box; libkestrel.so and kestrel_injector are the same bytes as v1.0.8 (same Kestrel 2.0 Paper & Ember menu and 160 mods as v1.0.4). Tested on a PC (sh -n, dash -n, stub harness); not yet tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "KestrelBaboonRootMenu/README.md",
+              "size": 6245
+            },
+            {
+              "name": "KestrelBaboonRootMenu/run.sh",
+              "size": 18627
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/libkestrel.so",
+              "size": 951592
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/kestrel_injector",
+              "size": 2251864
+            }
+          ]
+        },
         {
           "version": "1.0.8",
           "date": "2026-12-25",
