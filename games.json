@@ -9,6 +9,182 @@
       "cover": "games/gorilla-tag/cover.webp",
       "versions": [
         {
+          "version": "1.0.5",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gorilla-tag-v1.0.5/mods-1.0.5.zip",
+          "size": 25292728,
+          "sha256": "7449c13e3a6323923dbf30dcda73aedcab90a61a4fdbfaed75786d6c72be534d",
+          "entry": "run.sh",
+          "notes": [
+            "Seralyth Menu 5.0.1 port for Gorilla Tag: run.sh + SeralythRootMenu pack",
+            "v1.0.5: run.sh cleans old leftovers at every start (staged folder /data/local/tmp/seralyth-menu-quest, old ii-menu staging folder, old logs, old planted files in the game lib folder: zz/, libseralyth.so, libseralyth_rt.so) and has a new --clean option that removes them and exits",
+            "The saved process id moved to /data/local/tmp/SeralythRootMenu.pid so the already-injected check works again; the launcher still stages only in /data/local/tmp/seralyth-menu-quest and writes nothing in Gorilla Tag's folder",
+            "Same Seralyth Menu 5.0.1 port as v1.0.3 (libseralyth.js and seralyth_injector unchanged); run.sh and README.md are new"
+          ],
+          "files": [
+            {
+              "name": "run.sh",
+              "size": 397
+            },
+            {
+              "name": "SeralythRootMenu/LICENSE",
+              "size": 35149
+            },
+            {
+              "name": "SeralythRootMenu/README.md",
+              "size": 5275
+            },
+            {
+              "name": "SeralythRootMenu/THIRD_PARTY_NOTICES.md",
+              "size": 2316
+            },
+            {
+              "name": "SeralythRootMenu/build.sh",
+              "size": 1911
+            },
+            {
+              "name": "SeralythRootMenu/run.sh",
+              "size": 19107
+            },
+            {
+              "name": "SeralythRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "SeralythRootMenu/libs/libseralyth.js",
+              "size": 980054
+            },
+            {
+              "name": "SeralythRootMenu/libs/seralyth_injector",
+              "size": 58604792
+            },
+            {
+              "name": "SeralythRootMenu/libs/seralyth_injector.sha256",
+              "size": 84
+            },
+            {
+              "name": "SeralythRootMenu/src/frida-il2cpp-bridge.js",
+              "size": 162065
+            },
+            {
+              "name": "SeralythRootMenu/src/package.json",
+              "size": 317
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth.ts",
+              "size": 228890
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth_buttons.ts",
+              "size": 145309
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth_themes.ts",
+              "size": 11416
+            },
+            {
+              "name": "SeralythRootMenu/src/tsconfig.json",
+              "size": 244
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/api.ts",
+              "size": 8118
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/experimental_misc.ts",
+              "size": 28930
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_a.ts",
+              "size": 21084
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_b.ts",
+              "size": 29932
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_c.ts",
+              "size": 25669
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/master_admin.ts",
+              "size": 2185
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu2.ts",
+              "size": 29363
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu3.ts",
+              "size": 9792
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu_settings.ts",
+              "size": 28690
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/movement.ts",
+              "size": 41247
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/movement2.ts",
+              "size": 49612
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/overpowered_detected.ts",
+              "size": 3527
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/port3.ts",
+              "size": 54655
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/projectiles.ts",
+              "size": 30798
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety2.ts",
+              "size": 17631
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety3.ts",
+              "size": 9762
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety_important.ts",
+              "size": 22415
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings2.ts",
+              "size": 20378
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings3.ts",
+              "size": 18590
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings_misc.ts",
+              "size": 15042
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/sound_voice.ts",
+              "size": 6595
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals.ts",
+              "size": 52141
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals2.ts",
+              "size": 56337
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals3.ts",
+              "size": 37705
+            }
+          ]
+        },
+        {
           "version": "1.0.4",
           "date": "2026-12-25",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gorilla-tag-v1.0.4/mods-1.0.4.zip",
@@ -618,6 +794,38 @@
       "cover": "games/gilla/cover.webp",
       "versions": [
         {
+          "version": "1.0.9",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.9/mods-1.0.9.zip",
+          "entry": "GillaRootMenu/run.sh",
+          "size": 247976,
+          "sha256": "c8bd13c3ee9404124326e17e84432cc9e4e4e2862c1bb9ca0223d533b90d57a8",
+          "notes": [
+            "Gilla root pack: run.sh + gilla_injector + libgilla_rt.so",
+            "v1.0.9: the payload loads from memory: gilla_injector reads libgilla_rt.so, creates a memfd named jit-cache inside the game, writes the payload into it and loads it with android_dlopen_ext; nothing is copied into Gilla's lib folder and the loaded module shows as /memfd:jit-cache (deleted) in maps. The payload base is found by the memfd inode (fstat), so ART's own jit-cache memfds are not taken",
+            "The memfd is copied into the injector with pidfd_getfd (Quest 3 / 3S / Pro) or /proc/<pid>/fd/<fd> on older kernels. run.sh removes old planted files first (zz/, libgilla_rt.so) and has a new --clean option; after the injector ends it waits for the menu-ready line in /data/local/tmp/gilla_rt.menu.log (INJECTION OK - MENU IS LIVE, or PAYLOAD LOADED - MENU NOT CONFIRMED with the log lines)",
+            "Same Kestrel 2.0 Paper & Ember menu as v1.0.5 (libgilla_rt.so unchanged); gilla_injector and run.sh are new. The cleanup does not touch any libgilla.so name. Tested on a PC and the memfd load method on an Android 16 x86_64 emulator; not yet tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "GillaRootMenu/README.md",
+              "size": 3211
+            },
+            {
+              "name": "GillaRootMenu/run.sh",
+              "size": 13503
+            },
+            {
+              "name": "GillaRootMenu/libs/gilla_injector",
+              "size": 455872
+            },
+            {
+              "name": "GillaRootMenu/libs/libgilla_rt.so",
+              "size": 63552
+            }
+          ]
+        },
+        {
           "version": "1.0.8",
           "date": "2026-12-25",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.8/mods-1.0.8.zip",
@@ -843,6 +1051,151 @@
       "description": "Another Axiom's robot sports game in space.",
       "cover": "games/orion-drift/cover.webp",
       "versions": [
+        {
+          "version": "2.0.4",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/orion-v2.0.4/mods-2.0.4.zip",
+          "entry": "OrionRootMenu/run.sh",
+          "restore": true,
+          "size": 1195881,
+          "sha256": "b57741e7af968c1ca037350447a56ca7d80a729ce35d1beae321763040ebf1cc",
+          "notes": [
+            "Runs fully from the Kestrel app: press Install & launch (or Launch), allow root once, and the app downloads, verifies, unpacks, patches the OBB and starts Orion Drift. The user runs no commands.",
+            "v2.0.4: with --console the payload loads from memory: orion_injector reads liborion_rt.so, creates a memfd named jit-cache inside the game, writes the payload into it and loads it with android_dlopen_ext; nothing is copied into the game lib folder and the module shows as /memfd:jit-cache (deleted) in maps. The payload base is found by the memfd inode (fstat), so ART's own jit-cache memfds are not taken",
+            "run.sh removes old planted files (zz/, liborion_rt.so) at the start of every run, also in the default OBB-patch flow, and has a new --clean option (it says when Orion Drift is not installed); after the console payload loads it waits for the GEngine-ready line in /data/local/tmp/orion_rt.menu.log (INJECTION OK - CONSOLE READY, or PAYLOAD LOADED - CONSOLE NOT CONFIRMED)",
+            "Same OBB patcher, mod containers and console payload as v2.0.2 (liborion_rt.so, orion_obbpatch.jar and the paks unchanged); orion_injector and run.sh are new. Root-only: default mods driftrinth-client + cosmeticz; optional every-ending, no-speedcap, reward-shower; --restore. Orion Drift bans all mods; no pack can promise to be undetected. Tested on a PC and the memfd load method on an Android 16 x86_64 emulator; not yet tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "OrionRootMenu/README.md",
+              "size": 4246
+            },
+            {
+              "name": "OrionRootMenu/libs/liborion_rt.so",
+              "size": 11816
+            },
+            {
+              "name": "OrionRootMenu/libs/orion_injector",
+              "size": 456256
+            },
+            {
+              "name": "OrionRootMenu/libs/orion_obbpatch.jar",
+              "size": 9487
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.pak",
+              "size": 1080
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.ucas",
+              "size": 3192711
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.utoc",
+              "size": 3929
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/assets.txt",
+              "size": 1260
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/mod.txt",
+              "size": 106
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.ucas",
+              "size": 84544
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.utoc",
+              "size": 426
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/assets.txt",
+              "size": 36
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/mod.txt",
+              "size": 115
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.ucas",
+              "size": 84663
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.utoc",
+              "size": 426
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/assets.txt",
+              "size": 36
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/mod.txt",
+              "size": 79
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.ucas",
+              "size": 605386
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.utoc",
+              "size": 610
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/assets.txt",
+              "size": 76
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/mod.txt",
+              "size": 69
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/driftrinth-client/A2-Android_ASTC_DriftrinthClient_P.pak",
+              "size": 7742
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/driftrinth-client/A2-Android_ASTC_DriftrinthClient_P.ucas",
+              "size": 1967624
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/driftrinth-client/A2-Android_ASTC_DriftrinthClient_P.utoc",
+              "size": 2138
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/driftrinth-client/assets.txt",
+              "size": 793
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/driftrinth-client/mod.txt",
+              "size": 108
+            },
+            {
+              "name": "OrionRootMenu/mods.conf",
+              "size": 870
+            },
+            {
+              "name": "OrionRootMenu/mods.txt",
+              "size": 2111
+            },
+            {
+              "name": "OrionRootMenu/run.sh",
+              "size": 24100
+            }
+          ]
+        },
         {
           "version": "2.0.3",
           "date": "2026-12-25",
@@ -1471,6 +1824,38 @@
       "cover": "games/animal-company/cover.webp",
       "versions": [
         {
+          "version": "1.0.13",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.13/mods-1.0.13.zip",
+          "entry": "Bu1qRootMenu/run.sh",
+          "size": 67972846,
+          "sha256": "cf5ce73e6622ae53bda751a62a1cd2088ce021d359a8553d1f3ae02a17b644d6",
+          "notes": [
+            "bu1q root pack: run.sh + bu1q_injector + libbu1q.so",
+            "v1.0.13: the payload loads from memory: bu1q_injector reads libbu1q.so, creates a memfd named jit-cache inside the game, writes the payload into it and loads it with android_dlopen_ext; nothing is copied into the game lib folder and the loaded module shows as /memfd:jit-cache (deleted) in maps. The payload base is found by the memfd inode (fstat), so ART's own jit-cache memfds are not taken",
+            "The memfd is copied into the injector with pidfd_getfd (Quest 3 / 3S / Pro) or /proc/<pid>/fd/<fd> on older kernels. run.sh removes old planted files first (zz/, libbu1q.so, libbunimod.so) and has a new --clean option; after the injector ends it waits for the menu-ready line in logcat -s ByNameModding (INJECTION OK - MENU IS LIVE, or PAYLOAD LOADED - MENU NOT CONFIRMED with the log lines)",
+            "Same Kestrel 2.0 Paper & Ember menu as v1.0.9 (libbu1q.so unchanged); bu1q_injector and run.sh are new. Tested on a PC and the memfd load method on an Android 16 x86_64 emulator; not yet tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "Bu1qRootMenu/README.md",
+              "size": 2498
+            },
+            {
+              "name": "Bu1qRootMenu/run.sh",
+              "size": 12132
+            },
+            {
+              "name": "Bu1qRootMenu/libs/bu1q_injector",
+              "size": 455872
+            },
+            {
+              "name": "Bu1qRootMenu/libs/libbu1q.so",
+              "size": 82210376
+            }
+          ]
+        },
+        {
           "version": "1.0.12",
           "date": "2026-12-25",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.12/mods-1.0.12.zip",
@@ -1815,6 +2200,38 @@
       "description": "Kestrel Menu for Scary Baboon",
       "cover": "games/scary-baboon/cover.webp",
       "versions": [
+        {
+          "version": "1.0.8",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/scary-baboon-v1.0.8/mods-1.0.8.zip",
+          "entry": "KestrelBaboonRootMenu/run.sh",
+          "size": 1429297,
+          "sha256": "e16696d9e76b472d85951108c1dfb5eb9ba6f1f5183edc386d74351e522678a4",
+          "notes": [
+            "Kestrel root pack: run.sh + kestrel_injector + libkestrel.so",
+            "v1.0.8: the payload loads from memory: kestrel_injector reads libkestrel.so, creates a memfd named jit-cache inside the game, writes the payload into it and loads it with android_dlopen_ext; nothing is copied into the game lib folder and the loaded module shows as /memfd:jit-cache (deleted) in maps. The memfd is copied in with pidfd_getfd or /proc/<pid>/fd/<fd> on older kernels",
+            "Injector fix: remote memory reads/writes for the loader now use the attached thread id; run.sh removes old planted files first (zz/, libkestrel.so, libscarybaboon.so) and has a new --clean option; menu-ready wait kept in logcat -s KestrelMenu",
+            "Same Kestrel 2.0 Paper & Ember menu and 160 mods as v1.0.4 (libkestrel.so unchanged); kestrel_injector and run.sh are new. Tested on a PC and the memfd load method on an Android 16 x86_64 emulator; not yet tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "KestrelBaboonRootMenu/README.md",
+              "size": 5402
+            },
+            {
+              "name": "KestrelBaboonRootMenu/run.sh",
+              "size": 11982
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/libkestrel.so",
+              "size": 951592
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/kestrel_injector",
+              "size": 2251864
+            }
+          ]
+        },
         {
           "version": "1.0.7",
           "date": "2026-12-25",
