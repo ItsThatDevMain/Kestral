@@ -234,7 +234,7 @@ function pHome(){
   const fv = ver(f), fBusy = job && job.id === f.id, fInst = installed[f.id];
   const spotBtn = fBusy ? `<button class="b ember lg" disabled><span class="spin"></span>${esc(job.label)}</button>`
     : running === f.id ? `<button class="b rose lg" data-play="${esc(f.id)}">${ic.stop}Stop</button>`
-    : !fv ? `<button class="b lg" disabled>No packs yet</button>`
+    : !fv ? `<button class="b lg" disabled>${f.comingSoon ? "Coming soon" : "No packs yet"}</button>`
     : `<button class="b ember lg" data-play="${esc(f.id)}">${ic.play}${!fInst ? "Install &amp; launch" : fInst === fv.version ? "Launch" : "Update &amp; launch"}</button>`;
   page.innerHTML = topbar() + `
     <section class="spot">
@@ -244,7 +244,7 @@ function pHome(){
         <p>${esc(f.description || "")}</p>
         <div class="cta">${spotBtn}<button class="lnk" data-game="${esc(f.id)}">Look inside ${ic.chev}</button></div>
       </div>
-      <div class="polaroid">${art(f)}<div class="cap"><span>${esc(f.name)}</span><span>${fv ? "v" + esc(fv.version) : "No packs yet"}</span></div></div>
+      <div class="polaroid">${art(f)}<div class="cap"><span>${esc(f.name)}</span><span>${fv ? "v" + esc(fv.version) : f.comingSoon ? "Coming soon" : "No packs yet"}</span></div></div>
     </section>
     <div class="sec-head">
       <h3>On the shelf</h3><span class="count">${games.length} game${games.length === 1 ? "" : "s"}</span>
@@ -265,11 +265,11 @@ function drawShelf(){
     : `<div class="empty">${M.games.length ? "Nothing on this shelf. Try another filter or name." : "No games yet. Add one with tools/add_game.py"}</div>`;
 }
 function card(g, i){
-  const v = g.versions[0], busy = job && job.id === g.id, isRun = running === g.id;
-  const stamp = isRun ? '<span class="stamp run">Running</span>' : hasUpdate(g) ? '<span class="stamp upd">Update</span>' : installed[g.id] ? '<span class="stamp">Installed</span>' : "";
+  const v = g.versions[0], busy = job && job.id === g.id, isRun = running === g.id, soon = !v && g.comingSoon;
+  const stamp = isRun ? '<span class="stamp run">Running</span>' : hasUpdate(g) ? '<span class="stamp upd">Update</span>' : soon ? '<span class="stamp">Coming soon</span>' : installed[g.id] ? '<span class="stamp">Installed</span>' : "";
   // A game with no mod packs yet has no play button and says so.
   const btn = v ? `<button class="play${isRun ? " stop" : ""}" data-play="${esc(g.id)}" title="${isRun ? "Stop" : "Launch"}">${busy ? '<span class="spin"></span>' : isRun ? ic.stop : ic.play}</button>` : "";
-  const sub = v ? `<span>v${esc(v.version)}</span><span>&middot;</span><span>${size(v.size)}</span><span class="st${installed[g.id] ? "" : " off"}">${installed[g.id] ? "Ready" : "Not installed"}</span>` : `<span>No packs yet</span>`;
+  const sub = v ? `<span>v${esc(v.version)}</span><span>&middot;</span><span>${size(v.size)}</span><span class="st${installed[g.id] ? "" : " off"}">${installed[g.id] ? "Ready" : "Not installed"}</span>` : soon ? `<span>Coming soon</span>` : `<span>No packs yet</span>`;
   return `<article class="card" style="--i:${i}" data-game="${esc(g.id)}">
     <div class="cover">${art(g)}${stamp}${btn}</div>
     <h4>${esc(g.name)}</h4>
@@ -304,14 +304,14 @@ function pStage(){
   const label = !inst ? "Install & launch" : inst === vv ? "Launch" : (vi === 0 ? "Update" : "Switch") + " & launch";
   const action = busy ? `<div class="prog"><div class="plabel"><span class="spin"></span><span>${esc(job.label)}</span><b>${job.pct}%</b></div><div class="ptrack"><i style="width:${job.pct}%"></i></div></div>`
     : running === g.id ? `<button class="b rose lg" data-play="${esc(g.id)}">${ic.stop}Stop</button>`
-    : !v ? `<button class="b lg" disabled>No packs yet</button>`
+    : !v ? `<button class="b lg" disabled>${g.comingSoon ? "Coming soon" : "No packs yet"}</button>`
     : !entry(v) ? `<button class="b lg" disabled>${ic.warn}No run.sh in this pack</button>`
     : `<button class="b ember lg" data-play="${esc(g.id)}">${ic.play}${label}</button>`;
-  const meta = v ? `<span>v${esc(vv)}${vi === 0 ? " &middot; latest" : ""}</span>${v.date ? `<span>${esc(v.date)}</span>` : ""}<span>${size(v.size)}</span>` : `<span>No packs yet</span>`;
+  const meta = v ? `<span>v${esc(vv)}${vi === 0 ? " &middot; latest" : ""}</span>${v.date ? `<span>${esc(v.date)}</span>` : ""}<span>${size(v.size)}</span>` : `<span>${g.comingSoon ? "Coming soon" : "No packs yet"}</span>`;
   page.innerHTML = topbar() + `
     <button class="back" data-go="games">${ic.arrow}All games</button>
     <section class="stage">
-      <div class="frame">${art(g)}<div class="cap"><span>${esc(g.name)}</span><span>${v ? "v" + esc(vv) : "No packs yet"}</span></div></div>
+      <div class="frame">${art(g)}<div class="cap"><span>${esc(g.name)}</span><span>${v ? "v" + esc(vv) : g.comingSoon ? "Coming soon" : "No packs yet"}</span></div></div>
       <div class="sinfo">
         <div class="eyebrow"><i></i>${running === g.id ? "On stage now" : inst && v && inst === vv ? "On your shelf" : hasUpdate(g) ? "Update waiting" : "In the catalog"}</div>
         <h1>${esc(g.name)}</h1>
@@ -324,7 +324,7 @@ function pStage(){
       </div>
       <div class="sact">${action}${busy ? `<button class="b sm" data-cancel>Cancel</button>` : ""}${!busy && canRestore(g) ? `<button class="b sm" data-restore="${esc(g.id)}">${ic.refresh}Restore stock files</button>` : ""}<small>${inst ? (restored[g.id] === inst ? "Stock files in place: v" + esc(inst) : "Installed: v" + esc(inst)) : "Not installed yet"}</small></div>
     </section>
-    ${!v ? `<div class="files"><div class="empty">No mod packs for ${esc(g.name)} yet. When a pack is added to the catalog, it shows up here.</div></div>` : `
+    ${!v ? `<div class="files"><div class="empty">${g.comingSoon ? `${esc(g.name)} mods are coming soon. Check back here later.` : `No mod packs for ${esc(g.name)} yet. When a pack is added to the catalog, it shows up here.`}</div></div>` : `
     <div class="tabs2">
       <button class="tab${tab === "pack" ? " on" : ""}" data-tab="pack">Pack files <b>${ms.length}</b></button>
       <button class="tab${tab === "editions" ? " on" : ""}" data-tab="editions">Editions <b>${g.versions.length}</b></button>

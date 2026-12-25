@@ -9,6 +9,186 @@
       "cover": "games/gorilla-tag/cover.webp",
       "versions": [
         {
+          "version": "1.0.8",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gorilla-tag-v1.0.8/mods-1.0.8.zip",
+          "size": 25389309,
+          "sha256": "5a0829fc92e3a2d695906a1552c466d8856efbf17ca7b3ffb1ca69e4ad2ba106",
+          "entry": "run.sh",
+          "notes": [
+            "Seralyth Menu 5.0.1 port for Gorilla Tag: run.sh + SeralythRootMenu pack",
+            "v1.0.8: new SeralythRootMenu/libs/rootbypass.js; libseralyth.js and seralyth_injector unchanged. Before the game starts, run.sh loads libs/rootbypass.js into Meta App Safety (com.oculus.appsafety) with the pack's own frida-inject (libs/seralyth_injector); the script hides su / Magisk / busybox files, root packages, root commands, boot properties and /proc/mounts from App Safety (it bundles frida-java-bridge 7.1.0 because Frida 17 no longer ships the Java bridge). If the step fails, Gorilla Tag still starts",
+            "Silent launch: by default the pack prints only the starting line and the final box (no banner, step lines or log tail), also when the Kestrel app starts it; --verbose gives the full output, --silent forces quiet on a terminal; errors and their log dump still print",
+            "Same Seralyth Menu 5.0.1 port as v1.0.3. Tested on a PC (sh -n, dash -n, stub harness; Node test of the bypass script with 15 checks; real Frida 17.32.1 load of the bundle); not yet tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "run.sh",
+              "size": 397
+            },
+            {
+              "name": "SeralythRootMenu/LICENSE",
+              "size": 35149
+            },
+            {
+              "name": "SeralythRootMenu/README.md",
+              "size": 7182
+            },
+            {
+              "name": "SeralythRootMenu/THIRD_PARTY_NOTICES.md",
+              "size": 2316
+            },
+            {
+              "name": "SeralythRootMenu/build.sh",
+              "size": 1911
+            },
+            {
+              "name": "SeralythRootMenu/run.sh",
+              "size": 30293
+            },
+            {
+              "name": "SeralythRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "SeralythRootMenu/libs/libseralyth.js",
+              "size": 980054
+            },
+            {
+              "name": "SeralythRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "SeralythRootMenu/libs/seralyth_injector",
+              "size": 58604792
+            },
+            {
+              "name": "SeralythRootMenu/libs/seralyth_injector.sha256",
+              "size": 84
+            },
+            {
+              "name": "SeralythRootMenu/src/frida-il2cpp-bridge.js",
+              "size": 162065
+            },
+            {
+              "name": "SeralythRootMenu/src/package.json",
+              "size": 317
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth.ts",
+              "size": 228890
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth_buttons.ts",
+              "size": 145309
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth_themes.ts",
+              "size": 11416
+            },
+            {
+              "name": "SeralythRootMenu/src/tsconfig.json",
+              "size": 244
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/api.ts",
+              "size": 8118
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/experimental_misc.ts",
+              "size": 28930
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_a.ts",
+              "size": 21084
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_b.ts",
+              "size": 29932
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_c.ts",
+              "size": 25669
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/master_admin.ts",
+              "size": 2185
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu2.ts",
+              "size": 29363
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu3.ts",
+              "size": 9792
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu_settings.ts",
+              "size": 28690
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/movement.ts",
+              "size": 41247
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/movement2.ts",
+              "size": 49612
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/overpowered_detected.ts",
+              "size": 3527
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/port3.ts",
+              "size": 54655
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/projectiles.ts",
+              "size": 30798
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety2.ts",
+              "size": 17631
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety3.ts",
+              "size": 9762
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety_important.ts",
+              "size": 22415
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings2.ts",
+              "size": 20378
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings3.ts",
+              "size": 18590
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings_misc.ts",
+              "size": 15042
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/sound_voice.ts",
+              "size": 6595
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals.ts",
+              "size": 52141
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals2.ts",
+              "size": 56337
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals3.ts",
+              "size": 37705
+            }
+          ]
+        },
+        {
           "version": "1.0.7",
           "date": "2026-12-25",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gorilla-tag-v1.0.7/mods-1.0.7.zip",
@@ -1146,6 +1326,50 @@
       "cover": "games/gilla/cover.webp",
       "versions": [
         {
+          "version": "1.0.12",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.12/mods-1.0.12.zip",
+          "entry": "GillaRootMenu/run.sh",
+          "size": 26499771,
+          "sha256": "80e2dbafc46c2597f7e6e3dc0d81788939a12267dfdecfa2c5de22ff80e8e527",
+          "notes": [
+            "Gilla root pack: run.sh + gilla_injector + libgilla_rt.so + rootbypass.js + frida_injector",
+            "v1.0.12: new libs/rootbypass.js, libs/frida_injector and libs/FRIDA-COPYING.txt; libgilla_rt.so and gilla_injector unchanged. Before the game starts, run.sh loads libs/rootbypass.js into Meta App Safety (com.oculus.appsafety) with the bundled Frida 17.18.0 injector; the script hides su / Magisk / busybox files, root packages, root commands, boot properties and /proc/mounts from App Safety (it bundles frida-java-bridge 7.1.0 because Frida 17 no longer ships the Java bridge). If the step fails, Gilla still starts",
+            "Silent launch: by default the pack prints only the starting line and the final box (no banner, step lines or log tail), also when the Kestrel app starts it; --verbose gives the full output, --silent forces quiet on a terminal; errors and their log dump still print",
+            "Tested on a PC (sh -n, dash -n, stub harness; Node test of the bypass script with 15 checks; real Frida 17.32.1 load of the bundle); not yet tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "GillaRootMenu/README.md",
+              "size": 5018
+            },
+            {
+              "name": "GillaRootMenu/run.sh",
+              "size": 26162
+            },
+            {
+              "name": "GillaRootMenu/libs/gilla_injector",
+              "size": 455872
+            },
+            {
+              "name": "GillaRootMenu/libs/libgilla_rt.so",
+              "size": 63552
+            },
+            {
+              "name": "GillaRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "GillaRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "GillaRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.0.11",
           "date": "2026-12-25",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.11/mods-1.0.11.zip",
@@ -1467,6 +1691,163 @@
       "description": "Another Axiom's robot sports game in space.",
       "cover": "games/orion-drift/cover.webp",
       "versions": [
+        {
+          "version": "2.0.7",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/orion-v2.0.7/mods-2.0.7.zip",
+          "entry": "OrionRootMenu/run.sh",
+          "restore": true,
+          "size": 26125403,
+          "sha256": "5de31f057108d6d28c4ca0827b0770174e9cbc48fc84531977a92dbc0bb1194b",
+          "notes": [
+            "Runs fully from the Kestrel app: press Install & launch (or Launch), allow root once, and the app downloads, verifies, unpacks, patches the OBB and starts Orion Drift. The user runs no commands.",
+            "v2.0.7: new libs/rootbypass.js, libs/frida_injector and libs/FRIDA-COPYING.txt; liborion_rt.so, orion_injector, orion_obbpatch.jar and the mod containers unchanged. Before Orion Drift starts (default OBB-patch flow and --console flow), run.sh loads libs/rootbypass.js into Meta App Safety (com.oculus.appsafety) with the bundled Frida 17.18.0 injector; the script hides su / Magisk / busybox files, root packages, root commands, boot properties and /proc/mounts from App Safety (it bundles frida-java-bridge 7.1.0 because Frida 17 no longer ships the Java bridge). If the step fails, Orion Drift still starts",
+            "Silent launch: by default the pack prints only the starting line and the final box (no banner, step lines or log tail), also when the Kestrel app starts it; --verbose gives the full output, --silent forces quiet on a terminal; errors and their log dump still print",
+            "Root-only: default mods driftrinth-client + cosmeticz; optional every-ending, no-speedcap, reward-shower; --restore. Orion Drift bans all mods; no pack can promise to be undetected. Tested on a PC (sh -n, dash -n, stub harness; console flow tested, OBB-only flow syntax-checked; Node test of the bypass script with 15 checks; real Frida 17.32.1 load of the bundle); not yet tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "OrionRootMenu/README.md",
+              "size": 6340
+            },
+            {
+              "name": "OrionRootMenu/libs/liborion_rt.so",
+              "size": 11816
+            },
+            {
+              "name": "OrionRootMenu/libs/orion_injector",
+              "size": 456256
+            },
+            {
+              "name": "OrionRootMenu/libs/orion_obbpatch.jar",
+              "size": 9487
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.pak",
+              "size": 1080
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.ucas",
+              "size": 3192711
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.utoc",
+              "size": 3929
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/assets.txt",
+              "size": 1260
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/mod.txt",
+              "size": 106
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.ucas",
+              "size": 84544
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.utoc",
+              "size": 426
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/assets.txt",
+              "size": 36
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/mod.txt",
+              "size": 115
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.ucas",
+              "size": 84663
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.utoc",
+              "size": 426
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/assets.txt",
+              "size": 36
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/mod.txt",
+              "size": 79
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.ucas",
+              "size": 605386
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.utoc",
+              "size": 610
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/assets.txt",
+              "size": 76
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/mod.txt",
+              "size": 69
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/driftrinth-client/A2-Android_ASTC_DriftrinthClient_P.pak",
+              "size": 7742
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/driftrinth-client/A2-Android_ASTC_DriftrinthClient_P.ucas",
+              "size": 1967624
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/driftrinth-client/A2-Android_ASTC_DriftrinthClient_P.utoc",
+              "size": 2138
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/driftrinth-client/assets.txt",
+              "size": 793
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/driftrinth-client/mod.txt",
+              "size": 108
+            },
+            {
+              "name": "OrionRootMenu/mods.conf",
+              "size": 870
+            },
+            {
+              "name": "OrionRootMenu/mods.txt",
+              "size": 2111
+            },
+            {
+              "name": "OrionRootMenu/run.sh",
+              "size": 37038
+            },
+            {
+              "name": "OrionRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "OrionRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "OrionRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
         {
           "version": "2.0.6",
           "date": "2026-12-25",
@@ -2515,6 +2896,15 @@
       ]
     },
     {
+      "id": "monkrot",
+      "name": "MonkRot",
+      "package": "com.shiftworksvr.monkrot",
+      "description": "MonkRot mods are coming soon. Check back here later.",
+      "cover": "games/monkrot/cover.webp",
+      "comingSoon": true,
+      "versions": []
+    },
+    {
       "id": "ug",
       "name": "UG",
       "package": "com.ContinuumXR.UG",
@@ -2529,6 +2919,50 @@
       "description": "Kestrel Menu for Animal Company",
       "cover": "games/animal-company/cover.webp",
       "versions": [
+        {
+          "version": "1.0.16",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.16/mods-1.0.16.zip",
+          "entry": "Bu1qRootMenu/run.sh",
+          "size": 94224742,
+          "sha256": "0ba8213a48434aa85db87620106c35edecee845d8ae84977c1a462a92ba005e9",
+          "notes": [
+            "bu1q root pack: run.sh + bu1q_injector + libbu1q.so + rootbypass.js + frida_injector",
+            "v1.0.16: new libs/rootbypass.js, libs/frida_injector and libs/FRIDA-COPYING.txt; libbu1q.so and bu1q_injector unchanged. Before the game starts, run.sh loads libs/rootbypass.js into Meta App Safety (com.oculus.appsafety) with the bundled Frida 17.18.0 injector; the script hides su / Magisk / busybox files, root packages, root commands, boot properties and /proc/mounts from App Safety (it bundles frida-java-bridge 7.1.0 because Frida 17 no longer ships the Java bridge). If the step fails, Animal Company still starts",
+            "Silent launch: by default the pack prints only the starting line and the final box (no banner, step lines or log tail), also when the Kestrel app starts it; --verbose gives the full output, --silent forces quiet on a terminal; errors and their log dump still print",
+            "Same Library-style launch chain and failure log as v1.0.14. Tested on a PC (sh -n, dash -n, stub harness; Node test of the bypass script with 15 checks; real Frida 17.32.1 load of the bundle); not yet tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "Bu1qRootMenu/README.md",
+              "size": 4794
+            },
+            {
+              "name": "Bu1qRootMenu/run.sh",
+              "size": 24216
+            },
+            {
+              "name": "Bu1qRootMenu/libs/bu1q_injector",
+              "size": 455872
+            },
+            {
+              "name": "Bu1qRootMenu/libs/libbu1q.so",
+              "size": 82210376
+            },
+            {
+              "name": "Bu1qRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "Bu1qRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "Bu1qRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
         {
           "version": "1.0.15",
           "date": "2026-12-25",
@@ -2971,6 +3405,50 @@
       "cover": "games/scary-baboon/cover.webp",
       "versions": [
         {
+          "version": "1.0.11",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/scary-baboon-v1.0.11/mods-1.0.11.zip",
+          "entry": "KestrelBaboonRootMenu/run.sh",
+          "size": 27681260,
+          "sha256": "334c6677471cbe33c4ed18720b0361959e15bf76f1e9f5c8c57ea8a38fc45132",
+          "notes": [
+            "Kestrel root pack: run.sh + kestrel_injector + libkestrel.so + rootbypass.js + frida_injector",
+            "v1.0.11: new libs/rootbypass.js, libs/frida_injector and libs/FRIDA-COPYING.txt; libkestrel.so and kestrel_injector unchanged. Before the game starts, run.sh loads libs/rootbypass.js into Meta App Safety (com.oculus.appsafety) with the bundled Frida 17.18.0 injector; the script hides su / Magisk / busybox files, root packages, root commands, boot properties and /proc/mounts from App Safety (it bundles frida-java-bridge 7.1.0 because Frida 17 no longer ships the Java bridge). If the step fails, Scary Baboon still starts",
+            "Silent launch: by default the pack prints only the starting line and the final box (no banner, step lines or log tail), also when the Kestrel app starts it; --verbose gives the full output, --silent forces quiet on a terminal; errors and their log dump still print",
+            "Same Library-style launch chain and failure log as v1.0.9. Tested on a PC (sh -n, dash -n, stub harness; Node test of the bypass script with 15 checks; real Frida 17.32.1 load of the bundle); not yet tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "KestrelBaboonRootMenu/README.md",
+              "size": 7638
+            },
+            {
+              "name": "KestrelBaboonRootMenu/run.sh",
+              "size": 24046
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/libkestrel.so",
+              "size": 951592
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/kestrel_injector",
+              "size": 2251864
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.0.10",
           "date": "2026-12-25",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/scary-baboon-v1.0.10/mods-1.0.10.zip",
@@ -3256,6 +3734,16 @@
   ],
   "app": {
     "versions": [
+      {
+        "version": "2.1.6",
+        "date": "2026-12-25",
+        "size": 243437,
+        "sha256": "8a7d02208ae0ecb597f5e5d4817ade45ed4bc4731c9ead021fd9c576643de84d",
+        "notes": [
+          "MonkRot joins the catalog (cover games/monkrot/cover.webp, package com.shiftworksvr.monkrot, comingSoon: true). A game with comingSoon and no packs shows Coming soon instead of No packs yet on the shelf card (stamp and sub line), the home spotlight button and caption, and the game page (button, version line, cover caption and the empty file list). UG, which has no comingSoon flag, still shows No packs yet.",
+          "Version 2.1.6 (versionCode 9): same package, signing key, R8 hardening and license key lock as 2.1.5. Send only this build."
+        ]
+      },
       {
         "version": "2.1.5",
         "date": "2026-12-24",
