@@ -442,6 +442,37 @@
       "cover": "games/gilla/cover.webp",
       "versions": [
         {
+          "version": "1.0.6",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.6/mods-1.0.6.zip",
+          "entry": "GillaRootMenu/run.sh",
+          "size": 245987,
+          "sha256": "5261b9df111d33747a66efc2da3b2cd8a92937b6c398bd0e5e1c4bb11ba47a9f",
+          "notes": [
+            "Gilla root pack: run.sh + gilla_injector + libgilla_rt.so",
+            "v1.0.6: anti-detection: run.sh deletes the planted zz/libgilla_rt.so and the zz folder as soon as the injector ends, so the Gilla lib folder is stock again (no foreign file for root / modified game checks); same Kestrel 2.0 Paper & Ember layout as v1.0.5, GillaIntegrity guard thread unchanged",
+            "Only run.sh changed; payload and injector are the same files as v1.0.5"
+          ],
+          "files": [
+            {
+              "name": "GillaRootMenu/README.md",
+              "size": 2834
+            },
+            {
+              "name": "GillaRootMenu/run.sh",
+              "size": 12069
+            },
+            {
+              "name": "GillaRootMenu/libs/gilla_injector",
+              "size": 453056
+            },
+            {
+              "name": "GillaRootMenu/libs/libgilla_rt.so",
+              "size": 63552
+            }
+          ]
+        },
+        {
           "version": "1.0.5",
           "date": "2026-12-25",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.5/mods-1.0.5.zip",
@@ -1056,6 +1087,37 @@
       "cover": "games/animal-company/cover.webp",
       "versions": [
         {
+          "version": "1.0.10",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.10/mods-1.0.10.zip",
+          "entry": "Bu1qRootMenu/run.sh",
+          "size": 68708228,
+          "sha256": "81dec0c5156c750e85ac71d15b07d57be7fe9cb693a659f42f73571707f91c92",
+          "notes": [
+            "bu1q root pack: run.sh + bu1q_injector + libbu1q.so",
+            "v1.0.10: anti-detection: run.sh deletes the planted zz/libbu1q.so and the zz folder as soon as the injector ends, so the Animal Company lib folder is stock again (no foreign file for root / modified game checks); same Kestrel 2.0 Paper & Ember menu and colours as v1.0.9",
+            "Only run.sh changed; payload and injector are the same files as v1.0.9"
+          ],
+          "files": [
+            {
+              "name": "Bu1qRootMenu/README.md",
+              "size": 1520
+            },
+            {
+              "name": "Bu1qRootMenu/run.sh",
+              "size": 10646
+            },
+            {
+              "name": "Bu1qRootMenu/libs/bu1q_injector",
+              "size": 2251352
+            },
+            {
+              "name": "Bu1qRootMenu/libs/libbu1q.so",
+              "size": 82210376
+            }
+          ]
+        },
+        {
           "version": "1.0.9",
           "date": "2026-12-25",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.9/mods-1.0.9.zip",
@@ -1306,6 +1368,37 @@
       "description": "Kestrel Menu for Scary Baboon",
       "cover": "games/scary-baboon/cover.webp",
       "versions": [
+        {
+          "version": "1.0.5",
+          "date": "2026-12-25",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/scary-baboon-v1.0.5/mods-1.0.5.zip",
+          "entry": "KestrelBaboonRootMenu/run.sh",
+          "size": 1427012,
+          "sha256": "a74a9dbb58945bb07ede54358be57154241e220bc8c167a09403ba22361474fb",
+          "notes": [
+            "Kestrel root pack: run.sh + kestrel_injector + libkestrel.so",
+            "v1.0.5: anti-detection: run.sh deletes the planted zz/libkestrel.so and the zz folder as soon as the injector ends, so the Scary Baboon lib folder is stock again (no foreign file for root / modified game checks); same Kestrel 2.0 Paper & Ember menu and mods as v1.0.4",
+            "Only run.sh changed; payload and injector are the same files as v1.0.4"
+          ],
+          "files": [
+            {
+              "name": "KestrelBaboonRootMenu/README.md",
+              "size": 4323
+            },
+            {
+              "name": "KestrelBaboonRootMenu/run.sh",
+              "size": 11995
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/libkestrel.so",
+              "size": 951592
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/kestrel_injector",
+              "size": 2249392
+            }
+          ]
+        },
         {
           "version": "1.0.4",
           "date": "2026-12-24",
