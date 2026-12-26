@@ -4123,6 +4123,50 @@
       "cover": "games/monkrot/cover.webp",
       "versions": [
         {
+          "version": "1.4.4",
+          "date": "2026-12-26",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/monkrot-v1.4.4/mods-1.4.4.zip",
+          "entry": "MonkRotMenu/run.sh",
+          "size": 25655780,
+          "sha256": "b2f464612b0d77e7f6c83389797e20f71dcec967e7bc627fd8554df793129f44",
+          "notes": [
+            "MonkRot root pack: run.sh + monkrotinjector + libmonkrotoverlay.so + rootbypass.js + frida_injector (com.shiftworksvr.monkrot, Kestrel Menu overlay)",
+            "v1.4.4: root/tamper guard in the overlay payload (monkrot_overlay/src/monkrotguard.cpp). The game no longer stops with MODIFIED MONKROT FOUND / MODS, ROOT OR A DEBUGGER WERE FOUND: runtime hooks make Photon.VR.Security.rootscan.get_strong return false, rootscan.get_last and rootscan.current return a clean result (ran 0, strong false, no names), shiftnative.signals return 0, and ShiftAuth.o290 (local tamper verdict: debugger, /proc and maps text checks, mod files, root scan, native signals) return false. Works in memory only: no game file changed, no fake ticket/session/attestation, Meta app attestation untouched. Guard lines go to /data/local/tmp/monkrot_wire.log",
+            "libmonkrotoverlay.so rebuilt with the guard (1,221,160 bytes, SHA-256 6df7ac239e7cc4ec21a9dca7bd423402f2bd0d9a7d444fdd52f44d3480aaf58e); run.sh banner and start line now say v1.4.4 (same bytes otherwise); MonkRotMenu/README.md and monkrot_overlay/README.md describe the guard. monkrotinjector (453,120 bytes, SHA-256 064382d69250b294d2f349a81645f736e781140ed087b1f58daa790f67741c93), rootbypass.js and frida_injector are the same bytes as v1.4.3",
+            "Use with Kestrel app 2.1.7 or newer: its Uninstall button stops MonkRot, runs run.sh --clean and removes the staged files and logs. Tested on a PC only (NDK build, sh -n, dash -n, bash --posix -n, zipfile.testzip, hook names and offsets checked against the 0.9.9 dump); NOT tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "MonkRotMenu/README.md",
+              "size": 6128
+            },
+            {
+              "name": "MonkRotMenu/run.sh",
+              "size": 24821
+            },
+            {
+              "name": "MonkRotMenu/libs/libmonkrotoverlay.so",
+              "size": 1221160
+            },
+            {
+              "name": "MonkRotMenu/libs/monkrotinjector",
+              "size": 453120
+            },
+            {
+              "name": "MonkRotMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "MonkRotMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "MonkRotMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.4.3",
           "date": "2026-12-26",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/monkrot-v1.4.3/mods-1.4.3.zip",
@@ -5302,6 +5346,16 @@
   ],
   "app": {
     "versions": [
+      {
+        "version": "2.1.7",
+        "date": "2026-12-26",
+        "size": 243437,
+        "sha256": "e14146bf610d0e01f86e0fb1fa08c8d975baaf9811e927f96e960db41f6bea9f",
+        "notes": [
+          "Uninstall button for every installed pack: open the game page, press Uninstall and confirm. Kestrel stops the game, puts the stock files back when the pack can (run.sh --restore for versions with \"restore\": true), runs the pack's run.sh --clean, removes the staged files and logs Kestrel wrote in /data/local/tmp (kestrel_rootbypass, injectors, logs) and deletes the pack files from the app. The game page then shows Not installed and Launch installs the mods again. Uninstall needs root but no license key; Cancel stops it before the pack files are deleted.",
+          "New bridge task kind uninstall (PackTasks.uninstall, no new @JavascriptInterface method; the game package from the game object is used for am force-stop and the injector cleanup). Version 2.1.7 (versionCode 10): same package, signing key, R8 hardening and license key lock as 2.1.6. Send only this build."
+        ]
+      },
       {
         "version": "2.1.6",
         "date": "2026-12-25",

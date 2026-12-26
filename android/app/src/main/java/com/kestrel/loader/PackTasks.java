@@ -12,6 +12,8 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.security.MessageDigest;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
@@ -27,6 +29,10 @@ import org.json.JSONObject;
  * "wait" is done when the log then shows "injection ok" or "injected".
  * "restore" is a separate step for packs that put stock files back: it runs
  * "sh run.sh --restore" as root and is done when the script exits 0.
+ * "uninstall" removes the pack: it stops the game, runs "--restore" (when the
+ * catalog version has "restore": true) and "--clean", removes the staged
+ * files and logs Kestrel wrote in /data/local/tmp, and deletes the pack files
+ * from the app. It needs root but no license key.
  */
 final class PackTasks {
     /** Marker file for a fully extracted pack folder. */
@@ -299,6 +305,164 @@ final class PackTasks {
         if (p.exitValue() != 0) {
             throw scriptFailure(j);
         }
+    }
+
+    /**
+     * Remove the mod pack from the headset and from the app: stop the game,
+     * put stock files back when the catalog version says "restore": true
+     * (run.sh --restore, must pass), run the pack's own cleanup (run.sh --clean,
+     * best effort), remove Kestrel's staged files and logs in /data/local/tmp,
+     * then delete files/packs/<game>. No license check: uninstalling must always
+     * work. Fails with NOROOT when root is gone, FAILED/STUCK when --restore
+     * fails (the pack files stay so the user can try again).
+     */
+    void uninstall(PackJob j, String gid, JSONObject v, String pkg) throws Exception {
+        if (!root.hasRoot()) {
+            throw err("NOROOT", "Root was refused");
+        }
+        check(j);
+        kill(j);
+        File script = findPackScript(j, gid, v);
+        boolean restore = v != null && v.optBoolean("restore", false);
+        if (pkg != null && pkg.matches("[A-Za-z0-9_.]+")) {
+            // Stop the game and any injector started for it ([i]njector cannot match this shell).
+            runRoot("am force-stop " + pkg + "; pkill -f '[i]njector.*" + pkg + "' 2>/dev/null; true", 15000L);
+            check(j);
+        }
+        if (script != null && restore) {
+            runScript(j, script, "--restore", true);
+        }
+        check(j);
+        if (script != null) {
+            runScript(j, script, "--clean", false);
+        }
+        check(j);
+        runRoot(cleanupCommand(), 30000L);
+        check(j);
+        deleteTree(new File(ctx.getFilesDir(), "packs/" + safe(gid)));
+    }
+
+    /** The unpacked pack's run.sh on this device, or null when the pack files are gone. */
+    private File findPackScript(PackJob j, String gid, JSONObject v) {
+        File base = new File(ctx.getFilesDir(), "packs/" + safe(gid));
+        List<File> dirs = new ArrayList<>();
+        if (v != null) {
+            dirs.add(new File(base, safe(v.optString("version", ""))));
+        }
+        File[] kids = base.listFiles();
+        if (kids != null) {
+            for (File k : kids) {
+                if (k.isDirectory()) {
+                    dirs.add(k);
+                }
+            }
+        }
+        for (File d : dirs) {
+            if (!new File(d, READY).exists()) {
+                continue;
+            }
+            String entry = v != null ? v.optString("entry", "") : "";
+            if (entry.isEmpty()) {
+                entry = findRunSh(d, d.getPath().length() + 1);
+            }
+            if (entry == null || entry.isEmpty()) {
+                continue;
+            }
+            File s = new File(d, entry);
+            if (s.exists()) {
+                j.dir = d;
+                j.entry = entry;
+                return s;
+            }
+        }
+        return null;
+    }
+
+    /** Run one root shell command and wait for it; the output is not kept. */
+    private void runRoot(String cmd, long waitMs) throws Exception {
+        Process p;
+        try {
+            p = root.start(cmd);
+        } catch (IOException e) {
+            throw err("NOROOT", "su could not be started");
+        }
+        try {
+            if (!p.waitFor(waitMs, java.util.concurrent.TimeUnit.MILLISECONDS)) {
+                p.destroy();
+            }
+        } catch (InterruptedException e) {
+            p.destroy();
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    /**
+     * Run "sh run.sh <arg>" as root and wait for it to exit. With mustPass a
+     * non-zero exit throws FAILED; otherwise the exit code is ignored (the
+     * --clean step is best effort: not every pack version knows the option and
+     * the game lib folder may already be clean).
+     */
+    private void runScript(PackJob j, File script, String arg, boolean mustPass) throws Exception {
+        final StringBuilder log = j.log;
+        synchronized (log) {
+            log.setLength(0);
+        }
+        j.lastOutput = System.currentTimeMillis();
+        String cmd = "sh " + RootShell.shQuote(script.getAbsolutePath()) + " " + arg;
+        final Process p;
+        try {
+            p = root.start(cmd);
+        } catch (IOException e) {
+            throw err("NOROOT", "su could not be started");
+        }
+        j.proc = p;
+        if (j.cancelled) {
+            kill(j);
+            check(j);
+        }
+        Thread reader = logThread(j, p);
+        reader.start();
+        long start = System.currentTimeMillis();
+        long rootCheck = start;
+        while (true) {
+            check(j);
+            if (!p.isAlive()) {
+                reader.join(2000L);
+                break;
+            }
+            long now = System.currentTimeMillis();
+            if (now - rootCheck > 20000L) {
+                rootCheck = now;
+                if (!root.hasRoot()) {
+                    kill(j);
+                    throw err("NOROOT", "Root went away while run.sh was running");
+                }
+            }
+            long idle = now - Math.max(j.lastOutput, start);
+            if (idle > 60000L || now - start > 120000L) {
+                kill(j);
+                throw err("STUCK", tail(j.log));
+            }
+            Thread.sleep(150L);
+        }
+        if (p.exitValue() != 0 && mustPass) {
+            throw scriptFailure(j);
+        }
+    }
+
+    /** Shell command (as root) that removes Kestrel's staged files and logs in /data/local/tmp. */
+    private static String cleanupCommand() {
+        String t = "/data/local/tmp";
+        return "rm -rf " + t + "/kestrel_rootbypass " + t + "/orion_paks_stage; "
+                + "rm -f " + t + "/kestrel_injector " + t + "/bu1q_injector " + t + "/gilla_injector "
+                + t + "/orion_injector " + t + "/monkrotinjector " + t + "/libmonkrotoverlay.so "
+                + t + "/KestrelMenu.log " + t + "/kestrel_overlay.log "
+                + t + "/gilla_rt.log " + t + "/gilla_rt.menu.log "
+                + t + "/orion_rt.log " + t + "/orion_rt.menu.log " + t + "/orion_obb.log "
+                + t + "/orion_obb.apply.log " + t + "/orion_obbpatch.jar " + t + "/orion_paks_assets.txt "
+                + t + "/monkrot_overlay.log " + t + "/monkrot_wire.log " + t + "/monkrot_guard.log "
+                + t + "/.KestrelRootBypass.out; "
+                + "rm -f " + t + "/*.run.log " + t + "/.*.inj " + t + "/.kestrel_diag.* " + t + "/.kestrel_menu.*; true";
     }
 
     /** Copy stdout+stderr of p into j.log until the stream closes. */

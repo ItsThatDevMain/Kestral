@@ -20,7 +20,8 @@ const ic = {
   check: svg('<path d="M5 12.5l4.5 4.5L19 7"/>'),
   warn: svg('<path d="M12 3.5 21.5 20h-19z"/><path d="M12 9.5v4.5M12 17.2v.1"/>'),
   lock: svg('<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>'),
-  refresh: svg('<path d="M20 11a8 8 0 0 0-14.3-4.2M4 4v4h4M4 13a8 8 0 0 0 14.3 4.2M20 20v-4h-4"/>')
+  refresh: svg('<path d="M20 11a8 8 0 0 0-14.3-4.2M4 4v4h4M4 13a8 8 0 0 0 14.3 4.2M20 20v-4h-4"/>'),
+  trash: svg('<path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L18 7M10 11v6M14 11v6"/>')
 };
 const LOGO = '<img src="icon.png" alt="">';
 
@@ -58,7 +59,7 @@ const backend = window.KestrelBridge || {
     return {state:"ok", keyId:K, note:"Preview buyer", hwid:H, bound:H, detail:"", file:PREVIEW_KEYFILE};
   },
   async task(kind){
-    await sleep({download:850, verify:350, extract:450, run:700, wait:900, restore:800}[kind] || 300);
+    await sleep({download:850, verify:350, extract:450, run:700, wait:900, restore:800, uninstall:900}[kind] || 300);
     const e = q.get("err"), at = {noroot:"run", stuck:"wait", failed:"wait", missing:"run", download:"download", badpack:"extract"}[e];
     if (at === kind && (this.failed = (this.failed || 0) + 1) <= (+q.get("times") || 99))
       throw new Error(e === "download" ? "Download failed (HTTP 500)" : e.toUpperCase() + ": simulated " + e);
@@ -322,7 +323,7 @@ function pStage(){
           ${running === g.id ? `<span class="ok">Running</span>` : hasUpdate(g) ? `<span class="warn">Update ready</span>` : inst ? (restored[g.id] === inst ? `<span class="warn">Stock files</span>` : `<span class="ok">Installed v${esc(inst)}</span>`) : ""}
         </div>
       </div>
-      <div class="sact">${action}${busy ? `<button class="b sm" data-cancel>Cancel</button>` : ""}${!busy && canRestore(g) ? `<button class="b sm" data-restore="${esc(g.id)}">${ic.refresh}Restore stock files</button>` : ""}<small>${inst ? (restored[g.id] === inst ? "Stock files in place: v" + esc(inst) : "Installed: v" + esc(inst)) : "Not installed yet"}</small></div>
+      <div class="sact">${action}${busy ? `<button class="b sm" data-cancel>Cancel</button>` : ""}${!busy && canRestore(g) ? `<button class="b sm" data-restore="${esc(g.id)}">${ic.refresh}Restore stock files</button>` : ""}${!busy && inst ? `<button class="b sm rose" data-uninstall="${esc(g.id)}">${ic.trash}Uninstall</button>` : ""}<small>${inst ? (restored[g.id] === inst ? "Stock files in place: v" + esc(inst) : "Installed: v" + esc(inst)) : "Not installed yet"}</small></div>
     </section>
     ${!v ? `<div class="files"><div class="empty">${g.comingSoon ? `${esc(g.name)} mods are coming soon. Check back here later.` : `No mod packs for ${esc(g.name)} yet. When a pack is added to the catalog, it shows up here.`}</div></div>` : `
     <div class="tabs2">
@@ -589,6 +590,47 @@ async function restoreStock(g, v){
   }
 }
 
+/* ---------- remove the mods (all packs) ---------- */
+let uninstalling = false;
+async function askUninstall(g){
+  if (!g || job || uninstalling || restoring) return;
+  if (!installed[g.id]){ toast("This pack is not installed."); return; }
+  const v = instVer(g);
+  uninstalling = true;
+  try {
+    if (!await ensureRoot()) return;
+    const yes = await new Promise(res => {
+      const el = sheetShell(`<div class="s-kick">Uninstall</div><h2 class="s-title">Remove the <em>mods?</em></h2>
+        <p class="s-p">${esc(CFG.name)} stops ${esc(g.name)}, removes its files and the files it put on the headset, and puts the stock game files back when the pack can. The game then runs as stock again. Press Launch to put the mods back.</p>
+        <div class="s-kv"><div><span>Game</span><span>${esc(g.name)}</span></div><div><span>Pack</span><span>v${esc(v ? v.version : installed[g.id])}</span></div></div>
+        <div class="s-ft"><span class="grow"></span><button class="pb" data-pick="no">Keep mods</button><button class="pb go" data-pick="yes">${ic.trash}Uninstall</button></div>`, "alertdialog");
+      el.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { closeSheet(); res(b.dataset.pick === "yes"); });
+    });
+    if (!yes) return;
+    await uninstallPack(g, v);
+  } finally { uninstalling = false; }
+}
+async function uninstallPack(g, v){
+  if (job) return;
+  ++launchSeq;   // a launch that is still running stops here
+  job = {id: g.id, label: "Removing the mods", pct: 50}; render();
+  try {
+    await backend.task("uninstall", g, v || {version: installed[g.id]});
+    if (job && job.id === g.id) job = null;
+    if (running === g.id) running = null;
+    delete installed[g.id]; delete restored[g.id]; save(); saveRestored();
+    render();
+    toast(g.name + " is back to normal. The mods are removed.");
+  } catch(e){
+    if (job && job.id === g.id) job = null;
+    render();
+    const {code, detail} = parseError(e);
+    if (code === "CANCELLED") return;
+    const pick = await problem(code, "uninstall", detail);
+    if (pick === "retry") return uninstallPack(g, v);
+  }
+}
+
 /* ---------- problem sheet ---------- */
 function problem(code, kind, detail){
   const i = window.__ksRootInfo || {}, mgr = i.manager && i.manager !== "none found" ? i.manager : sys.manager && sys.manager !== "Simulated" && sys.manager !== "none found" ? sys.manager : "";
@@ -599,9 +641,9 @@ function problem(code, kind, detail){
     text = CFG.name + " no longer has root. Switch it back on in " + (mgr || "your root manager") + ", then try again.";
     btns = (mgr && backend.openManager ? [["manager", "Open " + mgr]] : []).concat([["root", "Try again"], ["close", "Close"]]);
   } else if (code === "STUCK"){
-    if (kind === "restore"){
-      title = "Restore is taking a long time";
-      text = "The app did not hear that the stock files are back. Try again, or check the game file.";
+    if (kind === "restore" || kind === "uninstall"){
+      title = kind === "restore" ? "Restore is taking a long time" : "Uninstall is taking a long time";
+      text = kind === "restore" ? "The app did not hear that the stock files are back. Try again, or check the game file." : "The app did not hear that the mods were removed. Try again.";
       btns = [["retry", "Try again"], ["close", "Close"]];
     } else {
       title = "Start script looks stuck";
@@ -609,9 +651,9 @@ function problem(code, kind, detail){
       btns = [["retry", "Try again"], ["wait", "Keep waiting"], ["working", "It's working"], ["close", "Stop"]];
     }
   } else     if (code === "MISSING"){
-    if (kind === "restore"){
+    if (kind === "restore" || kind === "uninstall"){
       title = "Pack files are missing";
-      text = "The pack files are not on this device. Press Launch to put the pack back, then try Restore again.";
+      text = kind === "restore" ? "The pack files are not on this device. Press Launch to put the pack back, then try Restore again." : "The pack files are not on this device. Press Uninstall again to finish, or Launch to put the pack back.";
       btns = [["close", "Close"]];
     } else {
       title = "Pack files are missing";
@@ -627,12 +669,12 @@ function problem(code, kind, detail){
         : "The key file on this headset is damaged or is not a Kestrel key. Paste your key from your email again in System > License.";
     btns = code === "NOKEY" ? [["license", "Open License"], ["retry", "Try again"], ["close", "Close"]] : [["license", "Open License"], ["close", "Close"]];
   } else {
-    title = FETCH.includes(kind) ? (code === "BADPACK" ? "This pack is broken" : kind === "extract" ? "Could not unpack" : "Download failed") : kind === "restore" ? "Could not restore the stock files" : "Start script failed";
-    text = code === "BADPACK" ? "Trying again will not help until a fixed version is uploaded." : FETCH.includes(kind) ? "It did not work after 3 tries. Check the connection and try again." : kind === "restore" ? "The pack reported an error while it put the stock files back." : "The start script stopped with an error.";
+    title = FETCH.includes(kind) ? (code === "BADPACK" ? "This pack is broken" : kind === "extract" ? "Could not unpack" : "Download failed") : kind === "restore" ? "Could not restore the stock files" : kind === "uninstall" ? "Could not remove the mods" : "Start script failed";
+    text = code === "BADPACK" ? "Trying again will not help until a fixed version is uploaded." : FETCH.includes(kind) ? "It did not work after 3 tries. Check the connection and try again." : kind === "restore" ? "The pack reported an error while it put the stock files back." : kind === "uninstall" ? "The pack reported an error while the mods were removed. The pack is still on this device; try again." : "The start script stopped with an error.";
     btns = code === "BADPACK" ? [["close", "Close"]] : [["retry", "Try again"], ["close", "Close"]];
   }
   return new Promise(res => {
-    const el = sheetShell(`<div class="s-kick">${["NOKEY", "KEYLOCK", "KEYBAD"].includes(code) ? "License check" : kind === "restore" ? "Stock files" : code === "STUCK" ? "A small check" : "Heads up"}</div><h2 class="s-title">${esc(title)}</h2>
+    const el = sheetShell(`<div class="s-kick">${["NOKEY", "KEYLOCK", "KEYBAD"].includes(code) ? "License check" : kind === "restore" ? "Stock files" : kind === "uninstall" ? "Uninstall" : code === "STUCK" ? "A small check" : "Heads up"}</div><h2 class="s-title">${esc(title)}</h2>
       <p class="s-p">${esc(text)}</p>
       ${detail ? `<div class="s-why">${esc(detail)}</div>` : ""}
       <div class="s-ft">${btns.map((b, n) => `<button class="pb${n ? "" : " go"}" data-pick="${b[0]}">${esc(b[1])}</button>`).join("")}</div>`, "alertdialog");
@@ -672,6 +714,7 @@ stage.addEventListener("click", async e => {
   let x;
   if ((x = t("[data-play]"))){ e.stopPropagation(); play(game(x.dataset.play)); }
   else if ((x = t("[data-restore]"))){ e.stopPropagation(); askRestore(game(x.dataset.restore)); }
+  else if ((x = t("[data-uninstall]"))){ e.stopPropagation(); askUninstall(game(x.dataset.uninstall)); }
   else if (t("[data-cancel]")) cancel();
   else if ((x = t("[data-game]"))) go("game", x.dataset.game);
   else if ((x = t("[data-go]"))) go(x.dataset.go);

@@ -17,8 +17,9 @@ import org.json.JSONObject;
  * back with window.__ksResolve(id, ok, arg) (see assets/app/native.js).
  *
  * Methods: info, requestRoot, openManager, checkRoot, task, stop, license.
- * task() runs one step of the pack pipeline (download, verify, extract, run, wait)
- * or one stock restore (kind "restore": runs the pack's run.sh --restore as root).
+ * task() runs one step of the pack pipeline (download, verify, extract, run, wait),
+ * one stock restore (kind "restore": runs the pack's run.sh --restore as root) or
+ * a full uninstall (kind "uninstall": stop the game, restore + clean, delete files).
  * license() reads or activates the license key (actions: status, activate).
  */
 public final class PackBridge {
@@ -166,9 +167,11 @@ public final class PackBridge {
         try {
             JSONObject a = new JSONObject(arg);
             String kind = a.getString("kind");
-            String gid = a.getJSONObject("game").getString("id");
+            JSONObject game = a.getJSONObject("game");
+            String gid = game.getString("id");
+            String pkg = game.optString("package", "");
             JSONObject v = a.optJSONObject("version");
-            if ("download".equals(kind)) {
+            if ("download".equals(kind) || "uninstall".equals(kind)) {
                 PackJob old = jobs.remove(gid);
                 if (old != null) {
                     old.cancelled = true;
@@ -195,11 +198,17 @@ public final class PackBridge {
                 case "restore":
                     tasks.restore(j, gid, v);
                     break;
+                case "uninstall":
+                    tasks.uninstall(j, gid, v, pkg);
+                    break;
                 default:
                     Thread.sleep(150L);
                     break;
             }
             PackTasks.check(j);
+            if ("uninstall".equals(kind)) {
+                jobs.remove(gid, j);
+            }
             ok(id);
         } catch (Exception e) {
             fail(id, e.getMessage());
