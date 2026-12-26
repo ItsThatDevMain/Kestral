@@ -1959,6 +1959,162 @@
       "cover": "games/orion-drift/cover.webp",
       "versions": [
         {
+          "version": "2.0.11",
+          "date": "2026-12-26",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/orion-v2.0.11/mods-2.0.11.zip",
+          "entry": "OrionRootMenu/run.sh",
+          "restore": true,
+          "size": 26125848,
+          "sha256": "88cd5cb7f6dbda9b85f6b7ff1db6c383da1052b97051e606aa16282d7fac290a",
+          "notes": [
+            "Runs fully from the Kestrel app: press Install & launch (or Launch), allow root once, and the app downloads, verifies, unpacks, patches the OBB and starts Orion Drift. The user runs no commands.",
+            "v2.0.11: Driftrinth Client 4.3 is renamed Kestrel Client. Folder libs/paks/kestrel-client with A2-Android_ASTC_KestrelClient_P.pak/.ucas/.utoc; default mods.conf list kestrel-client + cosmeticz; conflict message names kestrel-client. A user mods.conf that still says driftrinth-client must say kestrel-client. Menu titles inside BP_DriftrinthHandMenu.uasset patched in place with the same byte lengths: 'Driftrinth Client 0.4' -> 'Kestrel Client v4.3.0' (About page) and 'Driftrinth Client' -> 'Kestrel Client v4' (script title). Asset paths, class names, the internal name DriftrinthClient and the [Driftrinth] log lines stay. Containers repacked with retoc 0.1.5: utoc 2,138 B (retoc verify passes), ucas 1,026,533 B (old: 1,967,624 B with zero padding), pak 7,742 B byte-identical to the original. Changed vs 2.0.10: README.md, run.sh (44,086 B), mods.conf and the 5 kestrel-client files; orion_obbpatch.jar, orion_injector, liborion_rt.so, rootbypass.js, frida_injector, FRIDA-COPYING.txt, mods.txt, cosmeticz and the optional mods are the same bytes",
+            "Full dump for editing the menu text and the color wheel: release asset kestrel-client-dump.zip (43 files, also orion_pack/kestrel_client_dump in the pack workspace) (769,745 B, SHA-256 2508363afa854b7568dab2e1f38689508ce1ee575d07f705032a61f2c8929188): handmenu_menu_text.txt, strings_all.txt, 16 unpacked assets, raw retoc chunks, T_Wheel.png and edit_strings.py (edit text or wheel, rebuild the container with retoc). Tested on a PC only (retoc verify/unpack diff, edit tool, stub harness 9/9, sh -n, dash -n, bash --posix -n); not tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "OrionRootMenu/README.md",
+              "size": 14712
+            },
+            {
+              "name": "OrionRootMenu/libs/liborion_rt.so",
+              "size": 11816
+            },
+            {
+              "name": "OrionRootMenu/libs/orion_injector",
+              "size": 459712
+            },
+            {
+              "name": "OrionRootMenu/libs/orion_obbpatch.jar",
+              "size": 12632
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.pak",
+              "size": 1080
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.ucas",
+              "size": 3192711
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.utoc",
+              "size": 3929
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/assets.txt",
+              "size": 1260
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/mod.txt",
+              "size": 106
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.ucas",
+              "size": 84544
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.utoc",
+              "size": 426
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/assets.txt",
+              "size": 36
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/mod.txt",
+              "size": 115
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.ucas",
+              "size": 84663
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.utoc",
+              "size": 426
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/assets.txt",
+              "size": 36
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/mod.txt",
+              "size": 79
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.ucas",
+              "size": 605386
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.utoc",
+              "size": 610
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/assets.txt",
+              "size": 76
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/mod.txt",
+              "size": 69
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/A2-Android_ASTC_KestrelClient_P.pak",
+              "size": 7742
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/A2-Android_ASTC_KestrelClient_P.ucas",
+              "size": 1026533
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/A2-Android_ASTC_KestrelClient_P.utoc",
+              "size": 2138
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/assets.txt",
+              "size": 793
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/mod.txt",
+              "size": 126
+            },
+            {
+              "name": "OrionRootMenu/mods.conf",
+              "size": 865
+            },
+            {
+              "name": "OrionRootMenu/mods.txt",
+              "size": 2111
+            },
+            {
+              "name": "OrionRootMenu/run.sh",
+              "size": 44086
+            },
+            {
+              "name": "OrionRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "OrionRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "OrionRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "2.0.10",
           "date": "2026-12-26",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/orion-v2.0.10/mods-2.0.10.zip",
@@ -4652,6 +4808,38 @@
       "description": "Kestrel Menu for Animal Rivals",
       "cover": "games/animal-rivals/cover.webp",
       "versions": [
+        {
+          "version": "1.0.2",
+          "date": "2026-12-26",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-rivals-v1.0.2/mods-1.0.2.zip",
+          "entry": "KestrelRivalsRootMenu/run.sh",
+          "size": 1433817,
+          "sha256": "d6bccba7a3a84c6d525ff5aea8d9af17c5f25631a9eee78c0f7b0e8813368c27",
+          "notes": [
+            "Animal Rivals root pack: run.sh + kestrel_injector + libkestrel.so (com.dogelabs.deadeye, Kestrel Menu)",
+            "v1.0.2: fix for 'Start script failed'. No Frida and no Meta App Safety changes: libs/rootbypass.js, libs/frida_injector and libs/FRIDA-COPYING.txt are removed (v1.0.0/1.0.1 injected Frida into App Safety, which crashed with frida-agent-64.so lines in the crash log, and the start failed). The payload now loads the way that worked in Stripes AR Menu 1.0.0 on a Quest 3S with Animal Rivals 1530-2026.12.22: run.sh plants libkestrel.so in <game lib dir>/zz/ (owner and SELinux label of libil2cpp.so), the injector calls __loader_dlopen with the BRK trap on JNI_OnUnload (fallbacks for builds with renamed il2cpp_* exports), and zz/ is deleted as soon as the injector ends. On a failed injection the injector lines and the device log print first and the INJECTION FAILED - SEE LOG box last, so the Kestrel app error sheet shows the real reason",
+            "libkestrel.so is the same payload as v1.0.1 (1,034,496 bytes, SHA-256 6c109ae17980564d96fc322ae9b829ae92bd83fe9fa302dc8934165996383160); kestrel_injector is new (2,249,368 bytes, SHA-256 2428e36142140b1c0caa6aecd4bbe8653d51368b8fa204601ae8083f2892bc55); run.sh is new (22,318 bytes, SHA-256 4e915e8d77c971102a6cac1e45398d94b145a03229aca27068f33e13383e847f); zip has 4 files and is about 26 MB smaller (no Frida injector)",
+            "Tested on a PC only (NDK build, stub harness of run.sh: 4 scenarios, payload planted and removed, failure output ends with the result box, --clean; sh -n, dash -n, bash --posix -n). Not tested on a headset; the load path itself worked in Stripes AR Menu 1.0.0"
+          ],
+          "files": [
+            {
+              "name": "KestrelRivalsRootMenu/README.md",
+              "size": 11004
+            },
+            {
+              "name": "KestrelRivalsRootMenu/run.sh",
+              "size": 22318
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/libkestrel.so",
+              "size": 1034496
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/kestrel_injector",
+              "size": 2249368
+            }
+          ]
+        },
         {
           "version": "1.0.1",
           "date": "2026-12-25",
