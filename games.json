@@ -4119,10 +4119,54 @@
       "id": "monkrot",
       "name": "MonkRot",
       "package": "com.shiftworksvr.monkrot",
-      "description": "MonkRot mods are coming soon. Check back here later.",
+      "description": "Kestrel Menu for MonkRot",
       "cover": "games/monkrot/cover.webp",
-      "comingSoon": true,
-      "versions": []
+      "versions": [
+        {
+          "version": "1.4.3",
+          "date": "2026-12-26",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/monkrot-v1.4.3/mods-1.4.3.zip",
+          "entry": "MonkRotMenu/run.sh",
+          "size": 27012309,
+          "sha256": "969bd156ce225b77b0df6000cd77ac25cdd4ebe73606a33f55b1833d7c286df2",
+          "notes": [
+            "MonkRot root pack: run.sh + monkrotinjector + libmonkrotoverlay.so + rootbypass.js + frida_injector (com.shiftworksvr.monkrot, Kestrel Menu overlay)",
+            "v1.4.3: first MonkRot pack in the catalog (1.4.3 is the first number above the old removed MonkRot versions 1.2.0, 1.2.1, 1.3.1 and 1.4.2). The pack now works like the other five packs: the standard run.sh (library-style vrshell launch chain, silent by default for the Kestrel app, --manual / --clean / --silent / --verbose / --help, run log /data/local/tmp/MonkRotMenu.run.log with the device log on failure), the Meta App Safety root bypass (libs/rootbypass.js + libs/frida_injector, loaded into com.oculus.appsafety before the game starts) and the final INJECTION OK box; the run counts as ready only when the overlay log has 'loader: hooks installed' and 'overlay: ImGui + Vulkan ready'",
+            "libmonkrotoverlay.so is new (1,218,264 bytes, SHA-256 8f549c6b985e1327f448ed9b76cc851f2cee310338717cdda773f8fdb651f55b): the Movement subtitle no longer says 'Solo / private lobbies only' (the menu is local Player only). monkrotinjector unchanged (453,120 bytes, SHA-256 064382d69250b294d2f349a81645f736e781140ed087b1f58daa790f67741c93); rootbypass.js and frida_injector are the same bytes as the other packs",
+            "The game's own auth/attestation (Photon.VR.Security.ShiftAuth, nativereport, rootscan, libshiftrot.so) is not touched, faked or bypassed; the only auth-related part is the Meta App Safety root bypass that the other packs also have. Tested on a PC only (NDK build, sh -n, dash -n, bash --posix -n, stub harness of run.sh: 15 scenarios, zipfile.testzip); NOT tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "MonkRotMenu/README.md",
+              "size": 4955
+            },
+            {
+              "name": "MonkRotMenu/run.sh",
+              "size": 24710
+            },
+            {
+              "name": "MonkRotMenu/libs/libmonkrotoverlay.so",
+              "size": 1218264
+            },
+            {
+              "name": "MonkRotMenu/libs/monkrotinjector",
+              "size": 453120
+            },
+            {
+              "name": "MonkRotMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "MonkRotMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "MonkRotMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "ug",
