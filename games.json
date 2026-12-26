@@ -5621,6 +5621,14 @@
           ]
         }
       ]
+    },
+    {
+      "id": "eclipsed-terror",
+      "name": "Eclipsed Terror",
+      "package": "com.deez.eclipsedterrorv1",
+      "description": "Play Eclipsed Terror, a VR horror game.",
+      "cover": "games/eclipsed-terror/cover.webp",
+      "versions": []
     }
   ],
   "app": {
