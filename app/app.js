@@ -601,7 +601,7 @@ async function askUninstall(g){
     if (!await ensureRoot()) return;
     const yes = await new Promise(res => {
       const el = sheetShell(`<div class="s-kick">Uninstall</div><h2 class="s-title">Remove the <em>mods?</em></h2>
-        <p class="s-p">${esc(CFG.name)} stops ${esc(g.name)}, removes its files and the files it put on the headset, and puts the stock game files back when the pack can. The game then runs as stock again. Press Launch to put the mods back.</p>
+        <p class="s-p">${esc(CFG.name)} stops ${esc(g.name)}, removes its files and the files it put on the headset, and puts the stock game files back when the pack can. The root bypass hooks loaded into App Safety stay in memory until App Safety restarts. The game then runs as stock again. Press Launch to put the mods back.</p>
         <div class="s-kv"><div><span>Game</span><span>${esc(g.name)}</span></div><div><span>Pack</span><span>v${esc(v ? v.version : installed[g.id])}</span></div></div>
         <div class="s-ft"><span class="grow"></span><button class="pb" data-pick="no">Keep mods</button><button class="pb go" data-pick="yes">${ic.trash}Uninstall</button></div>`, "alertdialog");
       el.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { closeSheet(); res(b.dataset.pick === "yes"); });

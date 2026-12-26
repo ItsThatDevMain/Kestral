@@ -4123,6 +4123,50 @@
       "cover": "games/monkrot/cover.webp",
       "versions": [
         {
+          "version": "1.4.5",
+          "date": "2026-12-26",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/monkrot-v1.4.5/mods-1.4.5.zip",
+          "entry": "MonkRotMenu/run.sh",
+          "size": 27014672,
+          "sha256": "f16fa883327f46c44e68e5dc1f8f576018f257d860d840849940c70265ea5cad",
+          "notes": [
+            "MonkRot root pack: run.sh + monkrotinjector + libmonkrotoverlay.so + rootbypass.js + frida_injector (com.shiftworksvr.monkrot, Kestrel Menu overlay)",
+            "v1.4.5: the root/tamper guard now also hides MonkRot's root/blocked app screen (A ROOT APP IS ON THIS HEADSET / A FAKE MONKROT APP IS ON THIS HEADSET / AN APP ON THIS HEADSET IS BLOCKED). New hooks in monkrot_overlay/src/monkrotguard.cpp, in memory only: Photon.VR.Security.modblock.get_found returns false, modblock.notice does nothing and modblock.Update (the 5 s installed app scan, the notice and the kick) does nothing. Together with the v1.4.4 hooks (rootscan.get_strong false, rootscan.get_last / current clean result, shiftnative.signals 0, ShiftAuth.o290 false) the game sees a clean device and loads normally instead of stopping on its own checks. No fake ticket/session/attestation, Meta app attestation and the game files untouched",
+            "libmonkrotoverlay.so rebuilt (1,221,888 bytes, SHA-256 649de2d2df2f65db71b6c2fd0da2dd8b84540a11a31ab583396d770dd97fac3c); rootscan.get_last and rootscan.current hooks now put the original bytes back if the hook gets no trampoline, and rootscan.get_strong returns false without calling the real method. run.sh banner and start line now say v1.4.5 (same bytes otherwise); MonkRotMenu/README.md and monkrot_overlay/README.md describe the modblock hooks. monkrotinjector, rootbypass.js and frida_injector are the same bytes as v1.4.4. Guard lines go to /data/local/tmp/monkrot_wire.log (N of 8 hooks active)",
+            "Use with Kestrel app 2.1.7 or newer: its Uninstall button stops MonkRot, runs run.sh --clean and removes the staged files and logs. 1.4.4 and 1.4.3 stay in the catalog as older editions. Tested on a PC only (NDK build, sh -n, dash -n, bash --posix -n, zipfile.testzip, hook names and offsets checked against the 0.9.9 dump); NOT tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "MonkRotMenu/README.md",
+              "size": 6501
+            },
+            {
+              "name": "MonkRotMenu/run.sh",
+              "size": 24821
+            },
+            {
+              "name": "MonkRotMenu/libs/libmonkrotoverlay.so",
+              "size": 1221888
+            },
+            {
+              "name": "MonkRotMenu/libs/monkrotinjector",
+              "size": 453120
+            },
+            {
+              "name": "MonkRotMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "MonkRotMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "MonkRotMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.4.4",
           "date": "2026-12-26",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/monkrot-v1.4.4/mods-1.4.4.zip",
@@ -5350,9 +5394,9 @@
         "version": "2.1.7",
         "date": "2026-12-26",
         "size": 243437,
-        "sha256": "e14146bf610d0e01f86e0fb1fa08c8d975baaf9811e927f96e960db41f6bea9f",
+        "sha256": "597a9ae3ae81e533864f53d78a0fb9f7a8cd2073e04eb79d672ebe9c05694c22",
         "notes": [
-          "Uninstall button for every installed pack: open the game page, press Uninstall and confirm. Kestrel stops the game, puts the stock files back when the pack can (run.sh --restore for versions with \"restore\": true), runs the pack's run.sh --clean, removes the staged files and logs Kestrel wrote in /data/local/tmp (kestrel_rootbypass, injectors, logs) and deletes the pack files from the app. The game page then shows Not installed and Launch installs the mods again. Uninstall needs root but no license key; Cancel stops it before the pack files are deleted.",
+          "Uninstall button for every installed pack: open the game page, press Uninstall and confirm. Kestrel stops the game, puts the stock files back when the pack can (run.sh --restore for versions with \"restore\": true), runs the pack's run.sh --clean, removes the staged files and logs Kestrel wrote in /data/local/tmp (kestrel_rootbypass, injectors, logs) and deletes the pack files from the app. The confirm sheet notes that the root bypass hooks in App Safety stay in memory until App Safety restarts. The game page then shows Not installed and Launch installs the mods again. Uninstall needs root but no license key; Keep mods (Cancel) stops it before the pack files are deleted.",
           "New bridge task kind uninstall (PackTasks.uninstall, no new @JavascriptInterface method; the game package from the game object is used for am force-stop and the injector cleanup). Version 2.1.7 (versionCode 10): same package, signing key, R8 hardening and license key lock as 2.1.6. Send only this build."
         ]
       },
