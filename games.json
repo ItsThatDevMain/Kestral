@@ -1959,6 +1959,169 @@
       "cover": "games/orion-drift/cover.webp",
       "versions": [
         {
+          "version": "2.0.12",
+          "date": "2026-12-26",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/orion-v2.0.12/mods-2.0.12.zip",
+          "entry": "OrionRootMenu/run.sh",
+          "restore": true,
+          "size": 28020385,
+          "sha256": "3c202426700f7d537c5193b2467cac208b5d859bd4aa1e8f83b1eb9ee5fc22fa",
+          "notes": [
+            "Runs fully from the Kestrel app: press Install & launch (or Launch), allow root once, and the app downloads, verifies, unpacks, patches the OBB and starts Orion Drift. The user runs no commands.",
+            "v2.0.12: crash fix for v2.0.11. The v2.0.11 container A2-Android_ASTC_KestrelClient_P.utoc had TOC container id eca031f081c3de8d but its container header chunk id was still the original b8b6f9c9b6869360 (retoc takes the container id from the output file name and the header chunk inside the package is bound to the original id), so the IoStore mount failed. The container is rebuilt with the original stem: libs/paks/kestrel-client/A2-Android_ASTC_DriftrinthClient_P.pak/.ucas/.utoc (utoc 2,138 B, SHA-256 1e09bf10d1d104b803b5a0614156dee3c2bedc59ec481bc8dce407907cde5945, id b8b6f9c9b6869360, retoc verify passes; ucas 1,026,533 B and pak 7,742 B are the same bytes as v2.0.11). The mod folder, the mods.conf name kestrel-client and the menu titles stay.",
+            "v2.0.12 log check: after the signing bypass reports UNLOCK_OK, run.sh reads the game log (logcat) for up to 24 s, saves the container mount lines and the [Driftrinth] menu lines in /data/local/tmp/OrionRootMenu.run.log (section game log: mod mount and menu) and says which case it saw: menu (a [Driftrinth] line was logged: the mod menu script ran), mounted (container mounted, no [Driftrinth] line yet), nomount (the game refused the container or its pak: the result box says MODS DID NOT MOUNT - SEE LOG) or nolog (no logcat lines; no wait). The Driftrinth 4.3 assets were checked statically against game 1.0.85682 (all hard imports resolve, all /Script/A2 classes and functions used exist, stock BP_VRPawn unchanged); why v2.0.10 did not show the menu is not proven.",
+            "v2.0.12 new optional --overlay: libs/liborion_kestrel.so (1,263,104 B, SHA-256 c12671348986b4e384501f1cc101090e9af696d3c7ca27a7427a740e87846954; AArch64 Android shared object, NDK r27, from orion_pack/KestrelOverlay) draws the Kestrel ImGui menu in the headset as an OpenXR quad layer. run.sh --overlay injects it with the existing orion_injector (--signing-unlock --payload libs/liborion_kestrel.so) and waits for its hooks installed log line (INJECTION OK - OVERLAY READY or PAYLOAD LOADED - OVERLAY UNCONFIRMED). Additive: the default OBB flow, --console, --restore and --clean do not use it. Builds with the NDK, not tested on a headset.",
+            "v2.0.12 changed files vs v2.0.11: README.md, OrionRootMenu/README.md (18,307 B), OrionRootMenu/run.sh (51,701 B, SHA-256 b6a4c6f0b5b0fc584e7d8788746324b4e6b8a1cddc9abde6f26e4f6ef4ffacd4), the 3 renamed kestrel-client containers (new utoc, same ucas and pak) and the new OrionRootMenu/libs/liborion_kestrel.so; orion_obbpatch.jar, orion_injector, liborion_rt.so, rootbypass.js, frida_injector, FRIDA-COPYING.txt, mods.conf, mods.txt, cosmeticz and the optional mods are the same bytes",
+            "Dump v1.2 for editing the menu text and the color wheel: release asset kestrel-client-dump-v1.2.zip (770,395 B, SHA-256 7db1bafe6033fd45f07bb3f3d8818c57fb519ac55f690d919d146582525258d2; 43 files; also orion_pack/kestrel_client_dump in the pack workspace): same assets as v1.1; edit_strings.py now writes A2-Android_ASTC_DriftrinthClient_P.* (the original stem the container id needs), the dump pak is DriftrinthClient.pak and the README explains the container id rule. Tested on a PC only (container id check, retoc verify/unpack diff, edit tool rebuild, stub harness 9/9, stub logcat cases, sh -n, dash -n, bash --posix -n); not tested on a headset: whether the game now starts and shows the menu, and whether --overlay loads, is not proven"
+          ],
+          "files": [
+            {
+              "name": "OrionRootMenu/README.md",
+              "size": 18307
+            },
+            {
+              "name": "OrionRootMenu/libs/liborion_kestrel.so",
+              "size": 1263104
+            },
+            {
+              "name": "OrionRootMenu/libs/liborion_rt.so",
+              "size": 11816
+            },
+            {
+              "name": "OrionRootMenu/libs/orion_injector",
+              "size": 459712
+            },
+            {
+              "name": "OrionRootMenu/libs/orion_obbpatch.jar",
+              "size": 12632
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.pak",
+              "size": 1080
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.ucas",
+              "size": 3192711
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.utoc",
+              "size": 3929
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/assets.txt",
+              "size": 1260
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/mod.txt",
+              "size": 106
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.ucas",
+              "size": 84544
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.utoc",
+              "size": 426
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/assets.txt",
+              "size": 36
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/mod.txt",
+              "size": 115
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.ucas",
+              "size": 84663
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.utoc",
+              "size": 426
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/assets.txt",
+              "size": 36
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/mod.txt",
+              "size": 79
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.ucas",
+              "size": 605386
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.utoc",
+              "size": 610
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/assets.txt",
+              "size": 76
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/mod.txt",
+              "size": 69
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/A2-Android_ASTC_DriftrinthClient_P.pak",
+              "size": 7742
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/A2-Android_ASTC_DriftrinthClient_P.ucas",
+              "size": 1026533
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/A2-Android_ASTC_DriftrinthClient_P.utoc",
+              "size": 2138
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/assets.txt",
+              "size": 793
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/mod.txt",
+              "size": 126
+            },
+            {
+              "name": "OrionRootMenu/mods.conf",
+              "size": 865
+            },
+            {
+              "name": "OrionRootMenu/mods.txt",
+              "size": 2111
+            },
+            {
+              "name": "OrionRootMenu/run.sh",
+              "size": 51701
+            },
+            {
+              "name": "OrionRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "OrionRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "OrionRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "2.0.11",
           "date": "2026-12-26",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/orion-v2.0.11/mods-2.0.11.zip",
