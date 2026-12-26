@@ -4123,6 +4123,22 @@
       "cover": "games/monkrot/cover.webp",
       "versions": [
         {
+          "version": "1.4.14",
+          "date": "2026-12-26",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/monkrot-v1.4.14/mods-1.4.14.zip",
+          "size": 27045685,
+          "sha256": "bea35fec93beadb4969bbb25c3092b046693959a0b361d726d9442a3ca8e33f5",
+          "entry": "MonkRotMenu/run.sh",
+          "notes": [
+            "MonkRot root pack: run.sh + monkrotinjector + libmonkrotoverlay.so + rootbypass.js + frida_injector (com.shiftworksvr.monkrot, Kestrel Menu overlay)",
+            "v1.4.14 stealth (peer verify guard): after v1.4.13 the local detectors were hooked, but Photon.VR.Security.peerverify was not. It is the peer attest exchange: it reads the session attestation static peerverify.sessionattest; boot creates the component, Awake / Update (o648, o649, o650, o651) pick up to minpeers 3 players every broadcastevery 120 s and send a binary packet built by o652 (it reads sessionattest); the receiver (o653) calls verifyattest(peerid, attest), a signed server call; a bad or missing peer attest ends in o656(peerid, reason, hash) -> send(...), a signed peerverify.body report about that player. Other players could verify this headset and report it to the server even when every local check passed. New guard hooks (11 new, 40 total in 11 classes): peerverify.Update no-op (the running component adds no callbacks, sends no packet and runs no peer pick timer); peerverify.o653 no-op (incoming peer packets dropped, verifyattest never starts); peerverify.o656 no-op (never report a peer); peerverify.o648 / o649 / o650 / o651 / o654 / o655 no-op (callback setup, peer pick and sweep); peerverify.boot / Awake no-op too (they only matter when the payload loads before startup; the pack usually injects after RuntimeInitializeOnLoadMethod ran). The client does not send its attestation to peers, does not verify peers and never sends peer reports about other players.",
+            "moderation is the server player report / mute / room queue; its only app-block notice path (moderation.o578) stays covered by the ReplicatorNotice.Show filter and it is not a local detector. The guard still does not touch Meta app attestation (DeviceApplicationIntegrity), shiftnative.attest or the ShiftAuth login / ticket flow (in memory only, nothing written to the game folder, no fake ticket, session or attestation). The class log line now ends with peerverify=.. (11 classes) and the count line is 'guard: N of 40 hooks active'",
+            "libmonkrotoverlay.so rebuilt: 1,281,120 bytes, SHA-256 572cb2aa1ef2b6df36c0172fe4b6512914b518f6a36aa01eeb6b8ba2ea83beff; all PT_LOAD 0x4000, JNI_OnLoad at 0x5f608; menu label v1.4.14. monkrotinjector unchanged (443,648 bytes, SHA-256 fbeb2d99fbcee3f22f2e94ca721ee0ef2c7b73c14fd6eb0103d699fd26fe9edb); rootbypass.js, frida_injector and FRIDA-COPYING.txt unchanged. run.sh v1.4.14 text (27,334 bytes), MonkRotMenu/README.md 21,872 bytes and monkrot_overlay/README.md updated",
+            "Pack files (7, top folder MonkRotMenu/, 27,045,685 bytes, SHA-256 bea35fec93beadb4969bbb25c3092b046693959a0b361d726d9442a3ca8e33f5): MonkRotMenu/README.md (21,872), MonkRotMenu/run.sh (27,334), MonkRotMenu/libs/libmonkrotoverlay.so (1,281,120), MonkRotMenu/libs/monkrotinjector (443,648), MonkRotMenu/libs/rootbypass.js (491,119), MonkRotMenu/libs/frida_injector (58,604,792), MonkRotMenu/libs/FRIDA-COPYING.txt (2,416)",
+            "v1.4.14 checks on this PC: overlay NDK build exit 0, JNI_OnLoad exported, all PT_LOAD 0x4000, new guard strings in the .so (peerverify.boot .. peerverify.o656 incl. peerverify.o653, peerverify=%d, v1.4.14), every hooked method name/arg count against the 0.9.9 dump (peerverify: boot / Awake / Update / o648 / o649 / o650 / o651(float) / o653(PlayerRef, byte[]) / o654 / o655 / o656(string, string, string)), sh -n / bash -n, zipfile.testzip(), zip contents equal the working files, catalog and zip numbers from the real files. Not tested on a headset: the peerverify hooks. No auth change: in memory only, nothing written to the game folder, no fake ticket, session or attestation"
+          ]
+        },
+        {
           "version": "1.4.13",
           "date": "2026-12-26",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/monkrot-v1.4.13/mods-1.4.13.zip",
