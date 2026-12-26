@@ -4123,6 +4123,52 @@
       "cover": "games/monkrot/cover.webp",
       "versions": [
         {
+          "version": "1.4.7",
+          "date": "2026-12-26",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/monkrot-v1.4.7/mods-1.4.7.zip",
+          "entry": "MonkRotMenu/run.sh",
+          "size": 27017572,
+          "sha256": "26a69c671183b86be02dc5d9c8b8ee2aa100c1c70097b56c42fb7e5a5a057c14",
+          "notes": [
+            "MonkRot root pack: run.sh + monkrotinjector + libmonkrotoverlay.so + rootbypass.js + frida_injector (com.shiftworksvr.monkrot, Kestrel Menu overlay)",
+            "v1.4.7 fixes why v1.4.3-v1.4.6 still showed the root/blocked app screen: the payload never loaded. The shipped monkrotinjector was the path-based S1lentsMenu injector (it asked the game to __loader_dlopen the --payload path). With the Kestrel app that path is in /data/user/0/com.playgilla.gilla/files/packs/monkrot/<version>/MonkRotMenu/libs/, another app's private (0700) folder the MonkRot process cannot read, so dlopen failed and neither the menu nor the guard started; the manual /sdcard/Download/MonkRotMenu path is on the noexec shared-storage mount and outside the game's linker namespace. New injector built from monkrot_pack/src/monkrot_injector.c (same memfd source family as bunimod_src/injector/bu1q_injector.c; only the MonkRot values changed): root reads the payload file itself, creates a memfd jit-cache in the game (syscall 279), writes the payload into it and calls __loader_android_dlopen_ext with ANDROID_DLEXT_USE_LIBRARY_FD (caller libil2cpp base + 0x1000), then JNI_OnLoad; trap site is the exported il2cpp_shutdown (0x288e8d0 in 0.9.9). Static, 443,648 bytes, SHA-256 fbeb2d99fbcee3f22f2e94ca721ee0ef2c7b73c14fd6eb0103d699fd26fe9edb, 16 KB ELF aligned (all PT_LOAD p_align 0x4000, p_vaddr - p_offset 16 KB congruent), so it execs on 4 KB and 16 KB page kernels. The game never opens the payload path; nothing is written to the game folder and no file is left on disk",
+            "libmonkrotoverlay.so rebuilt (1,222,960 bytes, SHA-256 d7e2006d5b99d98c91bf1250af383a0f84d055280d8e92c1f9f211c4f62745c4): same 10 hooks in 5 classes as 1.4.5/1.4.6 (rootscan.get_strong false, rootscan.get_last / current clean result, shiftnative.signals 0, ShiftAuth.o290 false, modblock.get_found false, modblock.notice / Update / boot no-op, ReplicatorNotice.Show drops the three app-block headings), now with hook read-back: after A64HookFunction the method start is checked (B imm26 or LDR X17,#8 / BR X17 / address); a hook whose patch is not in place (or that got no trampoline for rootscan.get_last / current or ReplicatorNotice.Show) is rolled back (first 24 bytes) and logged as 'guard: <method> NOT hooked', not counted. Each class is hooked as soon as it resolves; the guard: classes line ends with the kernel page size (page 4096 or page 16384). 16 KB ELF alignment and 16 KB mprotect steps in And64InlineHook kept. No fake ticket/session/attestation, Meta app attestation and the game files untouched",
+            "Correction to the v1.4.6 note: the 16 KB alignment was not the reason the payload did not load and the quoted bionic text was wrong (real message: program alignment (4096) cannot be smaller than system page size (16384)); MonkRot's APK has one 4 KB lib (libunityopus.so), so a 16 KB headset runs the game in 16 KB backcompat mode",
+            "run.sh banner and start line now say v1.4.7 (same bytes otherwise); MonkRotMenu/README.md (7,640 bytes) and monkrot_overlay/README.md updated; rootbypass.js, frida_injector and FRIDA-COPYING.txt are the same bytes as v1.4.6. Injector log: /data/local/tmp/KestrelMenu.log; guard lines: /data/local/tmp/monkrot_wire.log",
+            "Use with Kestrel app 2.1.7 or newer. 1.4.6, 1.4.5, 1.4.4 and 1.4.3 stay in the catalog as older editions. Tested on a PC only (NDK builds, injector static + 16 KB ELF alignment/congruence, injector and overlay strings, source diff vs the bu1q injector, il2cpp_shutdown export at 0x288e8d0 checked in the 0.9.9 libil2cpp.so, sh -n, dash -n, bash --posix -n, zipfile.testzip, hook names/signatures/callers checked against the 0.9.9 dump and libil2cpp.so); NOT tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "MonkRotMenu/README.md",
+              "size": 7640
+            },
+            {
+              "name": "MonkRotMenu/run.sh",
+              "size": 24821
+            },
+            {
+              "name": "MonkRotMenu/libs/libmonkrotoverlay.so",
+              "size": 1222960
+            },
+            {
+              "name": "MonkRotMenu/libs/monkrotinjector",
+              "size": 443648
+            },
+            {
+              "name": "MonkRotMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "MonkRotMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "MonkRotMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.4.6",
           "date": "2026-12-26",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/monkrot-v1.4.6/mods-1.4.6.zip",
