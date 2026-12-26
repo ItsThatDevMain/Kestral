@@ -4123,6 +4123,22 @@
       "cover": "games/monkrot/cover.webp",
       "versions": [
         {
+          "version": "1.4.15",
+          "date": "2026-12-26",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/monkrot-v1.4.15/mods-1.4.15.zip",
+          "size": 27049629,
+          "sha256": "62bd6f4902405ea8ecc67febfa12492f9afc0e7cd08675228f62ed09e3d23679",
+          "entry": "MonkRotMenu/run.sh",
+          "notes": [
+            "MonkRot root pack: run.sh + monkrotinjector + libmonkrotoverlay.so + rootbypass.js + frida_injector + monkrot_pc.py (com.shiftworksvr.monkrot, Kestrel Menu overlay)",
+            "v1.4.15 PC switch: shut off the mods from the computer while using them live. While the game runs, the computer creates /data/local/tmp/monkrot_mods_off over adb (python monkrot_pc.py off in MonkRotMenu/, or: adb shell \"echo off > /data/local/tmp/monkrot_mods_off; chmod 644 /data/local/tmp/monkrot_mods_off\"); python monkrot_pc.py on (or adb shell \"rm -f /data/local/tmp/monkrot_mods_off\") turns the mods back on; python monkrot_pc.py status shows the switch state and if MonkRot is running (-s SERIAL for more than one headset). The script only creates or removes that one file on the headset; the pack only reads it.",
+            "How the PC switch works: the wire (Apply) checks the file at most five times a second (0.2 s). While it exists it applies the menu default state instead of the menu: stock Player values come back, ghost Fly goes off (set_ghostflying(false)), the platform cube is destroyed, Master Volume goes back to 100 % (AudioListener.volume 1.0), Loud Music is switched off (hush values restored), stick fly stops; Clear Momentum, Launch, Teleport, Move Platform Here and Unlock All Cosmetics are skipped while off and one-shot counters clicked while off never fire later. Unlock All Cosmetics already used stays on the headset: it is a one-time save in the game's own shop list (shop_fake_owned), not a live mod. Menu choices stay in memory; removing the file re-applies them on the next frame. The menu footer shows 'PC SWITCH: MODS OFF' in the danger colour instead of the active count while the file exists. Logs in /data/local/tmp/monkrot_wire.log: 'wire: PC switch OFF - all mods off, stock values put back', 'wire: PC switch ON - mods active again'. run.sh removes the switch file at launch so every run starts with mods on. The 40 guard hooks (11 classes) are unchanged and stay on while the switch is off.",
+            "libmonkrotoverlay.so rebuilt: 1,282,384 bytes, SHA-256 b68212c23569c4bc795adab0aa02fac8fb68b0cd1fe2fe3719b448eff1b2bbf5; all PT_LOAD 0x4000, JNI_OnLoad at 0x5f838; menu label v1.4.15 (footer shows PC SWITCH: MODS OFF while the switch file exists). monkrotinjector unchanged (443,648 bytes, SHA-256 fbeb2d99fbcee3f22f2e94ca721ee0ef2c7b73c14fd6eb0103d699fd26fe9edb); rootbypass.js, frida_injector and FRIDA-COPYING.txt unchanged. run.sh v1.4.15 text (27,857 bytes; removes the switch file at launch), new MonkRotMenu/monkrot_pc.py (5,135 bytes), MonkRotMenu/README.md 25,035 bytes and monkrot_overlay/README.md updated",
+            "Pack files (8, top folder MonkRotMenu/, 27,049,629 bytes, SHA-256 62bd6f4902405ea8ecc67febfa12492f9afc0e7cd08675228f62ed09e3d23679): MonkRotMenu/README.md (25,035), MonkRotMenu/run.sh (27,857), MonkRotMenu/monkrot_pc.py (5,135), MonkRotMenu/libs/libmonkrotoverlay.so (1,282,384), MonkRotMenu/libs/monkrotinjector (443,648), MonkRotMenu/libs/rootbypass.js (491,119), MonkRotMenu/libs/frida_injector (58,604,792), MonkRotMenu/libs/FRIDA-COPYING.txt (2,416)",
+            "v1.4.15 checks on this PC: overlay NDK build exit 0 (no new warnings), JNI_OnLoad exported, all PT_LOAD 0x4000, new strings in the .so (v1.4.15, PC SWITCH: MODS OFF, wire: PC switch check failed (errno %d) on %s, wire: PC switch OFF - all mods off, stock values put back, wire: PC switch ON - mods active again, /data/local/tmp/monkrot_mods_off), sh -n / bash -n / bash --posix -n, monkrot_pc.py syntax check and a mocked-adb run (status / off / status / on / status, not-running note), zipfile.testzip(), zip contents equal the working files. Not tested on a headset: the switch file check, the stock restore and the footer marker; logs /data/local/tmp/monkrot_wire.log, /data/local/tmp/monkrot_overlay.log, /data/local/tmp/MonkRotMenu.run.log"
+          ]
+        },
+        {
           "version": "1.4.14",
           "date": "2026-12-26",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/monkrot-v1.4.14/mods-1.4.14.zip",
