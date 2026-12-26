@@ -1959,6 +1959,164 @@
       "cover": "games/orion-drift/cover.webp",
       "versions": [
         {
+          "version": "2.0.10",
+          "date": "2026-12-26",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/orion-v2.0.10/mods-2.0.10.zip",
+          "entry": "OrionRootMenu/run.sh",
+          "restore": true,
+          "size": 26133823,
+          "sha256": "46063d52bdc9894d1b15e241afdef43fd0eaf92fbeb47ab0d63439c964ec2a15",
+          "notes": [
+            "Runs fully from the Kestrel app: press Install & launch (or Launch), allow root once, and the app downloads, verifies, unpacks, patches the OBB and starts Orion Drift. The user runs no commands.",
+            "v2.0.10: follow-up to the audit of v2.0.9 (safer failure paths). Changed: libs/orion_obbpatch.jar, run.sh and README.md; libs/orion_injector, liborion_rt.so, rootbypass.js, frida_injector, FRIDA-COPYING.txt, mods.conf, mods.txt and all mod containers are the same bytes as v2.0.9",
+            "The game version is checked before the OBB is touched: if the installed versionCode is not 101077954, run.sh stops with GAME VERSION NOT SUPPORTED before it patches the OBB and before it starts the game (the OBB is not changed and no sidecar is written). A failed or skipped signing bypass puts the stock OBB back: run.sh stops the game, writes the saved stock tail back (OBB byte for byte stock again) and prints SIGNING BYPASS FAILED - SEE LOG; if libs/orion_injector is missing, the game is not started at all. A later launch from the Quest library then starts the stock game, not a patched OBB without the bypass. SIGNING BYPASS ARMED - LAUNCH NOW after an automatic launch now says the bypass is still waiting while the game starts",
+            "orion_obbpatch.jar: the A2/Content/pad.bin collision check now compares lower-case names (the old check never triggered), and a short ORIONOB2 restore file gives 'error: bad restore data' instead of a Java exception; unused code removed. Same-size OBB patch and signing bypass as v2.0.9: the OBB keeps the stock size 2,782,964,180 bytes, the sign check (RegisterSigningKeyCallback) is turned off before the game mounts the mods, --restore puts the stock OBB back (old sidecars included)",
+            "Root-only: default mods driftrinth-client + cosmeticz; optional every-ending, no-speedcap, reward-shower; --restore. Orion Drift bans all mods; no pack can promise to be undetected. Tested on a PC only (stub harness 9/9, patcher tests on a copy of the real stock OBB and on a small synthetic OBB, sh -n, dash -n, bash --posix -n, NDK build). Not yet tested on a headset: whether the signing bypass lands before the first pak mount is not proven"
+          ],
+          "files": [
+            {
+              "name": "OrionRootMenu/README.md",
+              "size": 11970
+            },
+            {
+              "name": "OrionRootMenu/libs/liborion_rt.so",
+              "size": 11816
+            },
+            {
+              "name": "OrionRootMenu/libs/orion_injector",
+              "size": 459712
+            },
+            {
+              "name": "OrionRootMenu/libs/orion_obbpatch.jar",
+              "size": 12632
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.pak",
+              "size": 1080
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.ucas",
+              "size": 3192711
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.utoc",
+              "size": 3929
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/assets.txt",
+              "size": 1260
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/mod.txt",
+              "size": 106
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.ucas",
+              "size": 84544
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.utoc",
+              "size": 426
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/assets.txt",
+              "size": 36
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/mod.txt",
+              "size": 115
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.ucas",
+              "size": 84663
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.utoc",
+              "size": 426
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/assets.txt",
+              "size": 36
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/mod.txt",
+              "size": 79
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.ucas",
+              "size": 605386
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.utoc",
+              "size": 610
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/assets.txt",
+              "size": 76
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/mod.txt",
+              "size": 69
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/driftrinth-client/A2-Android_ASTC_DriftrinthClient_P.pak",
+              "size": 7742
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/driftrinth-client/A2-Android_ASTC_DriftrinthClient_P.ucas",
+              "size": 1967624
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/driftrinth-client/A2-Android_ASTC_DriftrinthClient_P.utoc",
+              "size": 2138
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/driftrinth-client/assets.txt",
+              "size": 793
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/driftrinth-client/mod.txt",
+              "size": 108
+            },
+            {
+              "name": "OrionRootMenu/mods.conf",
+              "size": 870
+            },
+            {
+              "name": "OrionRootMenu/mods.txt",
+              "size": 2111
+            },
+            {
+              "name": "OrionRootMenu/run.sh",
+              "size": 44088
+            },
+            {
+              "name": "OrionRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "OrionRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "OrionRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "2.0.9",
           "date": "2026-12-26",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/orion-v2.0.9/mods-2.0.9.zip",
@@ -1969,7 +2127,7 @@
           "notes": [
             "Runs fully from the Kestrel app: press Install & launch (or Launch), allow root once, and the app downloads, verifies, unpacks, patches the OBB and starts Orion Drift. The user runs no commands.",
             "v2.0.9: fixes the endless loading screen of v2.0.8. Changed: libs/orion_obbpatch.jar, libs/orion_injector, run.sh and README.md; liborion_rt.so, rootbypass.js, frida_injector, FRIDA-COPYING.txt, mods.conf, mods.txt and all mod containers are the same bytes as v2.0.8",
-            "Cause 1 (OBB size check): the game requires the OBB to have exactly the stock size (2,782,964,180 bytes). v2.0.8 added the mod containers at the end and made the OBB 2,785,549,151 bytes, so the game opened its downloader screen instead of loading. The patcher now keeps the exact stock size: the mod containers replace optional content at the end of the OBB (first the spectator web UI only; more camera documentation and replays only when the mods need the space), a zero pad entry (A2/Content/pad.bin) fills the rest, and the central directory and EOCD stay at the old positions. All base paks, .ucas, .utoc and .sig files are byte for byte the same. With the default two mods 22 spectator UI entries are dropped; v2.0.8 dropped 94 entries (replays, cameras and spectator UI). Restore now saves the stock tail of the OBB (about 2.9 MB for the default two mods): --restore writes it back and truncates to the stock size; sidecars from v2.0.8 and older are still restored",
+            "Cause 1 (OBB size check): the game requires the OBB to have exactly the stock size (2,782,964,180 bytes). v2.0.8 added the mod containers at the end and made the OBB 2,785,549,151 bytes, so the game opened its downloader screen instead of loading. The patcher now keeps the exact stock size: the mod containers replace optional content at the end of the OBB (first the spectator web UI only; more camera documentation and replays only when the mods need the space), a zero pad entry (A2/Content/pad.bin) fills the rest, and the central directory and EOCD stay at the old positions. All base paks, .ucas, .utoc and .sig files are byte for byte the same. With the default two mods 22 spectator UI entries are dropped. v2.0.8 dropped no entries: it added the containers at the end of the OBB, which the game's size check refused. Restore now saves the stock tail of the OBB (about 2.9 MB for the default two mods): --restore writes it back and truncates to the stock size; sidecars from v2.0.8 and older are still restored",
             "Cause 2 (pak signature check): the game registers an embedded signing key at start, and the pak signature check (AxPakIntegrity) then aborts the mount of the unsigned mod containers. v2.0.9 arms a signing bypass before the launch: orion_injector --signing-unlock waits for Orion Drift, patches RegisterSigningKeyCallback to ret in libUnreal.so and clears the signing key delegate, then prints [+] UNLOCK_OK. It is built for Orion Drift 1.0.85682 (versionCode 101077954) only; on another version the bypass is skipped and the pack shows GAME VERSION NOT SUPPORTED. Result boxes: OBB READY - MODS APPLIED, SIGNING BYPASS ARMED - LAUNCH NOW, SIGNING BYPASS FAILED - SEE LOG, GAME VERSION NOT SUPPORTED",
             "Root-only: default mods driftrinth-client + cosmeticz; optional every-ending, no-speedcap, reward-shower; --restore. Orion Drift bans all mods; no pack can promise to be undetected. Tested on a PC only (ObbPatch on a copy of the real stock OBB: apply, restore to the stock SHA-256, restore of a legacy sidecar, oversized mods refused; injector built with NDK 27 with no warnings; sh -n, dash -n, bash --posix -n; stub harness 8/8). Not yet tested on a headset: whether the signing bypass lands before the first pak mount is not proven"
           ],
