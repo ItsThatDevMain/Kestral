@@ -4123,6 +4123,22 @@
       "cover": "games/monkrot/cover.webp",
       "versions": [
         {
+          "version": "1.4.13",
+          "date": "2026-12-26",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/monkrot-v1.4.13/mods-1.4.13.zip",
+          "size": 27044920,
+          "sha256": "a51a25bdb98de9aaac2aabb7347466edb1830954e3cad6bef68cc17c3a6d8454",
+          "entry": "MonkRotMenu/run.sh",
+          "notes": [
+            "MonkRot root pack: run.sh + monkrotinjector + libmonkrotoverlay.so + rootbypass.js + frida_injector (com.shiftworksvr.monkrot, Kestrel Menu overlay)",
+            "v1.4.13 stealth (detection fix): the guard now also covers the detector classes that were not hooked. New hooks: rootscan.scan(from) (real scan runs, then the result is cleaned), rootscan.ensure() (same), rootscan.kick() (no-op), shiftnative.singularityproc() -> false, shiftnative.get_hasreport() -> false, shiftnative.report(...) -> null (the native report builder in libshiftrot; nativereport.make then uses its managed path, which is clean with these hooks); the assembly / mod-file watcher scriptguard (boot, Awake, Update, o737 -> no-op), the Singularity package check singudetect (boot, Awake, Update -> no-op), the report builder nativereport (prepare, serversaid -> no-op; ShiftAuth calls serversaid when a heartbeat reply asks for a report) and the maps / device scanner headsetscan (start, look -> no-op, strange -> false). A report that is still built comes only from the cleaned checks (rootscan, shiftnative, headsetscan) and shows nothing. The classes log line lists 10 classes (rootscan shiftnative ShiftAuth modblock notice scriptguard singudetect nativereport headsetscan bodywatch) and the count line is 'guard: N of 29 hooks active'",
+            "v1.4.13 heartbeat clamp: MonkRot.bodywatch.take(out bodynumbers) tracks place, velocity, fastest, moved, reach and height (metres / m/s) and ShiftAuth.o274 calls it for every heartbeat; ShiftAuth.o275 writes the values into beatbody / roombeat as x100 cm ints (px py pz vx vy vz top moved reach high), and ShiftAuth.judgebeat turns the server reply into beatverdict (gonesoft, gonehard, banned, revoked, kicked). bodywatch.take calls the real method and then clamps the struct: place steps toward the real place at most 6 m/s, the velocity vector and fastest are capped at 6 m/s, moved <= 6 m/s x seconds since the last take, reach <= 1 m, height <= 10 m (NaN -> 0 / -1, height keeps the stock -1 no-floor value). The server sees normal-player numbers while Fly, Joystick Fly, Teleport, Launch, speed and arm-reach mods are on",
+            "libmonkrotoverlay.so rebuilt: 1,280,192 bytes, SHA-256 721346c4925725469c935f837637c7f0ebba92a2aab2903635ffaec13571f3d4; all PT_LOAD 0x4000, JNI_OnLoad at 0x5f518; menu label v1.4.13. monkrotinjector unchanged (443,648 bytes, SHA-256 fbeb2d99fbcee3f22f2e94ca721ee0ef2c7b73c14fd6eb0103d699fd26fe9edb); rootbypass.js, frida_injector and FRIDA-COPYING.txt unchanged. run.sh v1.4.13 text (27,334 bytes), MonkRotMenu/README.md 20,815 bytes and monkrot_overlay/README.md updated",
+            "Pack files (7, top folder MonkRotMenu/, 27,044,920 bytes, SHA-256 a51a25bdb98de9aaac2aabb7347466edb1830954e3cad6bef68cc17c3a6d8454): MonkRotMenu/README.md (20,815), MonkRotMenu/run.sh (27,334), MonkRotMenu/libs/libmonkrotoverlay.so (1,280,192), MonkRotMenu/libs/monkrotinjector (443,648), MonkRotMenu/libs/rootbypass.js (491,119), MonkRotMenu/libs/frida_injector (58,604,792), MonkRotMenu/libs/FRIDA-COPYING.txt (2,416)",
+            "v1.4.13 checks on this PC: overlay NDK build exit 0, JNI_OnLoad exported, all PT_LOAD 0x4000, new guard strings in the .so (10-class log format, scriptguard.Update, singudetect.Update, nativereport.serversaid, headsetscan.strange, bodywatch.take, v1.4.13), every hooked method name/arg count against the 0.9.9 dump, bodywatch.take copies its 0x28+ byte struct to the out pointer and ShiftAuth.o275 reads the same layout, nativereport.serversaid is called from ShiftAuth at 0x2A18FC4, sh -n / bash -n, zipfile.testzip(), zip contents equal the working files, catalog and zip numbers from the real files. Not tested on a headset: the new stealth hooks and the heartbeat clamp. No auth change: in memory only, nothing written to the game folder, no fake ticket, session or attestation"
+          ]
+        },
+        {
           "version": "1.4.12",
           "date": "2026-12-26",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/monkrot-v1.4.12/mods-1.4.12.zip",
