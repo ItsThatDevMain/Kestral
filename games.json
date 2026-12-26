@@ -4123,6 +4123,50 @@
       "cover": "games/monkrot/cover.webp",
       "versions": [
         {
+          "version": "1.4.6",
+          "date": "2026-12-26",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/monkrot-v1.4.6/mods-1.4.6.zip",
+          "entry": "MonkRotMenu/run.sh",
+          "size": 27015860,
+          "sha256": "9f789546de147028db12dcb9021b10b755f6971b85dc213478c4661f60008f4d",
+          "notes": [
+            "MonkRot root pack: run.sh + monkrotinjector + libmonkrotoverlay.so + rootbypass.js + frida_injector (com.shiftworksvr.monkrot, Kestrel Menu overlay)",
+            "v1.4.6: fixes why the root/blocked app screen (A ROOT APP IS ON THIS HEADSET / A FAKE MONKROT APP IS ON THIS HEADSET / AN APP ON THIS HEADSET IS BLOCKED) still showed with 1.4.5: the overlay was linked with 4 KB ELF page alignment but Quest / Android 15+ kernels use 16 KB pages, so the linker rejected the payload and neither the menu nor the guard started. build.sh now links with -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 (all PT_LOAD segments 0x4000 aligned), and the vendored And64InlineHook now uses 16 KB mprotect steps and a 16 KB aligned trampoline pool instead of a hard-coded 4 KB page size. Guard hardening, in memory only: new modblock.boot -> no-op and a ReplicatorNotice.Show filter that drops the three app-block headings from any caller (other notices still show); classes are resolved in Assembly-CSharp.dll first and then in every loaded assembly. Together with the v1.4.4/1.4.5 hooks (rootscan.get_strong false, rootscan.get_last / current clean result, shiftnative.signals 0, ShiftAuth.o290 false, modblock.get_found false, modblock.notice / Update no-op, now 10 hooks in 5 classes) the game sees a clean device and loads normally. No fake ticket/session/attestation, Meta app attestation and the game files untouched",
+            "libmonkrotoverlay.so rebuilt (1,222,944 bytes, SHA-256 511c10d40a29d9848d8ca828ee9e31e64e022c2609a4b54636d850ced5963961); run.sh banner and start line now say v1.4.6 (same bytes otherwise); MonkRotMenu/README.md (7,033 bytes) and monkrot_overlay/README.md updated. monkrotinjector, rootbypass.js and frida_injector are the same bytes as v1.4.5. Guard lines go to /data/local/tmp/monkrot_wire.log (N of 10 hooks active)",
+            "Use with Kestrel app 2.1.7 or newer. 1.4.5, 1.4.4 and 1.4.3 stay in the catalog as older editions. Tested on a PC only (NDK build, 16 KB ELF alignment checked with llvm-readelf, mprotect page mask checked in the disassembly, sh -n, dash -n, bash --posix -n, zipfile.testzip, hook names/signatures/callers checked against the 0.9.9 dump and libil2cpp.so); NOT tested on a headset"
+          ],
+          "files": [
+            {
+              "name": "MonkRotMenu/README.md",
+              "size": 7033
+            },
+            {
+              "name": "MonkRotMenu/run.sh",
+              "size": 24821
+            },
+            {
+              "name": "MonkRotMenu/libs/libmonkrotoverlay.so",
+              "size": 1222944
+            },
+            {
+              "name": "MonkRotMenu/libs/monkrotinjector",
+              "size": 453120
+            },
+            {
+              "name": "MonkRotMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "MonkRotMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "MonkRotMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.4.5",
           "date": "2026-12-26",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/monkrot-v1.4.5/mods-1.4.5.zip",
