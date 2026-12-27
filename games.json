@@ -4500,6 +4500,49 @@
       "cover": "games/ug/cover.webp",
       "versions": [
         {
+          "version": "1.2.1",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.1/mods-1.2.1.zip",
+          "entry": "KestrelUGRootMenu/run.sh",
+          "size": 26308800,
+          "sha256": "892b9af6b0878b0e6eba22bacdc9f7ac65ca6dcf509e9f72c7c55e58af125af2",
+          "notes": [
+            "UG root pack: run.sh + kestrel_injector + libkestrel.so + rootbypass.js + frida_injector + FRIDA-COPYING.txt (com.ContinuumXR.UG, Kestrel Menu)",
+            "v1.2.1: Diagnostics Shield hardening. The shield is now applied by ug_early_tick() at the top of the main-thread tick before any UI init (retried every 0.5 s), so it does not depend on the menu panel, font or rig. Failed patches are logged. Same default-on Stealthy row Diagnostics Shield: no-ops SessionDiagnosticsMonitor.Activate and Handle and all nine PlatformDiagnosticsSampler probes, so no diag_flags, diag_* Mixpanel super properties or Session Diagnostics events are sent. v1.2.0 applied the shield only after the menu was ready.",
+            "33 rows in 7 tabs plus Settings: Movement (10), Silent (4), Stealthy (5), Untraceable (3), Visuals (2), Extras (1), Spawn (8). 1.2.0 and 1.1.0 stay listed; 1.0.0 stays in removed. 7 files, top folder KestrelUGRootMenu/; libkestrel.so 893,136 bytes (SHA-256 4fc0b42b32cb3d3440a03364efa32db8f178d1088fefeb1f3eb9c5c2c70d2a8f); kestrel_injector unchanged."
+          ],
+          "files": [
+            {
+              "name": "KestrelUGRootMenu/README.md",
+              "size": 26319
+            },
+            {
+              "name": "KestrelUGRootMenu/run.sh",
+              "size": 26623
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/libkestrel.so",
+              "size": 893136
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/kestrel_injector",
+              "size": 2251832
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.2.0",
           "date": "2026-12-27",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.0/mods-1.2.0.zip",
