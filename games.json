@@ -5261,6 +5261,51 @@
       "cover": "games/ug/cover.webp",
       "versions": [
         {
+          "version": "1.2.5",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.5/mods-1.2.5.zip",
+          "entry": "KestrelUGRootMenu/run.sh",
+          "size": 27678421,
+          "sha256": "0e7ab73e98f3190c0cc542c0f5492a3819fa18f4a5b7a525f372ad7134082e05",
+          "notes": [
+            "v1.2.5: payload and launcher fix after the second headset run (replaces v1.2.4 of the same day). The v1.2.4 injector worked: /data/local/tmp/KestrelUGRootMenu.log shows trap site, payload mapped from memfd, payload loaded from memory and INJECT_OK pid=... for four runs (pids 14264, 25734, 24439, 25141), but UG crashed about 5 s after each injection. The crash backtrace (logcat -b crash) has /memfd:jit-cache frames 0x4888c (make_sprite_from_tex -> invoke_m) and 0x4845c (il2cpp_runtime_invoke), then UnityEngine.Sprite.Create -> CreateSpriteWithoutTextureScripting -> libunity.so 0x6c9b04 (ldr w8, [x3, #8], fault address like 0xbbee0043b40008).",
+            "Cause: in the UG 6000.1.17f1 UnityEngine.Sprite method table the internal Create(Rect, Vector2, float, Texture2D) (0x881F324) comes before the public Create(Texture2D, Rect, Vector2, float) (0x881F898), so il2cpp_class_get_method_from_name(k_sprite, 'Create', 4) returned the internal overload and the payload passed the arguments in the wrong positions. menu.cpp now resolves the public Create by parameter types with find_overload(..., 'UnityEngine.Texture2D', 'UnityEngine.Rect', 'UnityEngine.Vector2', 'System.Single') for the 4-arg and 6-arg overloads. A scan of the other menu.cpp lookups against the UG dump found no other same-name/same-count pair that picks the wrong method.",
+            "Launcher fix: the 16:03 run log shows vrshell launch accepted at 16:03:17, the game up at about 16:03:19 and crashed at 16:03:23, but run.sh did not see it and tried VR activity start at 16:05:19 (a second game process that got no injection). game_pid()/rb_pid() read /proc/<pid>/cmdline with a tr/head pipeline per process in the fallback path: 7.65 s per call on the headset (0.03 s with the shell read builtin now used). launch_game() also stops trying launch methods once the injector has ended.",
+            "libs/libkestrel.so 893,160 bytes, SHA-256 e9c0021cff22ddcd5a89bc337c07c8118d6a073a91bf26b413203343aeb0bbcf; libs/kestrel_injector is the same bytes as v1.2.4 (2,251,896 bytes, SHA-256 bde18a583fc5f3b2ef9eddb53303659f4da1e45a3ea5576767534f569bc6fbf8); run.sh (starting line v1.2.4 -> v1.2.5) and README.md changed; frida_injector, rootbypass.js and FRIDA-COPYING.txt are unchanged.",
+            "Checked on a PC: NDK build exit 0; the new find_overload lookups checked against the UG dump.cs Sprite method list (public 0x881F898, not internal 0x881F324); bash -n / sh -n pass; ug_dump/tools/check_mod_targets.py 119/119 engine checks, 41/41 alias rows and 3/3 Sprite.Create lookup checks (new); the new game_pid scan was timed on the headset (0.03 s, 695 processes, no match); zipfile.testzip() passes. Not yet tested on a headset after this fix."
+          ],
+          "files": [
+            {
+              "name": "KestrelUGRootMenu/README.md",
+              "size": 34594
+            },
+            {
+              "name": "KestrelUGRootMenu/run.sh",
+              "size": 29320
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/libkestrel.so",
+              "size": 893160
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.2.4",
           "date": "2026-12-27",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.4/mods-1.2.4.zip",
