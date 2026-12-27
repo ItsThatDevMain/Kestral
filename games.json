@@ -5628,43 +5628,7 @@
       "package": "com.deez.eclipsedterrorv1",
       "description": "Play Eclipsed Terror, a VR horror game.",
       "cover": "games/eclipsed-terror/cover.webp",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "date": "2026-12-26",
-          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/eclipsed-terror-v1.0.0/mods-1.0.0.zip",
-          "entry": "KestrelEclipsedRootMenu/run.sh",
-          "size": 1383488,
-          "sha256": "e51f419f09b8b8c5860868d1cde357c2480ff41500b7ee56cf64f309e25c21e6",
-          "notes": [
-            "Eclipsed Terror root pack: run.sh + kestrel_injector + libkestrel.so (com.deez.eclipsedterrorv1, Kestrel Menu) - no Frida, no App Safety changes (same load path as Animal Rivals v1.0.2)",
-            "v1.0.0: first Eclipsed Terror pack. 60 rows in 10 tabs + Settings: Movement (Speed Boost, Super Jump, Long Arms, Fly [B], Fly Speed, Platforms [G], No Clip [RT], Low Gravity, Monke Scaler, TP to Aim, Save Position, Teleport to Saved), Visuals (Player / Monster / Interactable ESP via the game ThroughWallOutline, Fullbright, No Light Flicker, Flashlight Boost, FOV, Freeze Day/Night), Players (Hide Own Body, Mic Mute, Kestrel Name, Random Name), Monsters (Freeze, Slow, No Jumpscares & Teleports, Crash Guard, Disable Sentry Guns, Disable Black Holes, God Mode, Enrage All Monsters, Force Chase All), Host (Force Host, Host Lock, Kick All Others), World (Toggle Doors & Gates, Call Elevator, Round: Start / End / Coin Reward +1000, Trigger Random Event), Economy (Grant Coins, Unlock All Cosmetics, Unlock IAP, Enable Special Items, Kestrel Ember Color, Ban Bypass), Stealth (Fake Auth (Clean Client), Safe Limits), Sound (Sound Board On (Voice), 6 clips, Stop Sound), Extras (FPS Boost (Shadows Off), Super Fling)",
-            "Fake Auth (Clean Client): in-memory ARM64 patches replace the local detection/report calls with clean answers - PlayFabAuthenticator checks and reports, Canvasthing folder/canvas checks and AntiCheatLoop, AntiCheatPhotonReporter checks / Photon event 200 report / ForceQuit / PeriodicChecks, PhotonVRManager check / callplayfab / ValidateLocalLib / slicehash / getlibs / namechecks, AntiSpamRpc Kick / OnEvent, KinematicWatcher.Update, attestationauth claim methods. The real PlayFab / Kubian login and ticket flow still runs unchanged; no fake Kubian token and no forged PlayFab ticket. Ban Bypass (Client) separately patches PlayFablogin ban handlers",
-            "Sound board: six synthesized clips (airhorn, siren, laser, bass drop, alarm, charge up) built at runtime with AudioClip.Create + SetData and sent through the local Photon Voice Recorder (SourceType = AudioClip, RestartRecording), so other players hear them on the normal voice stream; mic source restored at clip end or Stop Sound",
-            "Server-side VFX: Enrage All Monsters sends PhotonView.RPC(RPC_TriggerRampage, RpcTarget.All, idx) to every RaycastingAI, RPC_SetBehaviorState(4, local view id) to every AdvancedAI_Final and TriggerRampage() to every RampagingPhaseone; Force Chase All sends RPC_SetChaseState(true, MonsterSpeedChase) and RPC_SetBehaviorState(4, view id); rounds, doors/gates, elevator and kick also use the game networked methods/RPCs",
-            "libkestrel.so is new (908,432 bytes, SHA-256 cd096814326e5a51a450cd43de1e7ecfb402845121005b7ee11ef549f1c83336), kestrel_injector is new (2,251,864 bytes, SHA-256 330de1fd6faea845edb05b0b152cdd8a8d8ec10a40aa81c1fe32f7e1a96523da), run.sh is new (22,250 bytes, SHA-256 75e8c8782765b22288c7ac6c1c5005554e65189765f0a080a2f8d917bf5d78ec), README.md is new (11,299 bytes)",
-            "Tested on a PC (NDK build exit 0, ELF64 AArch64 payload, strings, every class/method/field/arg count checked against the 1.0.0 dump.cs, sh -n run.sh, zipfile.testzip()); not yet tested on a headset"
-          ],
-          "files": [
-            {
-              "name": "KestrelEclipsedRootMenu/README.md",
-              "size": 11299
-            },
-            {
-              "name": "KestrelEclipsedRootMenu/run.sh",
-              "size": 22250
-            },
-            {
-              "name": "KestrelEclipsedRootMenu/libs/libkestrel.so",
-              "size": 908432
-            },
-            {
-              "name": "KestrelEclipsedRootMenu/libs/kestrel_injector",
-              "size": 2251864
-            }
-          ]
-        }
-      ]
+      "versions": []
     }
   ],
   "app": {
