@@ -5261,6 +5261,50 @@
       "cover": "games/ug/cover.webp",
       "versions": [
         {
+          "version": "1.2.7",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.7/mods-1.2.7.zip",
+          "entry": "KestrelUGRootMenu/run.sh",
+          "size": 27686513,
+          "sha256": "2c6c9f3a8d16095579aca928d1984fa37821e7cdb093d9be1e3497f58fdbbc84",
+          "notes": [
+            "v1.2.7: payload diagnostics and fixes after the report that Y on the left controller does not show the menu. As of the last headset log read (17:05:49), the last UG injection in /data/local/tmp/KestrelUGRootMenu.log was still the v1.2.5 run at 16:29 (INJECT_OK pid=15849); no v1.2.6 injection had been made. The v1.2.5 run.log (1,395 bytes) has no payload lines, so whether the menu panel was built is still unknown. v1.2.5 could print INJECTION OK - MENU IS LIVE after the early IL2CPP API ready line, which comes before the rig, font and panel build.",
+            "libs/libkestrel.so (902,544 bytes, SHA-256 1e09d658844e9e16a7ab79a145ade70ce501e84b83e502a673fba8e50e53a76f) changes: every KestrelUG line is also appended to kestrel_diag.log in the game's files dir (/storage/emulated/0/Android/data/com.ContinuumXR.UG/files/kestrel_diag.log, else /data/user/0/... or /data/data/...), so the lines written after UI ready (Y press, menu open, drawn frame) survive after run.sh ends and logcat rolls over; an input probe line right after UI ready (OVRInput.GetConnectedControllers / GetActiveController and the XR device boxes); a left-button line when X/Y/grip changes, with the OVRInput path and the XR path shown separately; menu open/close lines with the toggle source; a 'menu drawn' line with panel/camera/hand positions and distance on the first drawn frame of each open; rig-not-ready and camera-fallback lines; xr_init runs the CommonUsages static constructor before reading the usage fields (the names could be zero, which makes every XR button read false) and logs names=<0..6>; refresh_rig falls back to an active scene Camera when Camera.main is null; the first frame after opening is always rasterized (g_need_raster); the per-export [api] lines are no longer logged so the il2cpp API summary stays in the saved lines.",
+            "run.sh: copies kestrel_diag.log into KestrelUGRootMenu.run.log at the end of a run, keeps the previous run's diag at the top of the next run log and starts the file clean, drops [api] lines from the logcat snapshot, starting line v1.2.7. libs/kestrel_injector is unchanged from v1.2.4 (2,251,896 bytes, SHA-256 bde18a583fc5f3b2ef9eddb53303659f4da1e45a3ea5576767534f569bc6fbf8); frida_injector, rootbypass.js and FRIDA-COPYING.txt are unchanged.",
+            "Checked on a PC: NDK build exit 0 (-Wall -Wextra); ug_dump/tools/check_mod_targets.py 119/119 engine checks, 41/41 alias rows and 3/3 Sprite.Create lookup checks; bash -n / sh -n pass; stub harness: normal start ends with INJECTION OK - MENU IS LIVE and saves the payload lines, API-ready-only ends with PAYLOAD LOADED - MENU NOT CONFIRMED, a crash in the wait ends with GAME CLOSED - NO MENU LOADED; zipfile.testzip() passes. Not tested on a headset; the diag file and the new payload lines cannot be checked on a PC."
+          ],
+          "files": [
+            {
+              "name": "KestrelUGRootMenu/README.md",
+              "size": 43639
+            },
+            {
+              "name": "KestrelUGRootMenu/run.sh",
+              "size": 31335
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/libkestrel.so",
+              "size": 902544
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.2.6",
           "date": "2026-12-27",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.6/mods-1.2.6.zip",
