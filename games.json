@@ -9,6 +9,184 @@
       "cover": "games/gorilla-tag/cover.webp",
       "versions": [
         {
+          "version": "1.0.11",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gorilla-tag-v1.0.11/mods-1.0.11.zip",
+          "entry": "run.sh",
+          "size": 25390655,
+          "sha256": "9a4d4bf677e895c4632de18608637f908dd1be42ef20c2d1d83cf8b11162edfe",
+          "notes": [
+            "v1.0.11: start script follow-up (replaces v1.0.10 of the same day). SeralythRootMenu/run.sh: wait_for_game() now uses its own counter _wp; game_pid() overwrote _p, so the 5 s launch-wait progress line ('launching Gorilla Tag... waiting for the game process') never printed. The Frida injection runs in the background with a progress line every 10 s while it loads ('loading the menu into Gorilla Tag (still running, 10s)').",
+            "The injector, payload and libs/ are the same bytes as v1.0.10; only SeralythRootMenu/run.sh and README.md changed. Checked on a PC only (bash -n, silent-mode stub harness with delayed start: 5 s launch-wait lines, load-delay lines every 5 s, injection heartbeat lines every 10 s and INJECTION OK - MENU IS LIVE box). Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "run.sh",
+              "size": 397
+            },
+            {
+              "name": "SeralythRootMenu/LICENSE",
+              "size": 35149
+            },
+            {
+              "name": "SeralythRootMenu/README.md",
+              "size": 9083
+            },
+            {
+              "name": "SeralythRootMenu/THIRD_PARTY_NOTICES.md",
+              "size": 2316
+            },
+            {
+              "name": "SeralythRootMenu/build.sh",
+              "size": 1911
+            },
+            {
+              "name": "SeralythRootMenu/run.sh",
+              "size": 32614
+            },
+            {
+              "name": "SeralythRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "SeralythRootMenu/libs/libseralyth.js",
+              "size": 980054
+            },
+            {
+              "name": "SeralythRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "SeralythRootMenu/libs/seralyth_injector",
+              "size": 58604792
+            },
+            {
+              "name": "SeralythRootMenu/libs/seralyth_injector.sha256",
+              "size": 84
+            },
+            {
+              "name": "SeralythRootMenu/src/frida-il2cpp-bridge.js",
+              "size": 162065
+            },
+            {
+              "name": "SeralythRootMenu/src/package.json",
+              "size": 317
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth.ts",
+              "size": 228890
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth_buttons.ts",
+              "size": 145309
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth_themes.ts",
+              "size": 11416
+            },
+            {
+              "name": "SeralythRootMenu/src/tsconfig.json",
+              "size": 244
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/api.ts",
+              "size": 8118
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/experimental_misc.ts",
+              "size": 28930
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_a.ts",
+              "size": 21084
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_b.ts",
+              "size": 29932
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_c.ts",
+              "size": 25669
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/master_admin.ts",
+              "size": 2185
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu2.ts",
+              "size": 29363
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu3.ts",
+              "size": 9792
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu_settings.ts",
+              "size": 28690
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/movement.ts",
+              "size": 41247
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/movement2.ts",
+              "size": 49612
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/overpowered_detected.ts",
+              "size": 3527
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/port3.ts",
+              "size": 54655
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/projectiles.ts",
+              "size": 30798
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety2.ts",
+              "size": 17631
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety3.ts",
+              "size": 9762
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety_important.ts",
+              "size": 22415
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings2.ts",
+              "size": 20378
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings3.ts",
+              "size": 18590
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings_misc.ts",
+              "size": 15042
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/sound_voice.ts",
+              "size": 6595
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals.ts",
+              "size": 52141
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals2.ts",
+              "size": 56337
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals3.ts",
+              "size": 37705
+            }
+          ]
+        },
+        {
           "version": "1.0.10",
           "date": "2026-12-27",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gorilla-tag-v1.0.10/mods-1.0.10.zip",
@@ -1685,6 +1863,48 @@
       "cover": "games/gilla/cover.webp",
       "versions": [
         {
+          "version": "1.0.16",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.16/mods-1.0.16.zip",
+          "entry": "GillaRootMenu/run.sh",
+          "size": 25168243,
+          "sha256": "4d7d5d59c87c99b54ce29ef39a73746c5d767424c61e7fa110d6996f32582a18",
+          "notes": [
+            "v1.0.16: start script follow-up (replaces v1.0.15 of the same day). wait_for_game() now uses its own counter _wp; game_pid() overwrote _p, so the 5 s launch-wait progress line never printed. Also: 'checking root hiding for Gilla...' prints before root_bypass; the menu-wait crash check is two-strike; the duplicate TIMEOUT+30 loop branch is removed (the existing watchdog stops the injector). The multi-profile launch is unchanged. libs/ are the same bytes as v1.0.15; only run.sh and README.md changed.",
+            "Checked on a PC only (bash -n, sh -n, silent-mode stub harness: start success, slow start prints the 20 s line, crash during start and crash during the menu wait exit 1 with GAME CLOSED - NO MENU LOADED). Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "GillaRootMenu/README.md",
+              "size": 7149
+            },
+            {
+              "name": "GillaRootMenu/run.sh",
+              "size": 29075
+            },
+            {
+              "name": "GillaRootMenu/libs/gilla_injector",
+              "size": 455872
+            },
+            {
+              "name": "GillaRootMenu/libs/libgilla_rt.so",
+              "size": 63792
+            },
+            {
+              "name": "GillaRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "GillaRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "GillaRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.0.15",
           "date": "2026-12-27",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.15/mods-1.0.15.zip",
@@ -2180,6 +2400,165 @@
       "description": "Another Axiom's robot sports game in space.",
       "cover": "games/orion-drift/cover.webp",
       "versions": [
+        {
+          "version": "2.0.15",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/orion-v2.0.15/mods-2.0.15.zip",
+          "entry": "OrionRootMenu/run.sh",
+          "restore": true,
+          "size": 26657141,
+          "sha256": "2e55a604caacc2188a1c6cda8d3820a25b2e840036f33c83c07642a8f5d04ad7",
+          "notes": [
+            "v2.0.15: start script follow-up (replaces v2.0.14 of the same day). wait_for_game() now uses its own counter _wp; game_pid() overwrote _p, so the 5 s launch-wait progress line never printed. The OBB patcher now runs in the background with 'applying the OBB mods (still running, Ns)' every 10 s; 'checking root hiding for Orion Drift...' prints before each root_bypass call (OBB, console and overlay flows). libs/, mods.conf, mods.txt and the OBB patcher are the same bytes as v2.0.14; only run.sh and README.md changed.",
+            "Checked on a PC only (bash -n, sh -n, silent-mode stub harness overlay flow with a delayed game start: 5 s launch-wait line and INJECTION OK - OVERLAY READY box). The default OBB flow was not run end-to-end in the harness (no OBB or patcher on this PC); its progress lines were checked statically. Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "OrionRootMenu/README.md",
+              "size": 22501
+            },
+            {
+              "name": "OrionRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "OrionRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "OrionRootMenu/libs/liborion_kestrel.so",
+              "size": 1263104
+            },
+            {
+              "name": "OrionRootMenu/libs/liborion_rt.so",
+              "size": 11816
+            },
+            {
+              "name": "OrionRootMenu/libs/orion_injector",
+              "size": 459712
+            },
+            {
+              "name": "OrionRootMenu/libs/orion_obbpatch.jar",
+              "size": 12632
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.pak",
+              "size": 1080
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.ucas",
+              "size": 3192711
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.utoc",
+              "size": 3929
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/assets.txt",
+              "size": 1260
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/mod.txt",
+              "size": 106
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.ucas",
+              "size": 84544
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.utoc",
+              "size": 426
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/assets.txt",
+              "size": 36
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/mod.txt",
+              "size": 115
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.ucas",
+              "size": 84663
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.utoc",
+              "size": 426
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/assets.txt",
+              "size": 36
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/mod.txt",
+              "size": 79
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.ucas",
+              "size": 605386
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.utoc",
+              "size": 610
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/assets.txt",
+              "size": 76
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/mod.txt",
+              "size": 69
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/A2-Android_ASTC_DriftrinthClient_P.pak",
+              "size": 7742
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/A2-Android_ASTC_DriftrinthClient_P.ucas",
+              "size": 1026533
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/A2-Android_ASTC_DriftrinthClient_P.utoc",
+              "size": 2138
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/assets.txt",
+              "size": 793
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/mod.txt",
+              "size": 126
+            },
+            {
+              "name": "OrionRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "OrionRootMenu/mods.conf",
+              "size": 865
+            },
+            {
+              "name": "OrionRootMenu/mods.txt",
+              "size": 2111
+            },
+            {
+              "name": "OrionRootMenu/run.sh",
+              "size": 54449
+            }
+          ]
+        },
         {
           "version": "2.0.14",
           "date": "2026-12-27",
@@ -4882,6 +5261,49 @@
       "cover": "games/ug/cover.webp",
       "versions": [
         {
+          "version": "1.2.3",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.3/mods-1.2.3.zip",
+          "entry": "KestrelUGRootMenu/run.sh",
+          "size": 26310107,
+          "sha256": "daa92de0708e67a3562f3d2671cf900b2c0de849ed5a9d90552021ba51b13bf8",
+          "notes": [
+            "v1.2.3: start script follow-up (replaces v1.2.2 of the same day). wait_for_game() now uses its own counter _wp; game_pid() overwrote _p, so the 5 s launch-wait progress line never printed. If a launch method is accepted but UG takes longer than 5 s to appear, 'launching UG... waiting for the game process' prints every 5 s now.",
+            "Also: 'checking root hiding for UG...' prints before root_bypass; the menu-wait crash check is two-strike (one missed game_pid() check no longer ends the run, two in a row do); libs/ are the same bytes as v1.2.2 (libkestrel.so 893,136 bytes, SHA-256 4fc0b42b32cb3d3440a03364efa32db8f178d1088fefeb1f3eb9c5c2c70d2a8f); only run.sh and README.md changed.",
+            "Checked on a PC only (bash -n, sh -n, silent-mode stub harness: start success, delayed game start prints the 5 s launch-wait line, slow start prints the 20 s line, crash during start and crash during the menu wait exit 1 with GAME CLOSED - NO MENU LOADED). Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelUGRootMenu/README.md",
+              "size": 28838
+            },
+            {
+              "name": "KestrelUGRootMenu/run.sh",
+              "size": 28717
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/libkestrel.so",
+              "size": 893136
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/kestrel_injector",
+              "size": 2251832
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.2.2",
           "date": "2026-12-27",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.2/mods-1.2.2.zip",
@@ -5065,6 +5487,48 @@
       "description": "Kestrel Menu for Animal Company",
       "cover": "games/animal-company/cover.webp",
       "versions": [
+        {
+          "version": "1.0.20",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.20/mods-1.0.20.zip",
+          "entry": "Bu1qRootMenu/run.sh",
+          "size": 92528986,
+          "sha256": "2a3d22868161b82833e82fec21ab885bb91b6096b5e74998c4d08b3f5a4c10b0",
+          "notes": [
+            "v1.0.20: start script follow-up (replaces v1.0.19 of the same day). wait_for_game() now uses its own counter _wp; game_pid() overwrote _p, so the 5 s launch-wait progress line never printed. Also: 'checking root hiding for Animal Company...' prints before root_bypass; the menu-wait crash check is two-strike; the duplicate TIMEOUT+30 loop branch is removed (the existing watchdog stops the injector). libs/ are the same bytes as v1.0.19; only run.sh and README.md changed.",
+            "Checked on a PC only (bash -n, sh -n, silent-mode stub harness: start success, slow start prints the 20 s line, crash during start and crash during the menu wait exit 1 with GAME CLOSED - NO MENU LOADED). Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "Bu1qRootMenu/README.md",
+              "size": 8267
+            },
+            {
+              "name": "Bu1qRootMenu/run.sh",
+              "size": 27183
+            },
+            {
+              "name": "Bu1qRootMenu/libs/bu1q_injector",
+              "size": 455872
+            },
+            {
+              "name": "Bu1qRootMenu/libs/libbu1q.so",
+              "size": 82210376
+            },
+            {
+              "name": "Bu1qRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "Bu1qRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "Bu1qRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
         {
           "version": "1.0.19",
           "date": "2026-12-27",
@@ -5681,6 +6145,48 @@
       "cover": "games/scary-baboon/cover.webp",
       "versions": [
         {
+          "version": "1.0.15",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/scary-baboon-v1.0.15/mods-1.0.15.zip",
+          "entry": "KestrelBaboonRootMenu/run.sh",
+          "size": 26317335,
+          "sha256": "186a8151d60b6977023ba63c10ea26ed544c07b8f3fb959564244d9fc82d2311",
+          "notes": [
+            "v1.0.15: start script follow-up (replaces v1.0.14 of the same day). wait_for_game() now uses its own counter _wp; game_pid() overwrote _p, so the 5 s launch-wait progress line never printed. Also: 'checking root hiding for Scary Baboon...' prints before root_bypass; the menu-wait crash check is two-strike. libs/ are the same bytes as v1.0.14; only run.sh and README.md changed.",
+            "Checked on a PC only (bash -n, sh -n, silent-mode stub harness: start success, slow start prints the 20 s line, crash during start and crash during the menu wait exit 1 with GAME CLOSED - NO MENU LOADED). Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelBaboonRootMenu/README.md",
+              "size": 10614
+            },
+            {
+              "name": "KestrelBaboonRootMenu/run.sh",
+              "size": 27006
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/libkestrel.so",
+              "size": 951400
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/kestrel_injector",
+              "size": 2251864
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.0.14",
           "date": "2026-12-27",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/scary-baboon-v1.0.14/mods-1.0.14.zip",
@@ -6145,6 +6651,36 @@
       "cover": "games/animal-rivals/cover.webp",
       "versions": [
         {
+          "version": "1.0.4",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-rivals-v1.0.4/mods-1.0.4.zip",
+          "entry": "KestrelRivalsRootMenu/run.sh",
+          "size": 1435087,
+          "sha256": "dbf00eec0c74d620d7dc627a0f3035ccdd2a1f77e2c60b007d1fd3f411da6ce7",
+          "notes": [
+            "v1.0.4: start script follow-up (replaces v1.0.3 of the same day). wait_for_game() now uses its own counter _wp; game_pid() overwrote _p, so the 5 s launch-wait progress line never printed. The menu-wait crash check is two-strike. libs/ are the same bytes as v1.0.3; only run.sh and README.md changed.",
+            "Checked on a PC only (bash -n, sh -n, silent-mode stub harness: start success, slow start prints the 20 s line, crash during start and crash during the menu wait exit 1 with GAME CLOSED - NO MENU LOADED). Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelRivalsRootMenu/README.md",
+              "size": 13456
+            },
+            {
+              "name": "KestrelRivalsRootMenu/run.sh",
+              "size": 24425
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/libkestrel.so",
+              "size": 1034496
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/kestrel_injector",
+              "size": 2249368
+            }
+          ]
+        },
+        {
           "version": "1.0.3",
           "date": "2026-12-27",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-rivals-v1.0.3/mods-1.0.3.zip",
@@ -6304,6 +6840,36 @@
       "description": "Play Eclipsed Terror, a VR horror game.",
       "cover": "games/eclipsed-terror/cover.webp",
       "versions": [
+        {
+          "version": "1.0.3",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/eclipsed-terror-v1.0.3/mods-1.0.3.zip",
+          "entry": "KestrelEclipsedRootMenu/run.sh",
+          "size": 1385946,
+          "sha256": "8b9cbf9cba818f306dbd84a7664a818df2071f204599e9fc2811903cf5e380cd",
+          "notes": [
+            "v1.0.3: start script follow-up (replaces v1.0.2 of the same day). wait_for_game() now uses its own counter _wp; game_pid() overwrote _p, so the 5 s launch-wait progress line never printed. The menu-wait crash check is two-strike. libs/ are the same bytes as v1.0.2; only run.sh and README.md changed.",
+            "Checked on a PC only (bash -n, sh -n, silent-mode stub harness: start success, slow start prints the 20 s line, crash during start and crash during the menu wait exit 1 with GAME CLOSED - NO MENU LOADED). Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelEclipsedRootMenu/README.md",
+              "size": 16255
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/run.sh",
+              "size": 24367
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/libkestrel.so",
+              "size": 909896
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/kestrel_injector",
+              "size": 2251864
+            }
+          ]
+        },
         {
           "version": "1.0.2",
           "date": "2026-12-27",
