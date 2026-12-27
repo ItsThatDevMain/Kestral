@@ -5261,6 +5261,49 @@
       "cover": "games/ug/cover.webp",
       "versions": [
         {
+          "version": "1.2.4",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.4/mods-1.2.4.zip",
+          "entry": "KestrelUGRootMenu/run.sh",
+          "size": 26310696,
+          "sha256": "7a73bf064c88cab5c5727e90bb527142ad38b398d71b4b84455a3b49bc1c5e9c",
+          "notes": [
+            "v1.2.4: injector fix after the first headset run (replaces v1.2.3 of the same day). The headset log /data/local/tmp/KestrelUGRootMenu.log (UG 0.1.942) shows that libs/kestrel_injector found the renamed exports (unOjwiKuFjB = il2cpp_shutdown at base+0x3e45c0c, BMimgqKFoXv, ttxezjcbAUG, EbuluqmgRXT) but then failed with 'libil2cpp.so has none of the expected exported symbols; cannot inject' (INJECT_FAILED rc=-1): elf_lookup_runtime() returned found[0] (the standard il2cpp_shutdown name) only, so a found fallback was ignored. It now returns the primary name when it exists, otherwise the first fallback that exists. JNI_OnUnload is also a fallback (last).",
+            "libs/libkestrel.so is the same bytes as v1.2.3 (893,136 bytes, SHA-256 4fc0b42b32cb3d3440a03364efa32db8f178d1088fefeb1f3eb9c5c2c70d2a8f); libs/kestrel_injector (2,251,896 bytes, SHA-256 bde18a583fc5f3b2ef9eddb53303659f4da1e45a3ea5576767534f569bc6fbf8), run.sh (starting line v1.2.4) and README.md changed.",
+            "Checked on a PC: the fixed lookup run against the UG 0.1.942 libil2cpp.so returns 0x3e45c0c (unOjwiKuFjB), where the old code returned 0; NDK build exit 0, bash -n / sh -n pass, ug_dump/tools/check_mod_targets.py 119/119 engine and 41/41 alias rows, zipfile.testzip() passes. Not yet run on a headset after this fix."
+          ],
+          "files": [
+            {
+              "name": "KestrelUGRootMenu/README.md",
+              "size": 30608
+            },
+            {
+              "name": "KestrelUGRootMenu/run.sh",
+              "size": 28717
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/libkestrel.so",
+              "size": 893136
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.2.3",
           "date": "2026-12-27",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.3/mods-1.2.3.zip",
@@ -6840,6 +6883,37 @@
       "description": "Play Eclipsed Terror, a VR horror game.",
       "cover": "games/eclipsed-terror/cover.webp",
       "versions": [
+        {
+          "version": "1.0.4",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/eclipsed-terror-v1.0.4/mods-1.0.4.zip",
+          "entry": "KestrelEclipsedRootMenu/run.sh",
+          "size": 1386496,
+          "sha256": "a7ea5d49b95d4716a78b385fca09e0db69309b02c84be835753e0fde1b29d561",
+          "notes": [
+            "v1.0.4: injector fix (replaces v1.0.3 of the same day). Eclipsed Terror's libil2cpp.so exports no standard il2cpp_* names, but the injector looked for il2cpp_shutdown and standard il2cpp_* fallbacks only, so it would always end with 'libil2cpp.so has none of the expected exported symbols; cannot inject'. It now traps on JNI_OnUnload (export 0x2629b64 in the Eclipsed Terror libil2cpp.so), with JNI_OnLoad and the standard names as fallbacks. elf_lookup_runtime() now returns the primary name when it exists, otherwise the first fallback that exists (same bug as UG v1.2.4).",
+            "libs/libkestrel.so is the same bytes as v1.0.3 (909,896 bytes, SHA-256 e807b9f475f24b1cf4b567f3ff73d63f85f2492ab05093677f396ea818495976); libs/kestrel_injector (2,251,896 bytes, SHA-256 f2d9d8d4ca3dd0cb27ccbe2a2a8920768edbb00ff64a8f11afc9544d453c402e), run.sh (starting line v1.0.4) and README.md changed.",
+            "Checked on a PC: the fixed lookup run against eclipsed_terror/apktool/lib/arm64-v8a/libil2cpp.so returns 0x2629b64 (JNI_OnUnload), where the old name list found nothing; NDK build exit 0, bash -n / sh -n pass, zipfile.testzip() passes. Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelEclipsedRootMenu/README.md",
+              "size": 17634
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/run.sh",
+              "size": 24367
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/libkestrel.so",
+              "size": 909896
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            }
+          ]
+        },
         {
           "version": "1.0.3",
           "date": "2026-12-27",
