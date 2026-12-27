@@ -9,6 +9,185 @@
       "cover": "games/gorilla-tag/cover.webp",
       "versions": [
         {
+          "version": "1.0.10",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gorilla-tag-v1.0.10/mods-1.0.10.zip",
+          "entry": "run.sh",
+          "size": 25390386,
+          "sha256": "46cf8e2c8134014564ed0ddc43b3c6a22582b9dfbf553180eed4c19fb1ec89f3",
+          "notes": [
+            "v1.0.10: start script fix for the Kestrel app. SeralythRootMenu/run.sh now prints progress lines in silent mode: launch wait, the 20 s load delay (every 5 s), the game runtime wait (every 10 s) and the injection start, so the app no longer marks the run STUCK after 60 s without output.",
+            "With AUTO_LAUNCH=1 the game process wait is 65 s unless --wait is given; --manual keeps 90 s. The injector, payload and libs/ are the same bytes as v1.0.9; only SeralythRootMenu/run.sh and README.md changed.",
+            "Checked on a PC only (bash -n, stub harness in silent mode: progress lines every 5 s in the load delay and the INJECTION OK - MENU IS LIVE box). Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "run.sh",
+              "size": 397
+            },
+            {
+              "name": "SeralythRootMenu/LICENSE",
+              "size": 35149
+            },
+            {
+              "name": "SeralythRootMenu/README.md",
+              "size": 8403
+            },
+            {
+              "name": "SeralythRootMenu/THIRD_PARTY_NOTICES.md",
+              "size": 2316
+            },
+            {
+              "name": "SeralythRootMenu/build.sh",
+              "size": 1911
+            },
+            {
+              "name": "SeralythRootMenu/run.sh",
+              "size": 32302
+            },
+            {
+              "name": "SeralythRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "SeralythRootMenu/libs/libseralyth.js",
+              "size": 980054
+            },
+            {
+              "name": "SeralythRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "SeralythRootMenu/libs/seralyth_injector",
+              "size": 58604792
+            },
+            {
+              "name": "SeralythRootMenu/libs/seralyth_injector.sha256",
+              "size": 84
+            },
+            {
+              "name": "SeralythRootMenu/src/frida-il2cpp-bridge.js",
+              "size": 162065
+            },
+            {
+              "name": "SeralythRootMenu/src/package.json",
+              "size": 317
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth.ts",
+              "size": 228890
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth_buttons.ts",
+              "size": 145309
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth_themes.ts",
+              "size": 11416
+            },
+            {
+              "name": "SeralythRootMenu/src/tsconfig.json",
+              "size": 244
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/api.ts",
+              "size": 8118
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/experimental_misc.ts",
+              "size": 28930
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_a.ts",
+              "size": 21084
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_b.ts",
+              "size": 29932
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_c.ts",
+              "size": 25669
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/master_admin.ts",
+              "size": 2185
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu2.ts",
+              "size": 29363
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu3.ts",
+              "size": 9792
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu_settings.ts",
+              "size": 28690
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/movement.ts",
+              "size": 41247
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/movement2.ts",
+              "size": 49612
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/overpowered_detected.ts",
+              "size": 3527
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/port3.ts",
+              "size": 54655
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/projectiles.ts",
+              "size": 30798
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety2.ts",
+              "size": 17631
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety3.ts",
+              "size": 9762
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety_important.ts",
+              "size": 22415
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings2.ts",
+              "size": 20378
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings3.ts",
+              "size": 18590
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings_misc.ts",
+              "size": 15042
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/sound_voice.ts",
+              "size": 6595
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals.ts",
+              "size": 52141
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals2.ts",
+              "size": 56337
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals3.ts",
+              "size": 37705
+            }
+          ]
+        },
+        {
           "version": "1.0.9",
           "date": "2026-12-25",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gorilla-tag-v1.0.9/mods-1.0.9.zip",
@@ -1506,6 +1685,49 @@
       "cover": "games/gilla/cover.webp",
       "versions": [
         {
+          "version": "1.0.15",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.15/mods-1.0.15.zip",
+          "entry": "GillaRootMenu/run.sh",
+          "size": 25168027,
+          "sha256": "86664c5e5c08c6553a829980ed1a3d743211b5900639340c7429e94911540553",
+          "notes": [
+            "v1.0.15: start script fix for the Kestrel app. run.sh now prints progress lines in silent mode (every 20 s in the game and menu waits, every 5 s in the game process wait), so the app no longer marks the run STUCK after 60 s without output.",
+            "In the app launch (AUTO_LAUNCH=1) TIMEOUT and MENU_WAIT are 65 s each; --manual keeps 240 s. If the game closes or crashes during startup or the menu wait, the injector is stopped and the script exits 1 with GAME CLOSED - NO MENU LOADED. The multi-profile launch is unchanged. libs/ are the same bytes as v1.0.14; only run.sh and README.md changed.",
+            "Checked on a PC only (bash -n, sh -n, stub harness in silent mode: start success, crash during the menu wait). Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "GillaRootMenu/README.md",
+              "size": 6500
+            },
+            {
+              "name": "GillaRootMenu/run.sh",
+              "size": 29002
+            },
+            {
+              "name": "GillaRootMenu/libs/gilla_injector",
+              "size": 455872
+            },
+            {
+              "name": "GillaRootMenu/libs/libgilla_rt.so",
+              "size": 63792
+            },
+            {
+              "name": "GillaRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "GillaRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "GillaRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.0.14",
           "date": "2026-12-25",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.14/mods-1.0.14.zip",
@@ -1959,22 +2181,22 @@
       "cover": "games/orion-drift/cover.webp",
       "versions": [
         {
-          "version": "2.0.12",
-          "date": "2026-12-26",
-          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/orion-v2.0.12/mods-2.0.12.zip",
+          "version": "2.0.14",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/orion-v2.0.14/mods-2.0.14.zip",
           "entry": "OrionRootMenu/run.sh",
           "restore": true,
-          "size": 28020385,
-          "sha256": "3c202426700f7d537c5193b2467cac208b5d859bd4aa1e8f83b1eb9ee5fc22fa",
+          "size": 26656681,
+          "sha256": "a37426807297e251a2780d651b88d1f57b38986dbff57276b4823bb4fab99398",
           "notes": [
-            "v2.0.11 plus a crash fix and a new in-headset overlay. Crash fix: the Kestrel Client container stem is reverted to A2-Android_ASTC_DriftrinthClient_P (container id b8b6f9c9b6869360). v2.0.11's KestrelClient_P stem left the TOC id and the in-package header-chunk id mismatched, so the IoStore mount failed and the game crashed on startup. The .ucas bytes are unchanged from v2.0.11 (menu titles still say Kestrel Client); the mod folder is still libs/paks/kestrel-client and mods.conf still lists kestrel-client. run.sh also adds a post-bypass game-log check (container mount + [Driftrinth] lines; box says MODS DID NOT MOUNT when the game refuses the container).",
-            "New --overlay payload: libs/liborion_kestrel.so (1,263,104 bytes, AArch64, NDK r27, exports JNI_OnLoad) draws the Kestrel menu in the headset as an OpenXR compositor quad layer. run.sh --overlay injects it with the existing orion_injector (--signing-unlock --payload, same contract as the console payload) and prints 'INJECTION OK - OVERLAY READY'. The default OBB flow, --console, --restore and --clean are byte-unchanged. Source/build: orion_pack/KestrelOverlay/.",
-            "Tested on a PC only (sh -n, dash -n, bash --posix -n, retoc verify, container-id check). NOT tested on a headset: the container mount/crash fix and the --overlay render + controller-input paths all need on-device verification (overlay is right-hand only). Manual overlay test: su -c \"sh /sdcard/Download/OrionRootMenu/run.sh --overlay\" (add --no-obb for overlay only). v2.0.11 and older stay in the catalog."
+            "v2.0.14: start script keep-alive for the whole start in the Kestrel app. run.sh now prints progress lines in silent mode while it applies the OBB mods, while it arms and waits for the signing bypass (every 8 s), while it waits for the game process (every 5 s), and while the console or overlay payload waits for its ready line; the console/overlay injector wait prints a line every 10 s. Before, only the game log check had a keep-alive.",
+            "In the app launch (AUTO_LAUNCH=1) TIMEOUT and MENU_WAIT are 65 s (manual use keeps 150 s), so a failed start ends before the app limits. libs/, mods.conf, mods.txt and the OBB patcher are the same bytes as v2.0.13; only run.sh and README.md changed.",
+            "Checked on a PC only (bash -n, sh -n, stub harness in silent mode for the overlay flow: progress lines and INJECTION OK - OVERLAY READY box). Not tested on a headset."
           ],
           "files": [
             {
               "name": "OrionRootMenu/README.md",
-              "size": 18307
+              "size": 21217
             },
             {
               "name": "OrionRootMenu/libs/FRIDA-COPYING.txt",
@@ -2114,7 +2336,7 @@
             },
             {
               "name": "OrionRootMenu/run.sh",
-              "size": 51701
+              "size": 53982
             }
           ]
         },
@@ -2279,6 +2501,166 @@
             {
               "name": "OrionRootMenu/run.sh",
               "size": 52703
+            }
+          ]
+        },
+        {
+          "version": "2.0.12",
+          "date": "2026-12-26",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/orion-v2.0.12/mods-2.0.12.zip",
+          "entry": "OrionRootMenu/run.sh",
+          "restore": true,
+          "size": 28020385,
+          "sha256": "3c202426700f7d537c5193b2467cac208b5d859bd4aa1e8f83b1eb9ee5fc22fa",
+          "notes": [
+            "v2.0.11 plus a crash fix and a new in-headset overlay. Crash fix: the Kestrel Client container stem is reverted to A2-Android_ASTC_DriftrinthClient_P (container id b8b6f9c9b6869360). v2.0.11's KestrelClient_P stem left the TOC id and the in-package header-chunk id mismatched, so the IoStore mount failed and the game crashed on startup. The .ucas bytes are unchanged from v2.0.11 (menu titles still say Kestrel Client); the mod folder is still libs/paks/kestrel-client and mods.conf still lists kestrel-client. run.sh also adds a post-bypass game-log check (container mount + [Driftrinth] lines; box says MODS DID NOT MOUNT when the game refuses the container).",
+            "New --overlay payload: libs/liborion_kestrel.so (1,263,104 bytes, AArch64, NDK r27, exports JNI_OnLoad) draws the Kestrel menu in the headset as an OpenXR compositor quad layer. run.sh --overlay injects it with the existing orion_injector (--signing-unlock --payload, same contract as the console payload) and prints 'INJECTION OK - OVERLAY READY'. The default OBB flow, --console, --restore and --clean are byte-unchanged. Source/build: orion_pack/KestrelOverlay/.",
+            "Tested on a PC only (sh -n, dash -n, bash --posix -n, retoc verify, container-id check). NOT tested on a headset: the container mount/crash fix and the --overlay render + controller-input paths all need on-device verification (overlay is right-hand only). Manual overlay test: su -c \"sh /sdcard/Download/OrionRootMenu/run.sh --overlay\" (add --no-obb for overlay only). v2.0.11 and older stay in the catalog."
+          ],
+          "files": [
+            {
+              "name": "OrionRootMenu/README.md",
+              "size": 18307
+            },
+            {
+              "name": "OrionRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "OrionRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "OrionRootMenu/libs/liborion_kestrel.so",
+              "size": 1263104
+            },
+            {
+              "name": "OrionRootMenu/libs/liborion_rt.so",
+              "size": 11816
+            },
+            {
+              "name": "OrionRootMenu/libs/orion_injector",
+              "size": 459712
+            },
+            {
+              "name": "OrionRootMenu/libs/orion_obbpatch.jar",
+              "size": 12632
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.pak",
+              "size": 1080
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.ucas",
+              "size": 3192711
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.utoc",
+              "size": 3929
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/assets.txt",
+              "size": 1260
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/mod.txt",
+              "size": 106
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.ucas",
+              "size": 84544
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.utoc",
+              "size": 426
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/assets.txt",
+              "size": 36
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/mod.txt",
+              "size": 115
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.ucas",
+              "size": 84663
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.utoc",
+              "size": 426
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/assets.txt",
+              "size": 36
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/mod.txt",
+              "size": 79
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.ucas",
+              "size": 605386
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.utoc",
+              "size": 610
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/assets.txt",
+              "size": 76
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/mod.txt",
+              "size": 69
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/A2-Android_ASTC_DriftrinthClient_P.pak",
+              "size": 7742
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/A2-Android_ASTC_DriftrinthClient_P.ucas",
+              "size": 1026533
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/A2-Android_ASTC_DriftrinthClient_P.utoc",
+              "size": 2138
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/assets.txt",
+              "size": 793
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/mod.txt",
+              "size": 126
+            },
+            {
+              "name": "OrionRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "OrionRootMenu/mods.conf",
+              "size": 865
+            },
+            {
+              "name": "OrionRootMenu/mods.txt",
+              "size": 2111
+            },
+            {
+              "name": "OrionRootMenu/run.sh",
+              "size": 51701
             }
           ]
         },
@@ -4500,6 +4882,49 @@
       "cover": "games/ug/cover.webp",
       "versions": [
         {
+          "version": "1.2.2",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.2/mods-1.2.2.zip",
+          "entry": "KestrelUGRootMenu/run.sh",
+          "size": 26309769,
+          "sha256": "369c8f2916ee6738716c28e1c27de7b7877102cab9653ca636b430f9f1030528",
+          "notes": [
+            "v1.2.2: start script fix for the Kestrel app. run.sh now prints progress lines in silent mode (every 20 s in the game and menu waits, every 5 s in the game process wait), so the app no longer marks the run STUCK after 60 s without output.",
+            "In the app launch (AUTO_LAUNCH=1) TIMEOUT and MENU_WAIT are 65 s each; --manual keeps 240 s. If the game closes or crashes during startup or the menu wait, the injector is stopped and the script exits 1 with GAME CLOSED - NO MENU LOADED. libs/ are the same bytes as v1.2.1 (libkestrel.so 893,136 bytes, SHA-256 4fc0b42b32cb3d3440a03364efa32db8f178d1088fefeb1f3eb9c5c2c70d2a8f); only run.sh and README.md changed. 33 rows in 7 tabs plus Settings unchanged.",
+            "Checked on a PC only (bash -n, sh -n, stub harness in silent mode: start success, slow start progress line at 20 s, crash during start, crash during the menu wait). Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelUGRootMenu/README.md",
+              "size": 27742
+            },
+            {
+              "name": "KestrelUGRootMenu/run.sh",
+              "size": 28490
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/libkestrel.so",
+              "size": 893136
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/kestrel_injector",
+              "size": 2251832
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.2.1",
           "date": "2026-12-27",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.1/mods-1.2.1.zip",
@@ -4640,6 +5065,49 @@
       "description": "Kestrel Menu for Animal Company",
       "cover": "games/animal-company/cover.webp",
       "versions": [
+        {
+          "version": "1.0.19",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.19/mods-1.0.19.zip",
+          "entry": "Bu1qRootMenu/run.sh",
+          "size": 92528429,
+          "sha256": "b14092278ff2f4fff6a5bdc5140e16974356796fda8f5426d15a53cf3ed59c30",
+          "notes": [
+            "v1.0.19: start script fix for the Kestrel app. run.sh now prints progress lines in silent mode (every 20 s in the game and menu waits, every 5 s in the game process wait), so the app no longer marks the run STUCK after 60 s without output.",
+            "In the app launch (AUTO_LAUNCH=1) TIMEOUT and MENU_WAIT are 65 s each; --manual keeps 240 s. If the game closes or crashes during startup or the menu wait, the injector is stopped and the script exits 1 with GAME CLOSED - NO MENU LOADED. libs/ are the same bytes as v1.0.18; only run.sh and README.md changed.",
+            "Checked on a PC only (bash -n, sh -n, stub harness in silent mode: start success, slow start progress line at 20 s, crash during start, crash during the menu wait). Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "Bu1qRootMenu/README.md",
+              "size": 6349
+            },
+            {
+              "name": "Bu1qRootMenu/run.sh",
+              "size": 27101
+            },
+            {
+              "name": "Bu1qRootMenu/libs/bu1q_injector",
+              "size": 455872
+            },
+            {
+              "name": "Bu1qRootMenu/libs/libbu1q.so",
+              "size": 82210376
+            },
+            {
+              "name": "Bu1qRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "Bu1qRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "Bu1qRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
         {
           "version": "1.0.18",
           "date": "2026-12-25",
@@ -5213,6 +5681,49 @@
       "cover": "games/scary-baboon/cover.webp",
       "versions": [
         {
+          "version": "1.0.14",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/scary-baboon-v1.0.14/mods-1.0.14.zip",
+          "entry": "KestrelBaboonRootMenu/run.sh",
+          "size": 26316823,
+          "sha256": "6ba68264ec71f317bc17058224bb7e140cc450750f68a2d18f16803445bcec9e",
+          "notes": [
+            "v1.0.14: start script fix for the Kestrel app. run.sh now prints progress lines in silent mode (every 20 s in the game and menu waits, every 5 s in the game process wait), so the app no longer marks the run STUCK after 60 s without output.",
+            "In the app launch (AUTO_LAUNCH=1) TIMEOUT and MENU_WAIT are 65 s each; --manual keeps 240 s. If the game closes or crashes during startup or the menu wait, the injector is stopped and the script exits 1 with GAME CLOSED - NO MENU LOADED. libs/ are the same bytes as v1.0.13; only run.sh and README.md changed.",
+            "Checked on a PC only (bash -n, sh -n, stub harness in silent mode: start success, slow start progress line at 20 s, crash during start, crash during the menu wait). Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelBaboonRootMenu/README.md",
+              "size": 8928
+            },
+            {
+              "name": "KestrelBaboonRootMenu/run.sh",
+              "size": 26769
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/libkestrel.so",
+              "size": 951400
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/kestrel_injector",
+              "size": 2251864
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.0.13",
           "date": "2026-12-25",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/scary-baboon-v1.0.13/mods-1.0.13.zip",
@@ -5634,6 +6145,37 @@
       "cover": "games/animal-rivals/cover.webp",
       "versions": [
         {
+          "version": "1.0.3",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-rivals-v1.0.3/mods-1.0.3.zip",
+          "entry": "KestrelRivalsRootMenu/run.sh",
+          "size": 1434784,
+          "sha256": "681d820c8fd7044f55df9d77753246a9190cce6a48b3493380dad3031a1fa129",
+          "notes": [
+            "v1.0.3: start script fix for the Kestrel app. run.sh now prints progress lines in silent mode (every 20 s in the game and menu waits, every 5 s in the game process wait), so the app no longer marks the run STUCK after 60 s without output.",
+            "In the app launch (AUTO_LAUNCH=1) TIMEOUT and MENU_WAIT are 65 s each; --manual keeps 240 s. If the game closes or crashes during startup or the menu wait, the injector is stopped and the script exits 1 with GAME CLOSED - NO MENU LOADED. libs/ are the same bytes as v1.0.2; only run.sh and README.md changed.",
+            "Checked on a PC only (bash -n, sh -n, stub harness in silent mode: start success, slow start progress line at 20 s, crash during start, crash during the menu wait). Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelRivalsRootMenu/README.md",
+              "size": 12451
+            },
+            {
+              "name": "KestrelRivalsRootMenu/run.sh",
+              "size": 24240
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/libkestrel.so",
+              "size": 1034496
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/kestrel_injector",
+              "size": 2249368
+            }
+          ]
+        },
+        {
           "version": "1.0.2",
           "date": "2026-12-26",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-rivals-v1.0.2/mods-1.0.2.zip",
@@ -5762,6 +6304,37 @@
       "description": "Play Eclipsed Terror, a VR horror game.",
       "cover": "games/eclipsed-terror/cover.webp",
       "versions": [
+        {
+          "version": "1.0.2",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/eclipsed-terror-v1.0.2/mods-1.0.2.zip",
+          "entry": "KestrelEclipsedRootMenu/run.sh",
+          "size": 1385653,
+          "sha256": "20e5eece42e73f4b1d2e4a98f3de5c38d22a9879d22da40a181c731255603bb5",
+          "notes": [
+            "v1.0.2: start script fix for the Kestrel app. run.sh now prints progress lines in silent mode (every 20 s in the game and menu waits, every 5 s in the game process wait), so the app no longer marks the run STUCK after 60 s without output.",
+            "In the app launch (AUTO_LAUNCH=1) TIMEOUT and MENU_WAIT are 65 s each; --manual keeps 240 s. If the game closes or crashes during startup or the menu wait, the injector is stopped and the script exits 1 with GAME CLOSED - NO MENU LOADED. libs/ are the same bytes as v1.0.1; only run.sh and README.md changed.",
+            "Checked on a PC only (bash -n, sh -n, stub harness in silent mode: start success, slow start progress line at 20 s, crash during start, crash during the menu wait). Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelEclipsedRootMenu/README.md",
+              "size": 15239
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/run.sh",
+              "size": 24182
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/libkestrel.so",
+              "size": 909896
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/kestrel_injector",
+              "size": 2251864
+            }
+          ]
+        },
         {
           "version": "1.0.1",
           "date": "2026-12-27",
