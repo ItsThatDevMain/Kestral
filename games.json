@@ -4498,7 +4498,54 @@
       "package": "com.ContinuumXR.UG",
       "description": "Play UG, the caveman VR game with monkeys and dinosaurs.",
       "cover": "games/ug/cover.webp",
-      "versions": []
+      "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.1.0/mods-1.1.0.zip",
+          "entry": "KestrelUGRootMenu/run.sh",
+          "size": 27670972,
+          "sha256": "2cbb6013b5905530f329a22ff257d83cd9a79f9404437929284317977a8f9428",
+          "notes": [
+            "UG root pack: run.sh + kestrel_injector + libkestrel.so + rootbypass.js + frida_injector + FRIDA-COPYING.txt (com.ContinuumXR.UG, Kestrel Menu)",
+            "v1.1.0: first UG pack in the catalog (1.0.0 stays in removed). 32 rows in 7 tabs plus Settings: Movement (10), Silent (4), Stealthy (4), Untraceable (3), Visuals (2), Extras (1), Spawn (8).",
+            "Spawn tab (cloud / server side): Give Free Currency +1,000, Give Premium Currency +100, Give Amber +100, Give PvP Tokens +1,000, Spawn Mystery Egg, Spawn Random Egg, Spawn Random Dino, Sync Dinos to Supabase. The rows call the game's own PlayerDataManager (AddCurrency, AddEgg, HatchEgg) and SaveCoordinator.SaveNow; the game uploads PlayerData to PlayFab user data, so the value comes back on the next load. Spawn Random Dino hatches through HatchEgg (the game calls SupabasePlayerDinoSync.RequestSync(\"hatch\")); Sync Dinos to Supabase calls RequestSync(\"kestrel\") -> POST /rest/v1/rpc/sync_player_dinos. Rows check _writesBlocked, the SaveCoordinator and PlayerDataLoaded first. Only your own account changes; Panic cannot recall a spawn that reached PlayFab.",
+            "Meta App Safety root bypass before UG starts: libs/rootbypass.js + libs/frida_injector (same bytes as the Animal Company pack v1.0.18) are loaded into com.oculus.appsafety; counted as loaded only on '[bypass] all hooks active'; best effort. Frida runs in App Safety only, not in UG. The GameLauncher attestation flow is not patched and no tokens or tickets are faked. IL2CPP resolver: api_load() resolves the 41 hidden il2cpp API names through k_api_alias[] (for example il2cpp_domain_get -> JnZbVpDVpCv).",
+            "Not tested on a headset: the payload load, the resolved API pointers at runtime, the in-memory patches, the config writes, the audio and voice toggles, the PlayerPrefs wipe, every Spawn row (the SaveNow result on PlayFab and the Supabase sync result) and the App Safety bypass were checked statically against the 0.1.942 dump and libs only. libkestrel.so 890,888 bytes (SHA-256 5b1c2dd83b76caf2e601a6ca0f503ed15eddb6d6197737e73e0f4f2010e127b1), kestrel_injector 2,251,832 bytes (SHA-256 934cdd82e9d3fdffe2d4c1d1cd89245c5b2285ad23e1388647056746b64cfa14), run.sh 26,623 bytes",
+            "Checked on a PC only: NDK build exit 0, 106/106 dump target checks in ug_dump/tools/check_mod_targets.py and 41/41 export rows, cloud save path checked in the dump with xref, bash -n run.sh, node --check rootbypass.js, the root bypass Node test, zipfile.testzip()"
+          ],
+          "files": [
+            {
+              "name": "KestrelUGRootMenu/README.md",
+              "size": 22699
+            },
+            {
+              "name": "KestrelUGRootMenu/run.sh",
+              "size": 26623
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/libkestrel.so",
+              "size": 890888
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/kestrel_injector",
+              "size": 2251832
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "animal-company",
@@ -5628,7 +5675,41 @@
       "package": "com.deez.eclipsedterrorv1",
       "description": "Play Eclipsed Terror, a VR horror game.",
       "cover": "games/eclipsed-terror/cover.webp",
-      "versions": []
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/eclipsed-terror-v1.0.0/mods-1.0.0.zip",
+          "entry": "KestrelEclipsedRootMenu/run.sh",
+          "size": 1426350,
+          "sha256": "4d85d51b3676280ca4824cec57746fae91c90c33212aeab2d77b5dc257d40516",
+          "notes": [
+            "Eclipsed Terror root pack: run.sh + kestrel_injector + libkestrel.so (com.deez.eclipsedterrorv1, Kestrel Menu)",
+            "v1.0.0: first Eclipsed Terror pack in the catalog: 60 rows in 10 tabs plus Settings (Movement 12, Visuals 8, Players 4, Monsters 9, Host 3, World 6, Economy 6, Stealth 2, Sound 8, Extras 2). Clean-client Fake Auth patches the client-side detection and report layer only; the real PlayFab / Kubian login and ticket flow runs unchanged and no ticket is forged. The Sound tab sends six synthesized clips over the local Photon Voice Recorder. Server VFX sends the game's own Photon RPCs (RPC_TriggerRampage, RPC_SetChaseState, RPC_SetBehaviorState) to all clients.",
+            "IL2CPP resolver: the game's libil2cpp.so hides the il2cpp_* exports under random names; api_load() resolves the 41 API names through the k_api_alias[] table (plain dlsym first, then the renamed export, for example il2cpp_domain_get -> nXGdeo_gviY, il2cpp_value_box -> UPXIXCwhTA_). RPC arguments are boxed with il2cpp_value_box when it is resolved. An earlier v1.0.0 upload was withdrawn before release because the payload could not bootstrap; this build takes the same number.",
+            "Not tested on a headset: the payload load, the 41 resolved API pointers at runtime, the in-memory patches, the RPC names and argument serialization on other clients, the sound board and every mod row were checked statically against the 27.6 dump only. libkestrel.so 909,896 bytes (SHA-256 e807b9f475f24b1cf4b567f3ff73d63f85f2492ab05093677f396ea818495976), kestrel_injector 2,251,864 bytes (SHA-256 330de1fd6faea845edb05b0b152cdd8a8d8ec10a40aa81c1fe32f7e1a96523da), run.sh 22,250 bytes",
+            "Checked on a PC only: NDK build exit 0, alias table and function bodies checked statically against the 27.6 libil2cpp.so, every class / method / field checked against the dump, bash -n run.sh, zipfile.testzip()"
+          ],
+          "files": [
+            {
+              "name": "KestrelEclipsedRootMenu/README.md",
+              "size": 13545
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/run.sh",
+              "size": 22250
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/libkestrel.so",
+              "size": 909896
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/kestrel_injector",
+              "size": 2251864
+            }
+          ]
+        }
+      ]
     }
   ],
   "app": {
