@@ -1269,8 +1269,50 @@
       "package": "com.Axelmatic.Bigscary",
       "description": "Play Big Scary, a VR horror game.",
       "cover": "games/big-scary/cover.webp",
-      "comingSoon": true,
-      "versions": []
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/big-scary-v1.0.0/mods-1.0.0.zip",
+          "entry": "KestrelBigScaryRootMenu/run.sh",
+          "size": 27662216,
+          "sha256": "2bc4c4b6b6839f0cda8c83798bc0ecddf287dec27f7916155163181059e42764",
+          "notes": [
+            "First Big Scary pack for com.Axelmatic.Bigscary (144.4, Unity 2021.3.45f2). 82 mods in 9 tabs plus Settings: Movement, Rig, OP, Big Scary, Prefabs, Color, Names, Fun and Soundboard. Mfuscator hides the il2cpp_* exports and libunity's resolver, so libkestrel.so reads libunity's 230-entry IL2CPP function table at libunity+0x14aec18, which libil2cpp fills at runtime; key slots are checked against executable libil2cpp.so segments. Per-frame tick is a GorillaLocomotion.Player.Update MethodInfo hook (methodPointer +0 only). Gun aim is 4 m along the right-hand ray; no RaycastHit struct parsing. MP3 soundboard via the shared ksb.h, folders /sdcard/Android/data/com.Axelmatic.Bigscary/files/KestrelSoundboard and /sdcard/Download/KestrelSoundboard/Big Scary. Launcher renamed for Big Scary; rootbypass.js is the current shared 502,694-byte script. PC-only checks (NDK r27 build, sh -n, llvm-readelf, disassembly of the table offset and scan); the runtime table fill, injection into the protected game, the Update hook, mods, soundboard and root hiding were not tested on a headset.",
+            "Audit fixes in this build: libunity table slot API_OBJECT_GET_CLASS is read at index 154 and checked against executable segments; Lag All (PLR) [G] is wired in the mod tick; run.sh counts the launch as loaded only on the UI ready: line; No Tag Freeze description corrected; camera and GorillaLocomotion.Player lookups are retried on scene change; dead code removed. libkestrel.so 870,728 bytes, SHA-256 5f84455c1519a5fca3e37bfbdf15369db32be013551491d08770567ca90bf4c0. Repacked before first publish. PC-only checks; not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelBigScaryRootMenu/README.md",
+              "size": 8965
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/run.sh",
+              "size": 32174
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/kestrel_injector",
+              "size": 2251864
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/libkestrel.so",
+              "size": 870728
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/rootbypass.js",
+              "size": 502694
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "eclipsed-terror",
@@ -9617,6 +9659,52 @@
       "description": "Play UG, the caveman VR game with monkeys and dinosaurs.",
       "cover": "games/ug/cover.webp",
       "versions": [
+        {
+          "version": "1.2.18",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.18/mods-1.2.18.zip",
+          "entry": "KestrelUGRootMenu/run.sh",
+          "size": 27719783,
+          "sha256": "ab2ed5b183e97a83fd628d50e0ccbd47c32c0d2a1286c1755e28edff53dccc8a",
+          "notes": [
+            "All rows start off: Diagnostics Shield and Kestrel Name are now plain OFF toggles (MR_TOGE removed), so no code patch, name write or PlayFab call runs at launch (ug_early_tick does nothing until Diagnostics Shield is turned on). PC-only build; not tested on a headset.",
+            "New Network tab (38 rows: 1 setting + 37 one-shot rows): calls the game's own Fusion RPC methods on the live NetworkBehaviours of the session (revive skulls, gates, whip, NetObjectActivator on/off, togglers, dissolve, random objects off, golden egg, golden egg cage, loot eggs, paint items, corn/apple goals, amber/fossil drops, Hydro spawn, baby chickens, dinofly kill, Mosasugus baby and parts, heist boss damage, Arugnid treasure, Chase Cave tooth, Stonehenge geyser/rock fall, raid start, raid titan dive, PvP queue start, teams rebalance/ready reset, kick nearest, mute all, dismount all). [Rpc(1,7)] broadcasts only run while this client holds HasStateAuthority; a missing class or method logs and skips. Session state only.",
+            "New Pets tab (10 rows: 2 settings + 8 one-shot rows): Pet Level and Pet Species # settings; Hatch Pet at Level, Set All My Pets to Level, Level Up All Pets +1/+10 (write DinoStats Level/XP on your own dinos, SaveNow flags=10, SupabasePlayerDinoSync.RequestSync); Spawn Pet at Aim, Spawn Mini Pet at Aim, Give Pet to Nearest Player, Give Pet to All Other Players (DinoDeploymentController CreateDummyDinoData/CreateDummyDinoInfo + InitFromChungus/SpawnChungusFromTutorial or InitFromMini/TrySpawnMini, then NetworkObject.AssignInputAuthority with the target rig's PlayerRef; input authority only, not verified). Spawned pets are not saved and other players' dino lists are not changed.",
+            "Spawn tab adds Spawn Every Egg (One of Each) (AddEgg for every available egg, SaveNow flags=10).",
+            "Checks (PC only, 2026-12-28): NDK r27 build exit 0 with no warnings (libkestrel.so 935,856 bytes, SHA-256 6d23f4e20a0aa3de1e74fd0677395fcaee33a51a4cfde4fb27a97415990c2c8c); check_mod_targets.py 167 engine checks + 41 alias rows + 3 Sprite.Create checks passed; sh -n run.sh passed. Not tested on a headset: the default-off launch, every Network RPC row, the pet level saves/Supabase sync and the pet spawn/give rows.",
+            "Audit fixes before publish: pet species uses GetAvailableDinos() (first build used GetPlayerDinosaurs() with an int index); BallrugHeistEncounter.RPC_RequestDamage string arg passed directly (was &string); Arugnid RPC_GiveTreasureToPlayer and Stonehenge RPC_TriggerGeyser / RPC_PlayRockFall are authority-gated broadcasts; PaintableItem.RPC_RequestFullPaintForAll is [Rpc(4,1)] Proxies->StateAuthority; give-pet log no longer claims the transfer succeeded. Rebuilt and repacked; check_mod_targets.py 167 engine checks."
+          ],
+          "files": [
+            {
+              "name": "KestrelUGRootMenu/README.md",
+              "size": 87056
+            },
+            {
+              "name": "KestrelUGRootMenu/run.sh",
+              "size": 37608
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/libkestrel.so",
+              "size": 935856
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/rootbypass.js",
+              "size": 502694
+            }
+          ]
+        },
         {
           "version": "1.2.17",
           "date": "2026-12-28",
