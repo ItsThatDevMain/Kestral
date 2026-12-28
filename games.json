@@ -5261,6 +5261,52 @@
       "cover": "games/ug/cover.webp",
       "versions": [
         {
+          "version": "1.2.10",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.10/mods-1.2.10.zip",
+          "entry": "KestrelUGRootMenu/run.sh",
+          "size": 27696553,
+          "sha256": "c163975254c55f89ce67a144eb129bc3aef1dd1ef93121d6ff69c1ce13a74dc7",
+          "notes": [
+            "v1.2.10: mod fixes after the v1.2.9 run (report: a lot of the mods still do not work). v1.2.9 headset runs (19:16-19:18, pid 13345; 19:18-19:26, pid 16985): the login crash is gone and clicks land ([i] pointer ray hits from source ovr (1 of 2), over=1, [ui] lines for Fly [B], Fly Speed 20, Long Arms, Super Jump, Ghost Logs, Save Position 8.3 0.5 -5.3, Teleport to Saved). Only the OVR pose answered (src=ovr/2); the XR pointer and aim poses did not answer on this headset.",
+            "Cause (movement mods): the game caches MovementConfigSO values in MovementController.ApplyConfiguration (_maxArmLength 0x398, _momentumScalingSpeed 0x3A0, _maxJumpSpeed 0x3A4, _jumpMultiplier 0x3A8, _stepAudio 0x3C0; LocalDino has its own copies) and only copies again when the static event MovementConfigSO.OnConfigurationChanged fires. v1.2.9 wrote the SO fields but never raised the event, so Speed Boost, Super Jump, Long Arms and the Silent Steps / Silent Dino step audio clear had no effect. Fix: ug_cfg_notify invokes the static OnConfigurationChanged delegate with the config after every change, on restore and after a step-audio change. Logs: [mov] applied ... to N config(s); game config event sent N/N (warning if fewer); [mov] game cached now: arm= mom= jump= mult= read back from MovementController; [sil] step audio cleared|restored on N config(s) only when a config changed; UG mods ready line ends with evt=1.",
+            "Fly [B]: it only wrote Rigidbody.linearVelocity; from the game code the physics tick sets the player velocity itself, so that write is overwritten (inferred from disassembly, not seen in a log). Fly now shifts the player Rigidbody position along the view every frame (get_position + set_position, velocity zeroed), logs [mov] fly moving <n> m/s along view once at start, and does not sweep against geometry: it moves through walls while B is held and cancels momentum.",
+            "Teleport crash at 19:18:08 (pid 13345, right after Teleport to Saved): SIGSEGV fault addr 0x0, pc 0x0 at blr x9 in RemoteRig$$ApplyTeleport (+0xE0) from RemoteRig$$Render (+0xB8), the _teleportPoseProvider delegate call; same frame as the v1.2.7 crash at 18:12:38. Teleport to Saved and TP to Aim [Grip+RT] no longer call MovementController.TeleportPlayer: ug_tp moves the player Rigidbody (_playerRigidbody, fallback get_CurrentRigidbody) by the head-to-target delta and zeroes velocity (position only, no yaw turn), and logs [mov] teleport x y z (rigidbody moved dx dy dz). Fly, Low Gravity and the teleport rows use the same Rigidbody now; Low Gravity logs on/off.",
+            "libs/libkestrel.so (911,048 bytes, SHA-256 59dd657bcd3a1515f401ceaa87440f6ad79f9e167acfae0783854141eefe2c1f) changes from src/ug_mods.h and src/mr_ui.h; run.sh starting line v1.2.10; README.md. libs/kestrel_injector is unchanged from v1.2.4 (2,251,896 bytes, SHA-256 bde18a583fc5f3b2ef9eddb53303659f4da1e45a3ea5576767534f569bc6fbf8); frida_injector, rootbypass.js and FRIDA-COPYING.txt are unchanged.",
+            "Checked on a PC: NDK build exit 0 (-Wall -Wextra); ug_dump/tools/check_mod_targets.py 125/125 engine checks, 41/41 alias rows and 3/3 Sprite.Create lookup checks; bash -n / sh -n pass; stub harness: normal start ends with INJECTION OK - MENU IS LIVE, crashed game ends with GAME CLOSED - NO MENU LOADED; zipfile.testzip() passes. Not tested on a headset: the config event call, the cached-value readback, Fly and the new teleport can only be checked there."
+          ],
+          "files": [
+            {
+              "name": "KestrelUGRootMenu/README.md",
+              "size": 57504
+            },
+            {
+              "name": "KestrelUGRootMenu/run.sh",
+              "size": 31336
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/libkestrel.so",
+              "size": 911048
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.2.9",
           "date": "2026-12-27",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.9/mods-1.2.9.zip",
