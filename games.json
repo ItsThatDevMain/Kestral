@@ -5261,6 +5261,52 @@
       "cover": "games/ug/cover.webp",
       "versions": [
         {
+          "version": "1.2.11",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.11/mods-1.2.11.zip",
+          "entry": "KestrelUGRootMenu/run.sh",
+          "size": 27703057,
+          "sha256": "a7e0ab263855db964febc9afc4995bf6612775d07bf9294f20779ebdcaaa3dba",
+          "notes": [
+            "v1.2.11: new Stealthy row Kestrel Name (starts on), after the request to make a fake profile so other players cannot report flying, reworded as turn their username into Kestrel. While on: keeps GameSessionManager.OculusDisplayName and GameLauncher._oculusDisplayName on Kestrel; writes Kestrel to the local RemoteRig.PlayerName (get_IsLocalNetworkRig) and to our NetworkedPlayerData.PlayerDisplayName (MetaId match), checked at most once a second; and 3 s after PlayFabGatekeeper.TitlePlayerAccountId and MasterPlayerAccountId are both filled calls the game's own GameLauncher.AttemptSetDisplayName(Kestrel, titlePlayerAccountId, masterPlayerAccountId, 0) (the login rename method; PlayFab UpdateUserTitleDisplayName with this client's session).",
+            "Why those fields: RemoteRig.Spawned copies the static GameSessionManager.OculusDisplayName (static field 0) into networked RemoteRig.PlayerName and sets the nametag text there; NetworkedPlayerData.Spawned copies the same static into networked PlayerDisplayName; PlayersPageController.GetPlayerData -> RemoteRig.get_PlayerName feeds ReportManager.InitiateReport(playerRef, playerName, metaId), so reports filed by other players carry the name they see. PlayFab views (leaderboards, profile) use the PlayFab title display name.",
+            "Limits: a report still carries your real MetaId and PlayFabId (ReportManager.ReportData.reportedMetaId, reportedPlayFabId); this changes the name in the report, not who it points to. The PlayFab title display name stays Kestrel after the rename (account change made by the game's own call). If PlayFab rejects Kestrel, the game's own error callback retries with a suffix from the last 4 chars of the MetaId (Kestrel + suffix); the payload logs the send but cannot read that result. Full nametag effect on other clients needs the name set before your rig spawns (next world join); toggling it on in a session updates the networked names (report name, player list, PvP names) within a second. Off restores the Oculus display name in the same fields and sends the PlayFab call with it (retries every 2 s while off when the account ids are not ready, then every 5 s with one warning if the call cannot be sent); before login it clears the forced fields.",
+            "Logs ([name]): Kestrel Name on: player name field ... -> Kestrel; saved original name ...; local rig / player data name set to Kestrel (N object(s)); waiting for PlayFab login to set the PlayFab display name; PlayFab display name update sent: Kestrel; off: Kestrel Name off: name restored to ... (N live object(s)); PlayFab display name restored to ...; the UG mods ready line now ends evt=%d name=%d (name=1 when the lookups resolved).",
+            "libs/libkestrel.so (921,520 bytes, SHA-256 4c74b160c3cccd83176df3013c7af54ab09e1347a87ca277970e9867c96d262c) changes from src/ug_mods.h and src/mr_ui.h; run.sh starting line v1.2.11; README.md (63,599 bytes). libs/kestrel_injector is unchanged from v1.2.4 (2,251,896 bytes, SHA-256 bde18a583fc5f3b2ef9eddb53303659f4da1e45a3ea5576767534f569bc6fbf8); frida_injector, rootbypass.js and FRIDA-COPYING.txt are unchanged. 34 rows in 7 tabs (Stealthy 6).",
+            "Checked on a PC: NDK build exit 0 with no warnings; ug_dump/tools/check_mod_targets.py 145/145 engine checks, 41/41 alias rows and 3/3 Sprite.Create lookup checks; bash -n / sh -n pass; stub harness: normal start ends with INJECTION OK - MENU IS LIVE, crashed game ends with GAME CLOSED - NO MENU LOADED; zipfile.testzip() passes. Not tested on a headset: the field writes, the Fusion property writes and the PlayFab rename can only be checked there."
+          ],
+          "files": [
+            {
+              "name": "KestrelUGRootMenu/README.md",
+              "size": 63599
+            },
+            {
+              "name": "KestrelUGRootMenu/run.sh",
+              "size": 31336
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/libkestrel.so",
+              "size": 921520
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.2.10",
           "date": "2026-12-27",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.10/mods-1.2.10.zip",
