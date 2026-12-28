@@ -9,6 +9,47 @@
       "cover": "games/animal-company/cover.webp",
       "versions": [
         {
+          "version": "1.0.25",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.25/mods-1.0.25.zip",
+          "entry": "Bu1qRootMenu/run.sh",
+          "size": 94235479,
+          "sha256": "304cb4e11117f03661fc99262434b2dc7abaad55493a30d71362d09383553ffc",
+          "notes": [
+            "Audit fix: run.sh root_harden_game now runs magisk --denylist add <package> (no UID as PROC), SQLite fallback writes the real denylist table (package_name, process), and enables DenyList only when enforcement is off and Shamiko is absent. Root bypass rebuilt (502,694 bytes, SHA-256 071a9179a645927b5e404fa0d1dda24680ff797f5b873dfdcb3d5c2446e07986): Android 13 PackageInfoFlags/ApplicationInfoFlags package overloads fixed; native libc path hooks covered by a fake Interceptor/Module test (18 checks). Lucky v2.2 starts with Zygisk off, so the DenyList row applies when Zygisk/Shamiko is active; App Safety hide is the auth path. PC-only checks; not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "Bu1qRootMenu/README.md",
+              "size": 17779
+            },
+            {
+              "name": "Bu1qRootMenu/run.sh",
+              "size": 33842
+            },
+            {
+              "name": "Bu1qRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "Bu1qRootMenu/libs/bu1q_injector",
+              "size": 455872
+            },
+            {
+              "name": "Bu1qRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "Bu1qRootMenu/libs/libbu1q.so",
+              "size": 82210376
+            },
+            {
+              "name": "Bu1qRootMenu/libs/rootbypass.js",
+              "size": 502694
+            }
+          ]
+        },
+        {
           "version": "1.0.24",
           "date": "2026-12-28",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.24/mods-1.0.24.zip",
@@ -834,6 +875,47 @@
       "cover": "games/animal-rivals/cover.webp",
       "versions": [
         {
+          "version": "1.0.9",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-rivals-v1.0.9/mods-1.0.9.zip",
+          "entry": "KestrelRivalsRootMenu/run.sh",
+          "size": 27729862,
+          "sha256": "49ffb8ef1d94aadf8568da2c19f9cdf88df454587ca359abad9db7ffe9a815a9",
+          "notes": [
+            "Audit fix: run.sh root_harden_game now runs magisk --denylist add <package> (no UID as PROC), SQLite fallback writes the real denylist table (package_name, process), and enables DenyList only when enforcement is off and Shamiko is absent. Root bypass rebuilt (502,694 bytes, SHA-256 071a9179a645927b5e404fa0d1dda24680ff797f5b873dfdcb3d5c2446e07986): Android 13 PackageInfoFlags/ApplicationInfoFlags package overloads fixed; native libc path hooks covered by a fake Interceptor/Module test (18 checks). Lucky v2.2 starts with Zygisk off, so the DenyList row applies when Zygisk/Shamiko is active; App Safety hide is the auth path. PC-only checks; not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelRivalsRootMenu/README.md",
+              "size": 23607
+            },
+            {
+              "name": "KestrelRivalsRootMenu/run.sh",
+              "size": 35210
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/kestrel_injector",
+              "size": 2249368
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/libkestrel.so",
+              "size": 1008096
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/rootbypass.js",
+              "size": 502694
+            }
+          ]
+        },
+        {
           "version": "1.0.8",
           "date": "2026-12-28",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-rivals-v1.0.8/mods-1.0.8.zip",
@@ -1198,6 +1280,47 @@
       "cover": "games/eclipsed-terror/cover.webp",
       "versions": [
         {
+          "version": "1.0.11",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/eclipsed-terror-v1.0.11/mods-1.0.11.zip",
+          "entry": "KestrelEclipsedRootMenu/run.sh",
+          "size": 27688412,
+          "sha256": "3c7d5b6f6dbd4537bbccc0a419a71de37fc6060c569974472cb35f1b8f8780a7",
+          "notes": [
+            "Audit fix: run.sh root_harden_game now runs magisk --denylist add <package> (no UID as PROC), SQLite fallback writes the real denylist table (package_name, process), and enables DenyList only when enforcement is off and Shamiko is absent. Root bypass rebuilt (502,694 bytes, SHA-256 071a9179a645927b5e404fa0d1dda24680ff797f5b873dfdcb3d5c2446e07986): Android 13 PackageInfoFlags/ApplicationInfoFlags package overloads fixed; native libc path hooks covered by a fake Interceptor/Module test (18 checks). Lucky v2.2 starts with Zygisk off, so the DenyList row applies when Zygisk/Shamiko is active; App Safety hide is the auth path. PC-only checks; not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelEclipsedRootMenu/README.md",
+              "size": 34769
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/run.sh",
+              "size": 35235
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/libkestrel.so",
+              "size": 898904
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/rootbypass.js",
+              "size": 502694
+            }
+          ]
+        },
+        {
           "version": "1.0.10",
           "date": "2026-12-28",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/eclipsed-terror-v1.0.10/mods-1.0.10.zip",
@@ -1551,6 +1674,47 @@
       "description": "Play Gilla's multiplayer VR ape horror game.",
       "cover": "games/gilla/cover.webp",
       "versions": [
+        {
+          "version": "1.0.20",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.20/mods-1.0.20.zip",
+          "entry": "GillaRootMenu/run.sh",
+          "size": 26534115,
+          "sha256": "fab2bd1b421e67e5f5cb067083b93ee08d032f44c422b683e1f5effa2621d6b3",
+          "notes": [
+            "Audit fix: run.sh root_harden_game now runs magisk --denylist add <package> (no UID as PROC), SQLite fallback writes the real denylist table (package_name, process), and enables DenyList only when enforcement is off and Shamiko is absent. Root bypass rebuilt (502,694 bytes, SHA-256 071a9179a645927b5e404fa0d1dda24680ff797f5b873dfdcb3d5c2446e07986): Android 13 PackageInfoFlags/ApplicationInfoFlags package overloads fixed; native libc path hooks covered by a fake Interceptor/Module test (18 checks). Lucky v2.2 starts with Zygisk off, so the DenyList row applies when Zygisk/Shamiko is active; App Safety hide is the auth path. PC-only checks; not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "GillaRootMenu/README.md",
+              "size": 15267
+            },
+            {
+              "name": "GillaRootMenu/run.sh",
+              "size": 34310
+            },
+            {
+              "name": "GillaRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "GillaRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "GillaRootMenu/libs/gilla_injector",
+              "size": 455872
+            },
+            {
+              "name": "GillaRootMenu/libs/libgilla_rt.so",
+              "size": 100992
+            },
+            {
+              "name": "GillaRootMenu/libs/rootbypass.js",
+              "size": 502694
+            }
+          ]
+        },
         {
           "version": "1.0.19",
           "date": "2026-12-28",
@@ -2215,6 +2379,183 @@
       "description": "Seralyth Menu Port",
       "cover": "games/gorilla-tag/cover.webp",
       "versions": [
+        {
+          "version": "1.0.15",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gorilla-tag-v1.0.15/mods-1.0.15.zip",
+          "entry": "run.sh",
+          "size": 26732271,
+          "sha256": "99afb2c3594820e930f26b03b9bb746cda53e1697efad64d24ef90597bce3aa5",
+          "notes": [
+            "Audit fix: run.sh root_harden_game now runs magisk --denylist add <package> (no UID as PROC), SQLite fallback writes the real denylist table (package_name, process), and enables DenyList only when enforcement is off and Shamiko is absent. Root bypass rebuilt (502,694 bytes, SHA-256 071a9179a645927b5e404fa0d1dda24680ff797f5b873dfdcb3d5c2446e07986): Android 13 PackageInfoFlags/ApplicationInfoFlags package overloads fixed; native libc path hooks covered by a fake Interceptor/Module test (18 checks). Lucky v2.2 starts with Zygisk off, so the DenyList row applies when Zygisk/Shamiko is active; App Safety hide is the auth path. PC-only checks; not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "run.sh",
+              "size": 397
+            },
+            {
+              "name": "SeralythRootMenu/LICENSE",
+              "size": 35149
+            },
+            {
+              "name": "SeralythRootMenu/README.md",
+              "size": 17318
+            },
+            {
+              "name": "SeralythRootMenu/THIRD_PARTY_NOTICES.md",
+              "size": 2316
+            },
+            {
+              "name": "SeralythRootMenu/build.sh",
+              "size": 2054
+            },
+            {
+              "name": "SeralythRootMenu/run.sh",
+              "size": 37871
+            },
+            {
+              "name": "SeralythRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "SeralythRootMenu/libs/libseralyth.js",
+              "size": 998038
+            },
+            {
+              "name": "SeralythRootMenu/libs/rootbypass.js",
+              "size": 502694
+            },
+            {
+              "name": "SeralythRootMenu/libs/seralyth_injector",
+              "size": 58604792
+            },
+            {
+              "name": "SeralythRootMenu/libs/seralyth_injector.sha256",
+              "size": 84
+            },
+            {
+              "name": "SeralythRootMenu/src/frida-il2cpp-bridge.js",
+              "size": 162065
+            },
+            {
+              "name": "SeralythRootMenu/src/package.json",
+              "size": 317
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth.ts",
+              "size": 228987
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth_buttons.ts",
+              "size": 146053
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth_themes.ts",
+              "size": 11415
+            },
+            {
+              "name": "SeralythRootMenu/src/tsconfig.json",
+              "size": 244
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/api.ts",
+              "size": 8118
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/experimental_misc.ts",
+              "size": 28930
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_a.ts",
+              "size": 21084
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_b.ts",
+              "size": 29932
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_c.ts",
+              "size": 25669
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/master_admin.ts",
+              "size": 2185
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu2.ts",
+              "size": 29363
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu3.ts",
+              "size": 9792
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu_settings.ts",
+              "size": 28690
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/movement.ts",
+              "size": 41247
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/movement2.ts",
+              "size": 49612
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/overpowered_detected.ts",
+              "size": 3527
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/port3.ts",
+              "size": 54655
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/projectiles.ts",
+              "size": 30798
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety2.ts",
+              "size": 17631
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety3.ts",
+              "size": 9762
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety_important.ts",
+              "size": 22415
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings2.ts",
+              "size": 20378
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings3.ts",
+              "size": 18590
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings_misc.ts",
+              "size": 15042
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/sound_voice.ts",
+              "size": 26351
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals.ts",
+              "size": 52141
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals2.ts",
+              "size": 56337
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals3.ts",
+              "size": 37705
+            }
+          ]
+        },
         {
           "version": "1.0.14",
           "date": "2026-12-28",
@@ -4605,6 +4946,47 @@
       "cover": "games/grum/cover.webp",
       "versions": [
         {
+          "version": "1.0.6",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/grum-v1.0.6/mods-1.0.6.zip",
+          "entry": "KestrelGrumRootMenu/run.sh",
+          "size": 27672990,
+          "sha256": "9cb226153dd31186c4b8011bda4ed752c5c7fc992742d600bb24b5640fe3bac1",
+          "notes": [
+            "Audit fix: run.sh root_harden_game now runs magisk --denylist add <package> (no UID as PROC), SQLite fallback writes the real denylist table (package_name, process), and enables DenyList only when enforcement is off and Shamiko is absent. Root bypass rebuilt (502,694 bytes, SHA-256 071a9179a645927b5e404fa0d1dda24680ff797f5b873dfdcb3d5c2446e07986): Android 13 PackageInfoFlags/ApplicationInfoFlags package overloads fixed; native libc path hooks covered by a fake Interceptor/Module test (18 checks). Lucky v2.2 starts with Zygisk off, so the DenyList row applies when Zygisk/Shamiko is active; App Safety hide is the auth path. PC-only checks; not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelGrumRootMenu/README.md",
+              "size": 25167
+            },
+            {
+              "name": "KestrelGrumRootMenu/run.sh",
+              "size": 34885
+            },
+            {
+              "name": "KestrelGrumRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelGrumRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelGrumRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelGrumRootMenu/libs/libkestrel.so",
+              "size": 880472
+            },
+            {
+              "name": "KestrelGrumRootMenu/libs/rootbypass.js",
+              "size": 502694
+            }
+          ]
+        },
+        {
           "version": "1.0.5",
           "date": "2026-12-28",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/grum-v1.0.5/mods-1.0.5.zip",
@@ -4842,6 +5224,51 @@
       "description": "Kestrel Menu for MonkRot",
       "cover": "games/monkrot/cover.webp",
       "versions": [
+        {
+          "version": "1.4.19",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/monkrot-v1.4.19/mods-1.4.19.zip",
+          "entry": "MonkRotMenu/run.sh",
+          "size": 27084866,
+          "sha256": "c26a321969c24caa2626218717f989fb3894067a7bee06ff8b204c17e4832ad8",
+          "notes": [
+            "Audit fix: run.sh root_harden_game now runs magisk --denylist add <package> (no UID as PROC), SQLite fallback writes the real denylist table (package_name, process), and enables DenyList only when enforcement is off and Shamiko is absent. Root bypass rebuilt (502,694 bytes, SHA-256 071a9179a645927b5e404fa0d1dda24680ff797f5b873dfdcb3d5c2446e07986): Android 13 PackageInfoFlags/ApplicationInfoFlags package overloads fixed; native libc path hooks covered by a fake Interceptor/Module test (18 checks). Lucky v2.2 starts with Zygisk off, so the DenyList row applies when Zygisk/Shamiko is active; App Safety hide is the auth path. PC-only checks; not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "MonkRotMenu/README.md",
+              "size": 33324
+            },
+            {
+              "name": "MonkRotMenu/monkrot_pc.py",
+              "size": 5135
+            },
+            {
+              "name": "MonkRotMenu/run.sh",
+              "size": 33102
+            },
+            {
+              "name": "MonkRotMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "MonkRotMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "MonkRotMenu/libs/libmonkrotoverlay.so",
+              "size": 1326624
+            },
+            {
+              "name": "MonkRotMenu/libs/monkrotinjector",
+              "size": 443648
+            },
+            {
+              "name": "MonkRotMenu/libs/rootbypass.js",
+              "size": 502694
+            }
+          ]
+        },
         {
           "version": "1.4.18",
           "date": "2026-12-28",
@@ -5358,6 +5785,163 @@
       "description": "Another Axiom's robot sports game in space.",
       "cover": "games/orion-drift/cover.webp",
       "versions": [
+        {
+          "version": "2.0.19",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/orion-v2.0.19/mods-2.0.19.zip",
+          "entry": "OrionRootMenu/run.sh",
+          "size": 28031690,
+          "sha256": "260cb89578b9a718cd2d35162affda6baacbc592937f80a24b46c10045c0297c",
+          "notes": [
+            "Audit fix: run.sh root_harden_game now runs magisk --denylist add <package> (no UID as PROC), SQLite fallback writes the real denylist table (package_name, process), and enables DenyList only when enforcement is off and Shamiko is absent. Root bypass rebuilt (502,694 bytes, SHA-256 071a9179a645927b5e404fa0d1dda24680ff797f5b873dfdcb3d5c2446e07986): Android 13 PackageInfoFlags/ApplicationInfoFlags package overloads fixed; native libc path hooks covered by a fake Interceptor/Module test (18 checks). Lucky v2.2 starts with Zygisk off, so the DenyList row applies when Zygisk/Shamiko is active; App Safety hide is the auth path. PC-only checks; not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "OrionRootMenu/README.md",
+              "size": 30305
+            },
+            {
+              "name": "OrionRootMenu/mods.conf",
+              "size": 865
+            },
+            {
+              "name": "OrionRootMenu/mods.txt",
+              "size": 2111
+            },
+            {
+              "name": "OrionRootMenu/run.sh",
+              "size": 60014
+            },
+            {
+              "name": "OrionRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "OrionRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "OrionRootMenu/libs/liborion_kestrel.so",
+              "size": 1274464
+            },
+            {
+              "name": "OrionRootMenu/libs/liborion_rt.so",
+              "size": 11816
+            },
+            {
+              "name": "OrionRootMenu/libs/orion_injector",
+              "size": 459712
+            },
+            {
+              "name": "OrionRootMenu/libs/orion_obbpatch.jar",
+              "size": 12632
+            },
+            {
+              "name": "OrionRootMenu/libs/rootbypass.js",
+              "size": 502694
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.ucas",
+              "size": 605386
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.utoc",
+              "size": 610
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/assets.txt",
+              "size": 76
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/mod.txt",
+              "size": 69
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/A2-Android_ASTC_DriftrinthClient_P.pak",
+              "size": 7742
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/A2-Android_ASTC_DriftrinthClient_P.ucas",
+              "size": 1026533
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/A2-Android_ASTC_DriftrinthClient_P.utoc",
+              "size": 2138
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/assets.txt",
+              "size": 793
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/mod.txt",
+              "size": 126
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.pak",
+              "size": 1080
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.ucas",
+              "size": 3192711
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.utoc",
+              "size": 3929
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/assets.txt",
+              "size": 1260
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/mod.txt",
+              "size": 106
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.ucas",
+              "size": 84544
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.utoc",
+              "size": 426
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/assets.txt",
+              "size": 36
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/mod.txt",
+              "size": 115
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.ucas",
+              "size": 84663
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.utoc",
+              "size": 426
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/assets.txt",
+              "size": 36
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/mod.txt",
+              "size": 79
+            }
+          ]
+        },
         {
           "version": "2.0.18",
           "date": "2026-12-28",
@@ -8317,6 +8901,47 @@
       "cover": "games/scary-baboon/cover.webp",
       "versions": [
         {
+          "version": "1.0.20",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/scary-baboon-v1.0.20/mods-1.0.20.zip",
+          "entry": "KestrelBaboonRootMenu/run.sh",
+          "size": 27685008,
+          "sha256": "54701ea9cc1ca83dd6c8e402f0e6021f939d126bf8ee2e36a3aa9c70b4a12be4",
+          "notes": [
+            "Audit fix: run.sh root_harden_game now runs magisk --denylist add <package> (no UID as PROC), SQLite fallback writes the real denylist table (package_name, process), and enables DenyList only when enforcement is off and Shamiko is absent. Root bypass rebuilt (502,694 bytes, SHA-256 071a9179a645927b5e404fa0d1dda24680ff797f5b873dfdcb3d5c2446e07986): Android 13 PackageInfoFlags/ApplicationInfoFlags package overloads fixed; native libc path hooks covered by a fake Interceptor/Module test (18 checks). Lucky v2.2 starts with Zygisk off, so the DenyList row applies when Zygisk/Shamiko is active; App Safety hide is the auth path. PC-only checks; not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelBaboonRootMenu/README.md",
+              "size": 20984
+            },
+            {
+              "name": "KestrelBaboonRootMenu/run.sh",
+              "size": 32239
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/kestrel_injector",
+              "size": 2251864
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/libkestrel.so",
+              "size": 927928
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/rootbypass.js",
+              "size": 502694
+            }
+          ]
+        },
+        {
           "version": "1.0.19",
           "date": "2026-12-28",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/scary-baboon-v1.0.19/mods-1.0.19.zip",
@@ -8992,6 +9617,48 @@
       "description": "Play UG, the caveman VR game with monkeys and dinosaurs.",
       "cover": "games/ug/cover.webp",
       "versions": [
+        {
+          "version": "1.2.17",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.17/mods-1.2.17.zip",
+          "entry": "KestrelUGRootMenu/run.sh",
+          "size": 27704001,
+          "sha256": "9fbc81a536db43818b2e12192d3303d976b0f5cf13d2725d742df89bb4152cab",
+          "notes": [
+            "UG launch fix unchanged: ug_patch_mem stays on the single mprotect(RWX), atomic 64-bit store and mprotect(RX) path (no /proc/self/mem pwrite); libkestrel.so 897,472 bytes SHA-256 3ff3692381d5854f564348da8742c88a7800dc03d57ccaa4e7cafd137b9c1dc0. Not confirmed on a headset.",
+            "Audit fix: run.sh root_harden_game now runs magisk --denylist add <package> (no UID as PROC), SQLite fallback writes the real denylist table (package_name, process), and enables DenyList only when enforcement is off and Shamiko is absent. Root bypass rebuilt (502,694 bytes, SHA-256 071a9179a645927b5e404fa0d1dda24680ff797f5b873dfdcb3d5c2446e07986): Android 13 PackageInfoFlags/ApplicationInfoFlags package overloads fixed; native libc path hooks covered by a fake Interceptor/Module test (18 checks). Lucky v2.2 starts with Zygisk off, so the DenyList row applies when Zygisk/Shamiko is active; App Safety hide is the auth path. PC-only checks; not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelUGRootMenu/README.md",
+              "size": 78256
+            },
+            {
+              "name": "KestrelUGRootMenu/run.sh",
+              "size": 37608
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/libkestrel.so",
+              "size": 897472
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/rootbypass.js",
+              "size": 502694
+            }
+          ]
+        },
         {
           "version": "1.2.16",
           "date": "2026-12-28",
