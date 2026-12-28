@@ -9660,6 +9660,48 @@
       "cover": "games/ug/cover.webp",
       "versions": [
         {
+          "version": "1.2.19",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.19/mods-1.2.19.zip",
+          "entry": "KestrelUGRootMenu/run.sh",
+          "size": 27716870,
+          "sha256": "296fac70a19fcb01782cbb6509e4bbb2f2b2ade27e3341867b79813dca9b6fa6",
+          "notes": [
+            "Fix: Set All My Pets to Level, Level Up All Pets +1 and Level Up All Pets +10 crashed the game on use. ug_pet_change_all passed the boxed dictionary enumerator to il2cpp_runtime_invoke for the value-type MoveNext/get_Current methods; it now uses ug_ocall_vt (il2cpp_object_unbox first). Level Up keeps the dino's XP; Set All My Pets to Level still sets XP 0. Save unchanged (SaveNow skipFetch=true flags=10, SupabasePlayerDinoSync.RequestSync). PC-only build; not tested on a headset.",
+            "Files: src/ug_mods.h only (ug_ocall_vt, ug_pet_change_all, ug_pet_set_level). libkestrel.so 935,848 bytes, SHA-256 8e1a4c37f8308366e1ef7737036437fbf29b1eb1cffa5702b72cf956ca239003 (was 935,856 bytes 6d23f4e20a0aa3de1e74fd0677395fcaee33a51a4cfde4fb27a97415990c2c8c); kestrel_injector, frida_injector, rootbypass.js and FRIDA-COPYING.txt unchanged. run.sh: start marker v1.2.19 and comments removed (command lines identical to v1.2.18). README.md: v1.2.19 section added. Checks (PC only, 2026-12-28): NDK r27 build exit 0; check_mod_targets.py 167 engine checks + 41 alias rows + 3 Sprite.Create checks passed; sh -n run.sh passed; zipfile.testzip() passed. Not tested on a headset: the three pet level rows, Hatch Pet at Level, pet save and Supabase sync."
+          ],
+          "files": [
+            {
+              "name": "KestrelUGRootMenu/README.md",
+              "size": 88863
+            },
+            {
+              "name": "KestrelUGRootMenu/run.sh",
+              "size": 28836
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/libkestrel.so",
+              "size": 935848
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/rootbypass.js",
+              "size": 502694
+            }
+          ]
+        },
+        {
           "version": "1.2.18",
           "date": "2026-12-28",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.18/mods-1.2.18.zip",
