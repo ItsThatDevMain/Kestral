@@ -7743,7 +7743,7 @@
           "size": 26308080,
           "sha256": "deee7dd3bed89582baca469085e31abafe33729879caf4d867ae6cf7b1208c6b",
           "notes": [
-            "v1.2.14: verifying crash fix. Diagnostics Shield no longer patches SessionDiagnosticsMonitor.Activate or Handle; it patches only SessionDiagnosticsMonitor.Update to return at once, so the monitor never samples, Handle never runs and no Session Diagnostics event or diag_* super properties leave the game. The nine PlatformDiagnosticsSampler probes stay no-ops as a fallback. This removes every code patch from the login/verification path. run.sh root hiding keeps the App Safety PID, retries, re-injects on PID change and rechecks after launch (warning if hooks are not active). libs/libkestrel.so 859,232 bytes, SHA-256 461e90ac12ebf9ae45e37cc145269263f82edadd2a2c58074adc365da2e7e751; rootbypass.js, frida_injector, FRIDA-COPYING and kestrel_injector same bytes as v1.2.13. 34 rows and Catrine menu unchanged. Soundboard not included. Not tested on a headset."
+            "v1.2.14: verifying-step change (not verified on a headset; no log evidence yet). Diagnostics Shield no longer patches SessionDiagnosticsMonitor.Activate or Handle; it patches only SessionDiagnosticsMonitor.Update to return at once, so the monitor never samples, Handle never runs and no Session Diagnostics event or diag_* super properties leave the game. The nine PlatformDiagnosticsSampler probes stay no-ops as a fallback. This removes every code patch from the login/verification path. run.sh root hiding keeps the App Safety PID, retries, re-injects on PID change and rechecks after launch (warning if hooks are not active). libs/libkestrel.so 859,232 bytes, SHA-256 461e90ac12ebf9ae45e37cc145269263f82edadd2a2c58074adc365da2e7e751; rootbypass.js, frida_injector, FRIDA-COPYING and kestrel_injector same bytes as v1.2.13. 34 rows and Catrine menu unchanged. Soundboard not included. Not tested on a headset."
           ],
           "files": [
             {
@@ -8453,14 +8453,14 @@
       {
         "version": "2.1.9",
         "date": "2026-12-28",
-        "size": 247533,
-        "sha256": "9d1c68980a5103d727a19cbac743a8845c44e0b55981d9c5760796c4d1cb5c92",
+        "size": 243437,
+        "sha256": "c1017a8d0cb39d84fecbd50a4acb3ef39977af5e8a5e8d8f453288817cc68519",
         "notes": [
-          "Removed the wait step from the Launch pipeline: Kestrel now downloads, verifies, extracts and runs the pack without waiting for the game or its menu, so the pack installs and starts in one pass and does not depend on the game showing up first.",
-          "Preview mock: the removed wait step no longer exists in the mock task durations or error mapping; STUCK/FAILED now map to the run step.",
+          "Removed the wait step from the Launch pipeline: Kestrel now downloads, verifies, extracts and runs the pack without waiting for the game or its menu, so the pack installs and starts in one pass and does not depend on the game showing up first. The native PackBridge \"wait\" case and PackTasks.awaitReady() are removed too.",
+          "Dead wait path removed: the app no longer offers \"Keep waiting\" on a stuck start (selecting it used to call task(\"run\") again and restart the pack), and the native bridge no longer has the \"wait\" task or PackTasks.awaitReady(). The preview mock has no wait step; STUCK/FAILED map to run.",
           "Catalog sorts all games A to Z by name on load (app.js loadManifest, plus index.html for the website). New coming-soon cards: Big Ballers 26, Big Scary and Gym Class, each with cover art; all 13 games are in ABC order: Animal Company, Animal Rivals, Big Ballers 26, Big Scary, Eclipsed Terror, Gilla, Gorilla Tag, GRUM, Gym Class, MonkRot, Orion Drift, Scary Baboon, UG.",
           "Version 2.1.9 (versionCode 12): same package and signing key as 2.1.8; send only this build.",
-          "Checked on a PC on 2026-12-28 (PC only): build.sh exit 0 (javac -> R8 -> aapt2 -> pack -> zipalign -> apksigner), same signer e63a54d2..., apksigner verify OK (v3 scheme), zipalign -c 4 OK, aapt2 dump badging package com.kestrel.loader versionCode 12 versionName 2.1.9; APK 247,533 bytes, SHA-256 9d1c68980a5103d727a19cbac743a8845c44e0b55981d9c5760796c4d1cb5c92, 24 entries, testzip None; assets/app/app.js, index.html, native.js and styles.css equal ../kestrel/app byte for byte, assets/app/config.js says 2.1.9; node --check on ../kestrel/app/app.js OK. Not tested on a headset: the one-pass launch must be checked on the headset."
+          "Checked on a PC on 2026-12-28 (PC only): build.sh exit 0 (javac -> R8 -> aapt2 -> pack -> zipalign -> apksigner), same signer e63a54d2..., apksigner verify OK (v3 scheme), zipalign -c 4 OK, aapt2 dump badging package com.kestrel.loader versionCode 12 versionName 2.1.9; APK 243,437 bytes, SHA-256 9d1c68980a5103d727a19cbac743a8845c44e0b55981d9c5760796c4d1cb5c92, 24 entries, testzip None; assets/app/app.js, index.html, native.js and styles.css equal ../kestrel/app byte for byte, assets/app/config.js says 2.1.9; node --check on ../kestrel/app/app.js OK. Not tested on a headset: the one-pass launch must be checked on the headset."
         ]
       },
       {

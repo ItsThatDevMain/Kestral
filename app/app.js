@@ -539,7 +539,6 @@ async function start(g, v){
       job = null; render();
       const pick = await problem(code, kind, detail);
       if (stale()) return;
-      if (pick === "wait") continue;
       if (pick === "working") break;
       if (pick === "license"){ go("system"); return; }
       await quietStop(g); if (stale()) return;
@@ -652,7 +651,7 @@ function problem(code, kind, detail){
     } else {
       title = "Start script looks stuck";
       text = "It has not reported that the mods loaded. If they work in the game, choose It's working.";
-      btns = [["retry", "Try again"], ["wait", "Keep waiting"], ["working", "It's working"], ["close", "Stop"]];
+      btns = [["retry", "Try again"], ["working", "It's working"], ["close", "Stop"]];
     }
   } else     if (code === "MISSING"){
     if (kind === "restore" || kind === "uninstall"){
