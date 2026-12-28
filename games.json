@@ -5261,6 +5261,52 @@
       "cover": "games/ug/cover.webp",
       "versions": [
         {
+          "version": "1.2.9",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.9/mods-1.2.9.zip",
+          "entry": "KestrelUGRootMenu/run.sh",
+          "size": 27693610,
+          "sha256": "9cccf0b4d3ec78b7a5ced69dccd9f9f57cbc6086b3dba3dc5ff5c58651756a79",
+          "notes": [
+            "v1.2.9: crash fix after the v1.2.8 run (report: the game crashed when loading in). v1.2.8 headset logs (18:41 and 18:42): payload loaded into UG (pid 17406, then 19036), menu opened at 18:42:15 (menu drawn: 5708 verts), kestrel_diag.log readable with adb (mode 0660, 2,471 bytes), Y presses and the trigger (trig=1.00) in the diag file. Every [i] pointer line has over=0 and there is no [ui] line: clicks still never landed.",
+            "Crash cause: SEGV_ACCERR, fault addr = pc = SessionDiagnosticsMonitor.Activate entry (libil2cpp + 0x46C7484), called from GameLauncher.OnPlayFabLoginSuccess; the game closed at 18:41:53 and 18:42:31. Logcat auditd: avc denied { execmod } for libil2cpp.so from UnityMain at 18:41:35 and 18:42:15. ug_patch_mem did mprotect(RW) -> write -> mprotect(RX); SELinux refuses execute on a private file mapping after COW writes, so the code page stayed writable but not executable and the first call into a Diagnostics Shield patched method crashed.",
+            "Fix: ug_patch_mem does one mprotect(RWX) call, writes the 8 bytes with one 64-bit store, then mprotect(RX). The app domain has execmem and the page is already executable, so the RWX call is allowed and the RX restore has no execmod check. If RWX is refused nothing is written and the page stays executable; if the RX restore is refused the page stays RWX and still runs.",
+            "Pointer: while the panel is shown the ray uses the XR InputDevice pointer and aim poses (xr_hand_pose_slot) when they answer; the OVRInput pose and the XR device (grip) pose are only the fallback, so a grip-oriented ray cannot click rows the user does not point at. The first source that hits the panel wins and the last hitting source is tried first ([i] pointer ray hits from source <name> (i of n)). Pointer change lines now carry src=<source>/<n> and rrot=(x,y,z,w).",
+            "libs/libkestrel.so (908,112 bytes, SHA-256 26d487e90eea1438302bcc904c82ace5253649a3700046cfd638f943506781e9) changes from src/menu.cpp and src/ug_mods.h; run.sh starting line v1.2.9; README.md. libs/kestrel_injector is unchanged from v1.2.4 (2,251,896 bytes, SHA-256 bde18a583fc5f3b2ef9eddb53303659f4da1e45a3ea5576767534f569bc6fbf8); frida_injector, rootbypass.js and FRIDA-COPYING.txt are unchanged.",
+            "Checked on a PC: NDK build exit 0 (-Wall -Wextra); ug_dump/tools/check_mod_targets.py 119/119 engine checks, 41/41 alias rows and 3/3 Sprite.Create lookup checks; bash -n / sh -n pass; stub harness: normal start ends with INJECTION OK - MENU IS LIVE, crashed game ends with GAME CLOSED - NO MENU LOADED; zipfile.testzip() passes. Not tested on a headset: the RWX patch path and the new pointer sources can only be checked there."
+          ],
+          "files": [
+            {
+              "name": "KestrelUGRootMenu/README.md",
+              "size": 52408
+            },
+            {
+              "name": "KestrelUGRootMenu/run.sh",
+              "size": 31335
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/libkestrel.so",
+              "size": 908112
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.2.8",
           "date": "2026-12-27",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.8/mods-1.2.8.zip",
