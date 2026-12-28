@@ -14,6 +14,9 @@ import java.util.concurrent.TimeUnit;
 final class RootShell {
     /** Known root managers: package name, display name. */
     private static final String[][] MANAGERS = {
+        {"com.jamman.lucky", "Lucky"},
+        {"com.buffter.quest3sroot", "BUFFTER temp root"},
+        {"com.singularity.magisk", "Singularity Magisk"},
         {"com.sukisu.ultra", "SukiSU Ultra"},
         {"io.github.sukisu.ultra", "SukiSU Ultra"},
         {"com.sukisu.manager", "SukiSU"},
@@ -26,7 +29,8 @@ final class RootShell {
     /** su locations, tried in this order. */
     private static final String[] SU_PATHS = {
         "su", "/system/bin/su", "/system/xbin/su", "/sbin/su",
-        "/debug_ramdisk/su", "/data/adb/ksu/bin/su", "/data/adb/su/bin/su",
+        "/debug_ramdisk/su", "/data/adb/magisk/su", "/data/adb/su/bin/su",
+        "/data/adb/ksu/bin/su",
     };
 
     private final Context ctx;

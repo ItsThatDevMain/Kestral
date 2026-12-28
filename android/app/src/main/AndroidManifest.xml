@@ -5,6 +5,9 @@
 
     <!-- Lets the app see which root manager is installed, so it can open it. -->
     <queries>
+        <package android:name="com.jamman.lucky" />
+        <package android:name="com.buffter.quest3sroot" />
+        <package android:name="com.singularity.magisk" />
         <package android:name="com.sukisu.ultra" />
         <package android:name="io.github.sukisu.ultra" />
         <package android:name="com.sukisu.manager" />

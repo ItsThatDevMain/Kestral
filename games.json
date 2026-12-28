@@ -9,6 +9,186 @@
       "cover": "games/gorilla-tag/cover.webp",
       "versions": [
         {
+          "version": "1.0.12",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gorilla-tag-v1.0.12/mods-1.0.12.zip",
+          "entry": "run.sh",
+          "size": 25392429,
+          "sha256": "4e41b90b30e9babafebaffa7dcaeb6fa4358cb52d8bee7f2b401daa0a2d2c852",
+          "notes": [
+            "v1.0.12: newest root update and Catrine default theme for the Gorilla Tag menu. Theme 0 in src/seralyth_themes.ts is now Catrine (was Seralyth purple): board and menu background #0F0F0F, buttons #202123, pressed/accent #1676F3, text white. The applyTheme() fallbacks and the first custom menu name in src/seralyth.ts use Catrine too. Themes 1-64 are unchanged. libs/libseralyth.js rebuilt (980,057 bytes, SHA-256 32938bf47b884478edc90d30588dc95f3e1d16eded54385e5c335e9bc43728f6); build.sh calls npx --yes esbuild as a command when no local esbuild is found.",
+            "Root update: libs/rootbypass.js is rebuilt (494,501 bytes, SHA-256 f7abf68624497e483312c96a90640bd6fbca8ad7e365c202b0641a8949b1f782, MD5 dd5b61eeee5bc7c958b8688b5f4d09dc) with the Lucky, BUFFTER and Singularity packages, files, commands, new props, SuperUserSafetySignal overloads and SimpleFileInfoProvider probes; run.sh retries the App Safety injection once after 1 s when the first attempt fails.",
+            "Files: libs/libseralyth.js, libs/rootbypass.js, run.sh, build.sh, src/seralyth.ts, src/seralyth_themes.ts and README.md changed; libs/seralyth_injector is the same bytes as v1.0.11.",
+            "Checked on a PC on 2026-12-28 (PC only): JS bundle rebuilt with esbuild 0.25.10; node test/bypass-test.mjs passed 16 of 16 checks; sh -n run.sh passed; zipfile.testzip() passes. Not tested on a headset: the Catrine board on Gorilla Tag and the bypass with Lucky v2.2 / BUFFTER must be checked on a headset."
+          ],
+          "files": [
+            {
+              "name": "run.sh",
+              "size": 397
+            },
+            {
+              "name": "SeralythRootMenu/LICENSE",
+              "size": 35149
+            },
+            {
+              "name": "SeralythRootMenu/README.md",
+              "size": 11234
+            },
+            {
+              "name": "SeralythRootMenu/THIRD_PARTY_NOTICES.md",
+              "size": 2316
+            },
+            {
+              "name": "SeralythRootMenu/build.sh",
+              "size": 2054
+            },
+            {
+              "name": "SeralythRootMenu/run.sh",
+              "size": 32857
+            },
+            {
+              "name": "SeralythRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "SeralythRootMenu/libs/libseralyth.js",
+              "size": 980057
+            },
+            {
+              "name": "SeralythRootMenu/libs/rootbypass.js",
+              "size": 494501
+            },
+            {
+              "name": "SeralythRootMenu/libs/seralyth_injector",
+              "size": 58604792
+            },
+            {
+              "name": "SeralythRootMenu/libs/seralyth_injector.sha256",
+              "size": 84
+            },
+            {
+              "name": "SeralythRootMenu/src/frida-il2cpp-bridge.js",
+              "size": 162065
+            },
+            {
+              "name": "SeralythRootMenu/src/package.json",
+              "size": 317
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth.ts",
+              "size": 228987
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth_buttons.ts",
+              "size": 145309
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth_themes.ts",
+              "size": 11415
+            },
+            {
+              "name": "SeralythRootMenu/src/tsconfig.json",
+              "size": 244
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/api.ts",
+              "size": 8118
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/experimental_misc.ts",
+              "size": 28930
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_a.ts",
+              "size": 21084
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_b.ts",
+              "size": 29932
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_c.ts",
+              "size": 25669
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/master_admin.ts",
+              "size": 2185
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu2.ts",
+              "size": 29363
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu3.ts",
+              "size": 9792
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu_settings.ts",
+              "size": 28690
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/movement.ts",
+              "size": 41247
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/movement2.ts",
+              "size": 49612
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/overpowered_detected.ts",
+              "size": 3527
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/port3.ts",
+              "size": 54655
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/projectiles.ts",
+              "size": 30798
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety2.ts",
+              "size": 17631
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety3.ts",
+              "size": 9762
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety_important.ts",
+              "size": 22415
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings2.ts",
+              "size": 20378
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings3.ts",
+              "size": 18590
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings_misc.ts",
+              "size": 15042
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/sound_voice.ts",
+              "size": 6595
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals.ts",
+              "size": 52141
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals2.ts",
+              "size": 56337
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals3.ts",
+              "size": 37705
+            }
+          ]
+        },
+        {
           "version": "1.0.11",
           "date": "2026-12-27",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gorilla-tag-v1.0.11/mods-1.0.11.zip",
@@ -1863,6 +2043,50 @@
       "cover": "games/gilla/cover.webp",
       "versions": [
         {
+          "version": "1.0.17",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.17/mods-1.0.17.zip",
+          "entry": "GillaRootMenu/run.sh",
+          "size": 25169502,
+          "sha256": "2ff6b59dcf99ef005d42eb1dd2f30098fee4d2c50e48493a1eb64272b9d19bc8",
+          "notes": [
+            "v1.0.17: newest root update and Catrine theme for the Gilla menu. src/gilla_theme.h is replaced with the Catrine palette: near-black #0F0F0F panel and content sheet, #121212 rail, #181818 rail edge and groove, #202123 cards and hover pill, #2A2D31 borders and hover cards, #123A73 / #1A4A8F ON cards, #1676F3 accent (active pill, ON switch, ON bar, value chip), #4A97F7 hover border, white text and knob, #9AA0A6 dim text, #C9CDD4 text on cards. Layout and rows are unchanged.",
+            "Root update: libs/rootbypass.js is rebuilt (494,501 bytes, SHA-256 f7abf68624497e483312c96a90640bd6fbca8ad7e365c202b0641a8949b1f782, MD5 dd5b61eeee5bc7c958b8688b5f4d09dc) with the Lucky, BUFFTER and Singularity packages, files, commands, new props, SuperUserSafetySignal overloads and SimpleFileInfoProvider probes; run.sh retries the App Safety injection once after 1 s when the first attempt fails.",
+            "Files: libs/libgilla_rt.so (63,232 bytes, SHA-256 8b3e2f0522d6556f676e889f5dc94f87d577ff320a201e28079b63fabaa88638), libs/rootbypass.js, run.sh and README.md changed; libs/gilla_injector (rebuilt from the same source, same bytes as v1.0.16), libs/frida_injector and libs/FRIDA-COPYING.txt are unchanged.",
+            "Checked on a PC on 2026-12-28 (PC only): NDK build exit 0; node test/bypass-test.mjs passed 16 of 16 checks; sh -n run.sh passed; zipfile.testzip() passes. Not tested on a headset: the Catrine colours on the Gilla panel and the bypass with Lucky v2.2 / BUFFTER must be checked on a headset."
+          ],
+          "files": [
+            {
+              "name": "GillaRootMenu/README.md",
+              "size": 9283
+            },
+            {
+              "name": "GillaRootMenu/run.sh",
+              "size": 29318
+            },
+            {
+              "name": "GillaRootMenu/libs/gilla_injector",
+              "size": 455872
+            },
+            {
+              "name": "GillaRootMenu/libs/libgilla_rt.so",
+              "size": 63232
+            },
+            {
+              "name": "GillaRootMenu/libs/rootbypass.js",
+              "size": 494501
+            },
+            {
+              "name": "GillaRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "GillaRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.0.16",
           "date": "2026-12-27",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.16/mods-1.0.16.zip",
@@ -2400,6 +2624,167 @@
       "description": "Another Axiom's robot sports game in space.",
       "cover": "games/orion-drift/cover.webp",
       "versions": [
+        {
+          "version": "2.0.16",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/orion-drift-v2.0.16/mods-2.0.16.zip",
+          "entry": "OrionRootMenu/run.sh",
+          "restore": true,
+          "size": 26658605,
+          "sha256": "4a5da59a8a46916eadcdbcafcbdd01bdb33a3e00194f375f1abbb9d425749c5c",
+          "notes": [
+            "v2.0.16: newest root update and Catrine palette for the Orion Drift overlay menu. Default palette (preset 0, now named Catrine) uses window #0F0F0F, header/panel #181818, buttons and fields #202123, borders, hover and toggle-off #2A2D31, accent #1676F3 (hover blue #4A97F7), near-white text, #9AA0A6 dim text, danger #F2555A; default shape is window rounding 8, frame rounding 6, border 1.0, WindowPadding 12 x 9. Presets 1-3 and the menu layout/rows are unchanged.",
+            "Root update: libs/rootbypass.js is rebuilt (494,501 bytes, SHA-256 f7abf68624497e483312c96a90640bd6fbca8ad7e365c202b0641a8949b1f782, MD5 dd5b61eeee5bc7c958b8688b5f4d09dc) with the Lucky, BUFFTER and Singularity packages, files, commands, new props, SuperUserSafetySignal overloads and SimpleFileInfoProvider probes; run.sh retries the App Safety injection once after 1 s when the first attempt fails.",
+            "Files: libs/liborion_kestrel.so (1,274,464 bytes, SHA-256 fb82a13cc5789f6026e84c736e7306a319e0040a16d1edd96afcbb84d3f87b06), libs/rootbypass.js, run.sh and README.md changed; libs/liborion_rt.so, libs/orion_injector, libs/orion_obbpatch.jar and the paks are the same bytes as v2.0.15.",
+            "Checked on a PC on 2026-12-28 (PC only): NDK build exit 0; liborion_kestrel.so exports JNI_OnLoad; node test/bypass-test.mjs passed 16 of 16 checks; sh -n run.sh passed; zipfile.testzip() passes. Not tested on a headset: the Catrine overlay palette and the bypass with Lucky v2.2 / BUFFTER must be checked on a headset."
+          ],
+          "files": [
+            {
+              "name": "OrionRootMenu/README.md",
+              "size": 24662
+            },
+            {
+              "name": "OrionRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "OrionRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "OrionRootMenu/libs/liborion_kestrel.so",
+              "size": 1274464
+            },
+            {
+              "name": "OrionRootMenu/libs/liborion_rt.so",
+              "size": 11816
+            },
+            {
+              "name": "OrionRootMenu/libs/orion_injector",
+              "size": 459712
+            },
+            {
+              "name": "OrionRootMenu/libs/orion_obbpatch.jar",
+              "size": 12632
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.pak",
+              "size": 1080
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.ucas",
+              "size": 3192711
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.utoc",
+              "size": 3929
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/assets.txt",
+              "size": 1260
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/mod.txt",
+              "size": 106
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.ucas",
+              "size": 84544
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.utoc",
+              "size": 426
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/assets.txt",
+              "size": 36
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/mod.txt",
+              "size": 115
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.ucas",
+              "size": 84663
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.utoc",
+              "size": 426
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/assets.txt",
+              "size": 36
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/mod.txt",
+              "size": 79
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.ucas",
+              "size": 605386
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.utoc",
+              "size": 610
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/assets.txt",
+              "size": 76
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/mod.txt",
+              "size": 69
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/A2-Android_ASTC_DriftrinthClient_P.pak",
+              "size": 7742
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/A2-Android_ASTC_DriftrinthClient_P.ucas",
+              "size": 1026533
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/A2-Android_ASTC_DriftrinthClient_P.utoc",
+              "size": 2138
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/assets.txt",
+              "size": 793
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/mod.txt",
+              "size": 126
+            },
+            {
+              "name": "OrionRootMenu/libs/rootbypass.js",
+              "size": 494501
+            },
+            {
+              "name": "OrionRootMenu/mods.conf",
+              "size": 865
+            },
+            {
+              "name": "OrionRootMenu/mods.txt",
+              "size": 2111
+            },
+            {
+              "name": "OrionRootMenu/run.sh",
+              "size": 54692
+            }
+          ]
+        },
         {
           "version": "2.0.15",
           "date": "2026-12-27",
@@ -4884,6 +5269,54 @@
       "cover": "games/monkrot/cover.webp",
       "versions": [
         {
+          "version": "1.4.16",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/monkrot-v1.4.16/mods-1.4.16.zip",
+          "entry": "MonkRotMenu/run.sh",
+          "size": 25692723,
+          "sha256": "740017b062a2884008c6c1d09e07a85e9642350c82cbe2078f4b5528ce0d18a3",
+          "notes": [
+            "v1.4.16: newest root update and Catrine palette for the MonkRot overlay menu. Default palette (preset 0, now named Catrine) uses window #0F0F0F, header/panel #181818, buttons and fields #202123, borders, hover and toggle-off #2A2D31, accent #1676F3 (hover blue #4A97F7), near-white text, #9AA0A6 dim text, danger #F2555A; default shape is window rounding 8, frame rounding 6, border 1.0, WindowPadding 12 x 9. Presets 1-3 and the menu layout/rows are unchanged.",
+            "Root update: libs/rootbypass.js is rebuilt (494,501 bytes, SHA-256 f7abf68624497e483312c96a90640bd6fbca8ad7e365c202b0641a8949b1f782, MD5 dd5b61eeee5bc7c958b8688b5f4d09dc) with the Lucky, BUFFTER and Singularity packages, files, commands, new props, SuperUserSafetySignal overloads and SimpleFileInfoProvider probes; run.sh retries the App Safety injection once after 1 s when the first attempt fails.",
+            "Files: libs/libmonkrotoverlay.so (1,281,472 bytes, SHA-256 4fe9e4be5c4edbf9fff0389095db001f5cb67fa0a88eb4e5b018c5c2ee1c7472), libs/rootbypass.js, run.sh and README.md changed; libs/monkrotinjector is the same bytes as v1.4.15.",
+            "Checked on a PC on 2026-12-28 (PC only): NDK build exit 0; libmonkrotoverlay.so exports JNI_OnLoad; node test/bypass-test.mjs passed 16 of 16 checks; sh -n run.sh passed; zipfile.testzip() passes. Not tested on a headset: the Catrine overlay palette and the bypass with Lucky v2.2 / BUFFTER must be checked on a headset."
+          ],
+          "files": [
+            {
+              "name": "MonkRotMenu/README.md",
+              "size": 27135
+            },
+            {
+              "name": "MonkRotMenu/run.sh",
+              "size": 28100
+            },
+            {
+              "name": "MonkRotMenu/monkrot_pc.py",
+              "size": 5135
+            },
+            {
+              "name": "MonkRotMenu/libs/libmonkrotoverlay.so",
+              "size": 1281472
+            },
+            {
+              "name": "MonkRotMenu/libs/monkrotinjector",
+              "size": 443648
+            },
+            {
+              "name": "MonkRotMenu/libs/rootbypass.js",
+              "size": 494501
+            },
+            {
+              "name": "MonkRotMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "MonkRotMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.4.15",
           "date": "2026-12-26",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/monkrot-v1.4.15/mods-1.4.15.zip",
@@ -4895,7 +5328,7 @@
             "v1.4.15 PC switch: shut off the mods from the computer while using them live. While the game runs, the computer creates /data/local/tmp/monkrot_mods_off over adb (python monkrot_pc.py off in MonkRotMenu/, or: adb shell \"echo off > /data/local/tmp/monkrot_mods_off; chmod 644 /data/local/tmp/monkrot_mods_off\"); python monkrot_pc.py on (or adb shell \"rm -f /data/local/tmp/monkrot_mods_off\") turns the mods back on; python monkrot_pc.py status shows the switch state and if MonkRot is running (-s SERIAL for more than one headset). The script only creates or removes that one file on the headset; the pack only reads it.",
             "How the PC switch works: the wire (Apply) checks the file at most five times a second (0.2 s). While it exists it applies the menu default state instead of the menu: stock Player values come back, ghost Fly goes off (set_ghostflying(false)), the platform cube is destroyed, Master Volume goes back to 100 % (AudioListener.volume 1.0), Loud Music is switched off (hush values restored), stick fly stops; Clear Momentum, Launch, Teleport, Move Platform Here and Unlock All Cosmetics are skipped while off and one-shot counters clicked while off never fire later. Unlock All Cosmetics already used stays on the headset: it is a one-time save in the game's own shop list (shop_fake_owned), not a live mod. Menu choices stay in memory; removing the file re-applies them on the next frame. The menu footer shows 'PC SWITCH: MODS OFF' in the danger colour instead of the active count while the file exists. Logs in /data/local/tmp/monkrot_wire.log: 'wire: PC switch OFF - all mods off, stock values put back', 'wire: PC switch ON - mods active again'. run.sh removes the switch file at launch so every run starts with mods on. The 40 guard hooks (11 classes) are unchanged and stay on while the switch is off.",
             "libmonkrotoverlay.so rebuilt: 1,282,384 bytes, SHA-256 b68212c23569c4bc795adab0aa02fac8fb68b0cd1fe2fe3719b448eff1b2bbf5; all PT_LOAD 0x4000, JNI_OnLoad at 0x5f838; menu label v1.4.15 (footer shows PC SWITCH: MODS OFF while the switch file exists). monkrotinjector unchanged (443,648 bytes, SHA-256 fbeb2d99fbcee3f22f2e94ca721ee0ef2c7b73c14fd6eb0103d699fd26fe9edb); rootbypass.js, frida_injector and FRIDA-COPYING.txt unchanged. run.sh v1.4.15 text (27,857 bytes; removes the switch file at launch), new MonkRotMenu/monkrot_pc.py (5,135 bytes), MonkRotMenu/README.md 25,035 bytes and monkrot_overlay/README.md updated",
-            "Pack files (8, top folder MonkRotMenu/, 27,049,629 bytes, SHA-256 62bd6f4902405ea8ecc67febfa12492f9afc0e7cd08675228f62ed09e3d23679): MonkRotMenu/README.md (25,035), MonkRotMenu/run.sh (27,857), MonkRotMenu/monkrot_pc.py (5,135), MonkRotMenu/libs/libmonkrotoverlay.so (1,282,384), MonkRotMenu/libs/monkrotinjector (443,648), MonkRotMenu/libs/rootbypass.js (491,119), MonkRotMenu/libs/frida_injector (58,604,792), MonkRotMenu/libs/FRIDA-COPYING.txt (2,416)",
+            "Pack files (8, top folder MonkRotMenu/, 27,049,629 bytes, SHA-256 62bd6f4902405ea8ecc67febfa12492f9afc0e7cd08675228f62ed09e3d23679): MonkRotMenu/README.md (25,035), MonkRotMenu/run.sh (27,857), MonkRotMenu/monkrot_pc.py (5,135), MonkRotMenu/libs/libmonkrotoverlay.so (1,282,384), MonkRotMenu/libs/monkrotinjector (443,648), MonkRotMenu/libs/rootbypass.js (494,501), MonkRotMenu/libs/frida_injector (58,604,792), MonkRotMenu/libs/FRIDA-COPYING.txt (2,416)",
             "v1.4.15 checks on this PC: overlay NDK build exit 0 (no new warnings), JNI_OnLoad exported, all PT_LOAD 0x4000, new strings in the .so (v1.4.15, PC SWITCH: MODS OFF, wire: PC switch check failed (errno %d) on %s, wire: PC switch OFF - all mods off, stock values put back, wire: PC switch ON - mods active again, /data/local/tmp/monkrot_mods_off), sh -n / bash -n / bash --posix -n, monkrot_pc.py syntax check and a mocked-adb run (status / off / status / on / status, not-running note), zipfile.testzip(), zip contents equal the working files. Not tested on a headset: the switch file check, the stock restore and the footer marker; logs /data/local/tmp/monkrot_wire.log, /data/local/tmp/monkrot_overlay.log, /data/local/tmp/MonkRotMenu.run.log"
           ]
         },
@@ -4911,7 +5344,7 @@
             "v1.4.14 stealth (peer verify guard): after v1.4.13 the local detectors were hooked, but Photon.VR.Security.peerverify was not. It is the peer attest exchange: it reads the session attestation static peerverify.sessionattest; boot creates the component, Awake / Update (o648, o649, o650, o651) pick up to minpeers 3 players every broadcastevery 120 s and send a binary packet built by o652 (it reads sessionattest); the receiver (o653) calls verifyattest(peerid, attest), a signed server call; a bad or missing peer attest ends in o656(peerid, reason, hash) -> send(...), a signed peerverify.body report about that player. Other players could verify this headset and report it to the server even when every local check passed. New guard hooks (11 new, 40 total in 11 classes): peerverify.Update no-op (the running component adds no callbacks, sends no packet and runs no peer pick timer); peerverify.o653 no-op (incoming peer packets dropped, verifyattest never starts); peerverify.o656 no-op (never report a peer); peerverify.o648 / o649 / o650 / o651 / o654 / o655 no-op (callback setup, peer pick and sweep); peerverify.boot / Awake no-op too (they only matter when the payload loads before startup; the pack usually injects after RuntimeInitializeOnLoadMethod ran). The client does not send its attestation to peers, does not verify peers and never sends peer reports about other players.",
             "moderation is the server player report / mute / room queue; its only app-block notice path (moderation.o578) stays covered by the ReplicatorNotice.Show filter and it is not a local detector. The guard still does not touch Meta app attestation (DeviceApplicationIntegrity), shiftnative.attest or the ShiftAuth login / ticket flow (in memory only, nothing written to the game folder, no fake ticket, session or attestation). The class log line now ends with peerverify=.. (11 classes) and the count line is 'guard: N of 40 hooks active'",
             "libmonkrotoverlay.so rebuilt: 1,281,120 bytes, SHA-256 572cb2aa1ef2b6df36c0172fe4b6512914b518f6a36aa01eeb6b8ba2ea83beff; all PT_LOAD 0x4000, JNI_OnLoad at 0x5f608; menu label v1.4.14. monkrotinjector unchanged (443,648 bytes, SHA-256 fbeb2d99fbcee3f22f2e94ca721ee0ef2c7b73c14fd6eb0103d699fd26fe9edb); rootbypass.js, frida_injector and FRIDA-COPYING.txt unchanged. run.sh v1.4.14 text (27,334 bytes), MonkRotMenu/README.md 21,872 bytes and monkrot_overlay/README.md updated",
-            "Pack files (7, top folder MonkRotMenu/, 27,045,685 bytes, SHA-256 bea35fec93beadb4969bbb25c3092b046693959a0b361d726d9442a3ca8e33f5): MonkRotMenu/README.md (21,872), MonkRotMenu/run.sh (27,334), MonkRotMenu/libs/libmonkrotoverlay.so (1,281,120), MonkRotMenu/libs/monkrotinjector (443,648), MonkRotMenu/libs/rootbypass.js (491,119), MonkRotMenu/libs/frida_injector (58,604,792), MonkRotMenu/libs/FRIDA-COPYING.txt (2,416)",
+            "Pack files (7, top folder MonkRotMenu/, 27,045,685 bytes, SHA-256 bea35fec93beadb4969bbb25c3092b046693959a0b361d726d9442a3ca8e33f5): MonkRotMenu/README.md (21,872), MonkRotMenu/run.sh (27,334), MonkRotMenu/libs/libmonkrotoverlay.so (1,281,120), MonkRotMenu/libs/monkrotinjector (443,648), MonkRotMenu/libs/rootbypass.js (494,501), MonkRotMenu/libs/frida_injector (58,604,792), MonkRotMenu/libs/FRIDA-COPYING.txt (2,416)",
             "v1.4.14 checks on this PC: overlay NDK build exit 0, JNI_OnLoad exported, all PT_LOAD 0x4000, new guard strings in the .so (peerverify.boot .. peerverify.o656 incl. peerverify.o653, peerverify=%d, v1.4.14), every hooked method name/arg count against the 0.9.9 dump (peerverify: boot / Awake / Update / o648 / o649 / o650 / o651(float) / o653(PlayerRef, byte[]) / o654 / o655 / o656(string, string, string)), sh -n / bash -n, zipfile.testzip(), zip contents equal the working files, catalog and zip numbers from the real files. Not tested on a headset: the peerverify hooks. No auth change: in memory only, nothing written to the game folder, no fake ticket, session or attestation"
           ]
         },
@@ -4927,7 +5360,7 @@
             "v1.4.13 stealth (detection fix): the guard now also covers the detector classes that were not hooked. New hooks: rootscan.scan(from) (real scan runs, then the result is cleaned), rootscan.ensure() (same), rootscan.kick() (no-op), shiftnative.singularityproc() -> false, shiftnative.get_hasreport() -> false, shiftnative.report(...) -> null (the native report builder in libshiftrot; nativereport.make then uses its managed path, which is clean with these hooks); the assembly / mod-file watcher scriptguard (boot, Awake, Update, o737 -> no-op), the Singularity package check singudetect (boot, Awake, Update -> no-op), the report builder nativereport (prepare, serversaid -> no-op; ShiftAuth calls serversaid when a heartbeat reply asks for a report) and the maps / device scanner headsetscan (start, look -> no-op, strange -> false). A report that is still built comes only from the cleaned checks (rootscan, shiftnative, headsetscan) and shows nothing. The classes log line lists 10 classes (rootscan shiftnative ShiftAuth modblock notice scriptguard singudetect nativereport headsetscan bodywatch) and the count line is 'guard: N of 29 hooks active'",
             "v1.4.13 heartbeat clamp: MonkRot.bodywatch.take(out bodynumbers) tracks place, velocity, fastest, moved, reach and height (metres / m/s) and ShiftAuth.o274 calls it for every heartbeat; ShiftAuth.o275 writes the values into beatbody / roombeat as x100 cm ints (px py pz vx vy vz top moved reach high), and ShiftAuth.judgebeat turns the server reply into beatverdict (gonesoft, gonehard, banned, revoked, kicked). bodywatch.take calls the real method and then clamps the struct: place steps toward the real place at most 6 m/s, the velocity vector and fastest are capped at 6 m/s, moved <= 6 m/s x seconds since the last take, reach <= 1 m, height <= 10 m (NaN -> 0 / -1, height keeps the stock -1 no-floor value). The server sees normal-player numbers while Fly, Joystick Fly, Teleport, Launch, speed and arm-reach mods are on",
             "libmonkrotoverlay.so rebuilt: 1,280,192 bytes, SHA-256 721346c4925725469c935f837637c7f0ebba92a2aab2903635ffaec13571f3d4; all PT_LOAD 0x4000, JNI_OnLoad at 0x5f518; menu label v1.4.13. monkrotinjector unchanged (443,648 bytes, SHA-256 fbeb2d99fbcee3f22f2e94ca721ee0ef2c7b73c14fd6eb0103d699fd26fe9edb); rootbypass.js, frida_injector and FRIDA-COPYING.txt unchanged. run.sh v1.4.13 text (27,334 bytes), MonkRotMenu/README.md 20,815 bytes and monkrot_overlay/README.md updated",
-            "Pack files (7, top folder MonkRotMenu/, 27,044,920 bytes, SHA-256 a51a25bdb98de9aaac2aabb7347466edb1830954e3cad6bef68cc17c3a6d8454): MonkRotMenu/README.md (20,815), MonkRotMenu/run.sh (27,334), MonkRotMenu/libs/libmonkrotoverlay.so (1,280,192), MonkRotMenu/libs/monkrotinjector (443,648), MonkRotMenu/libs/rootbypass.js (491,119), MonkRotMenu/libs/frida_injector (58,604,792), MonkRotMenu/libs/FRIDA-COPYING.txt (2,416)",
+            "Pack files (7, top folder MonkRotMenu/, 27,044,920 bytes, SHA-256 a51a25bdb98de9aaac2aabb7347466edb1830954e3cad6bef68cc17c3a6d8454): MonkRotMenu/README.md (20,815), MonkRotMenu/run.sh (27,334), MonkRotMenu/libs/libmonkrotoverlay.so (1,280,192), MonkRotMenu/libs/monkrotinjector (443,648), MonkRotMenu/libs/rootbypass.js (494,501), MonkRotMenu/libs/frida_injector (58,604,792), MonkRotMenu/libs/FRIDA-COPYING.txt (2,416)",
             "v1.4.13 checks on this PC: overlay NDK build exit 0, JNI_OnLoad exported, all PT_LOAD 0x4000, new guard strings in the .so (10-class log format, scriptguard.Update, singudetect.Update, nativereport.serversaid, headsetscan.strange, bodywatch.take, v1.4.13), every hooked method name/arg count against the 0.9.9 dump, bodywatch.take copies its 0x28+ byte struct to the out pointer and ShiftAuth.o275 reads the same layout, nativereport.serversaid is called from ShiftAuth at 0x2A18FC4, sh -n / bash -n, zipfile.testzip(), zip contents equal the working files, catalog and zip numbers from the real files. Not tested on a headset: the new stealth hooks and the heartbeat clamp. No auth change: in memory only, nothing written to the game folder, no fake ticket, session or attestation"
           ]
         },
@@ -4947,7 +5380,7 @@
             "v1.4.12 launch + teleport (Movement): Launch Power 5-50 m/s, Launch Up / Launch Forward turn Fly off and set the Rigidbody velocity once; Teleport Distance 1-30 m, Teleport Up / Down call Player.teleport(Vector3) (0x2D209EC in 0.9.9). Logs: 'wire: launch up .. m/s', 'wire: teleport .. m -> (x, y, z)'",
             "v1.4.12 grip detail (Hands) and wider ranges: Raycast Distance (raycastdistance 0x94), Unstick Distance (unstickdistance 0xA0), Teleport Threshold (teleportthreshold 0xA8), Stick Depth (stickdepth 0xC0), Pop Distance (popdistance 0xD8), Stuck Distance (stuckdistance 0xDC), Stump Probe (stumpprobe 0xF8), Startup Timeout (startuptimeout 0x108), Left Hand Off (lefthandoff 0x15B), Right Hand Off (righthandoff 0x15C); wider sliders: Jump Multiplier 20x, Max Jump Speed 60, Speed Cap 100, Velocity Limit 100, Arm Reach 5x, Rise Cap 100, Ghost Max 60, Ghost Gain 20, Ghost Drag 10, Ghost Point Speed 60, Gravity 100, Slide Control 10, Slide Speed Limit 3, Ice Acceleration 50, Ice Max Speed 50. Profiles zero every one-shot counter on save and keep the live ones on load. Menu label v1.4.12; new pages Platform / Music / Shop",
             "libmonkrotoverlay.so rebuilt: 1,276,848 bytes, SHA-256 fa796fd79e49aed49eb2304df258a8e3a20cc3b75d3921f365df6c1fc79425a6; all PT_LOAD 0x4000, JNI_OnLoad at 0x5f188; the same 10 guard hooks in 5 classes with hook read-back are unchanged. monkrotinjector unchanged (443,648 bytes, SHA-256 fbeb2d99fbcee3f22f2e94ca721ee0ef2c7b73c14fd6eb0103d699fd26fe9edb); rootbypass.js, frida_injector and FRIDA-COPYING.txt unchanged. run.sh v1.4.12 text (27,334 bytes), MonkRotMenu/README.md 19,190 bytes and monkrot_overlay/README.md updated",
-            "Pack files (7, top folder MonkRotMenu/, 27,042,782 bytes, SHA-256 ad8d5c904fffee38b28a4d0654cf1c03c0970e433f49a2790303b4749ca92f61): MonkRotMenu/README.md (19,190), MonkRotMenu/run.sh (27,334), MonkRotMenu/libs/libmonkrotoverlay.so (1,276,848), MonkRotMenu/libs/monkrotinjector (443,648), MonkRotMenu/libs/rootbypass.js (491,119), MonkRotMenu/libs/frida_injector (58,604,792), MonkRotMenu/libs/FRIDA-COPYING.txt (2,416)",
+            "Pack files (7, top folder MonkRotMenu/, 27,042,782 bytes, SHA-256 ad8d5c904fffee38b28a4d0654cf1c03c0970e433f49a2790303b4749ca92f61): MonkRotMenu/README.md (19,190), MonkRotMenu/run.sh (27,334), MonkRotMenu/libs/libmonkrotoverlay.so (1,276,848), MonkRotMenu/libs/monkrotinjector (443,648), MonkRotMenu/libs/rootbypass.js (494,501), MonkRotMenu/libs/frida_injector (58,604,792), MonkRotMenu/libs/FRIDA-COPYING.txt (2,416)",
             "v1.4.12 checks on this PC: overlay NDK build exit 0 (monkrotwire.cpp without warnings), JNI_OnLoad exported, all PT_LOAD 0x4000, new strings in the .so, the loader exports xrGetActionStateVector2f, the 0.9.9 dump has every new method/field, the 0.9.9 libil2cpp.so has get_isEditor as mov w0, wzr; ret at 0x613E1AC and Vector3 in s0-s2 for get_position / get_forward / set_linearVelocity, sh -n / bash -n / bash --posix -n, zipfile.testzip(), zip contents equal the working files, catalog and zip numbers from the real files. Not tested on a headset: the stick action and stick fly, the platform and its collision with the Player, Launch/Teleport, Master Volume / Loud Music, Unlock All Cosmetics. No auth change: in memory only, nothing written to the game folder, no fake ticket, session or attestation"
           ]
         },
@@ -4965,7 +5398,7 @@
             "v1.4.11 new mods (all local Player): Rise Cap (risecap 0xD4), Grip Precision (defaultprecision 0xA4), Stuck Seconds (stuckseconds 0xE0), Slide Speed Limit (slidevelocitylimit 0x90), Ice Acceleration (iceacceleration 0xC8), Ghost Drag (ghostdrag 0xE8), Ghost Point Speed (ghostpointspeed 0xF0), Plain Arms (plainarms 0x15D) and a Clear Momentum button (Player.clearmomentum 0x2D1BDC4). Movement Reset also restores the three new sliders",
             "v1.4.11 menu cleanup: the old Cosmetics, Visuals (Fullbright/Brightness) and HUD pages and the Hand Scale slider were removed from the menu because they had no game code behind them (their State fields went too), so every menu item now changes the local Player or the menu; profile save/load no longer carries the Clear Momentum counter, so loading a profile cannot fire clearmomentum. The wire now takes its menu defaults from a default-constructed State and starts Fly from the menu value, so the game's own ghost state is never changed on capture",
             "libmonkrotoverlay.so rebuilt: 1,236,440 bytes, SHA-256 f1ccf6a800590f08d2fce1f71d0c4ecfd9095bbff220dd8f6b69eed100f60a90; all PT_LOAD 0x4000, JNI_OnLoad at 0x5c998; the same 10 guard hooks in 5 classes with hook read-back are unchanged. monkrotinjector unchanged (443,648 bytes, SHA-256 fbeb2d99fbcee3f22f2e94ca721ee0ef2c7b73c14fd6eb0103d699fd26fe9edb); rootbypass.js, frida_injector and FRIDA-COPYING.txt unchanged. run.sh v1.4.11 text (27,334 bytes), MonkRotMenu/README.md 13,865 bytes and monkrot_overlay/README.md updated",
-            "Pack files (7, top folder MonkRotMenu/, 27,028,373 bytes, SHA-256 a1b3c408eb2e71369ed8b32c56b149d6e38846506e48d81f5c37210daaaa8ace): MonkRotMenu/README.md (13,865), MonkRotMenu/run.sh (27,334), MonkRotMenu/libs/libmonkrotoverlay.so (1,236,440), MonkRotMenu/libs/monkrotinjector (443,648), MonkRotMenu/libs/rootbypass.js (491,119), MonkRotMenu/libs/frida_injector (58,604,792), MonkRotMenu/libs/FRIDA-COPYING.txt (2,416)",
+            "Pack files (7, top folder MonkRotMenu/, 27,028,373 bytes, SHA-256 a1b3c408eb2e71369ed8b32c56b149d6e38846506e48d81f5c37210daaaa8ace): MonkRotMenu/README.md (13,865), MonkRotMenu/run.sh (27,334), MonkRotMenu/libs/libmonkrotoverlay.so (1,236,440), MonkRotMenu/libs/monkrotinjector (443,648), MonkRotMenu/libs/rootbypass.js (494,501), MonkRotMenu/libs/frida_injector (58,604,792), MonkRotMenu/libs/FRIDA-COPYING.txt (2,416)",
             "No auth change: in memory only, nothing written to the game folder, no fake ticket, session or attestation, Meta app attestation untouched. Use with Kestrel app 2.1.7 or newer. v1.4.10, v1.4.9, v1.4.8, v1.4.7, v1.4.6, v1.4.5, v1.4.4 and v1.4.3 stay in the catalog as older editions",
             "Tested on a PC only (overlay NDK build exit 0, JNI_OnLoad exported, PT_LOAD 0x4000, new strings in the .so, loader exports xrGetActionStateBoolean, libil2cpp exports il2cpp_field_static_get_value, 0.9.9 dump has GorillaLocomotion.Player with Update/set_ghostflying/get_ghostflying/clearmomentum and the new fields at the listed offsets, sh -n, dash -n, bash -n, bash --posix -n, zipfile.testzip, catalog and zip numbers from the real files); NOT tested on a headset: the class lookup, the field writes and restore, the new mods, the X/Y/A/B button and the pointer. If a mod still does nothing, send /data/local/tmp/monkrot_wire.log, /data/local/tmp/monkrot_overlay.log (input lines, btn=..) and /data/local/tmp/MonkRotMenu.run.log"
           ]
@@ -4984,7 +5417,7 @@
             "v1.4.10 pointer: either controller can point and click (right first, then left), X closes the menu and a new trigger press of either hand reopens it. New log lines in /data/local/tmp/monkrot_overlay.log: 'input: action set + hand actions created (set=.. aim=.. select=..)', 'input: bindings suggested for <profile> (N game + 4 ours)' or 'input: bindings for <profile> failed (..), game bindings only: ..', 'input: action sets attached (game sets N + ours, result ..)', 'input: aim action spaces created (left=.. right=..)', 'input: syncing our action set with the game (game sets N + ours, result ..)' and 'input: left loc=.. flags=0x.. res=.. trig=.. act=.. | right loc=.. flags=0x.. res=.. trig=.. act=.. | hit L=.. R=.. pointer=.. down=.. open=..' (first 60 changes)",
             "v1.4.10 launcher: an auto-launch run waits 65 s for the injector and 65 s for the menu (--manual keeps 240 s) so the script ends inside the Kestrel app's 180 s wait; a progress line is printed every 20 s even in silent mode (the app treats 60 s without output as stuck); if the game process disappears during startup the script stops at once, kills the injector, dumps the device log and prints 'MONKROT CLOSED - NO MENU LOADED' (also if the game closes while it waits for the menu-ready line)",
             "libmonkrotoverlay.so rebuilt: 1,233,752 bytes, SHA-256 7611d98f698cf7d5b98d9b8908105501fabaa313c24637334e4f9b00e2982607; all PT_LOAD 0x4000, JNI_OnLoad at 0x5c9e8; the same 10 guard hooks in 5 classes with hook read-back and the Player wire are unchanged. monkrotinjector unchanged (443,648 bytes, SHA-256 fbeb2d99fbcee3f22f2e94ca721ee0ef2c7b73c14fd6eb0103d699fd26fe9edb); rootbypass.js, frida_injector and FRIDA-COPYING.txt unchanged. run.sh v1.4.10 text (27,334 bytes), MonkRotMenu/README.md 12,119 bytes and monkrot_overlay/README.md updated",
-            "Pack files (7, top folder MonkRotMenu/, 27,026,163 bytes, SHA-256 d95b1de43de4eb2bc59690b87328b45ce45c063f88ab374037e8a32803244b9c): MonkRotMenu/README.md (12,119), MonkRotMenu/run.sh (27,334), MonkRotMenu/libs/libmonkrotoverlay.so (1,233,752), MonkRotMenu/libs/monkrotinjector (443,648), MonkRotMenu/libs/rootbypass.js (491,119), MonkRotMenu/libs/frida_injector (58,604,792), MonkRotMenu/libs/FRIDA-COPYING.txt (2,416)",
+            "Pack files (7, top folder MonkRotMenu/, 27,026,163 bytes, SHA-256 d95b1de43de4eb2bc59690b87328b45ce45c063f88ab374037e8a32803244b9c): MonkRotMenu/README.md (12,119), MonkRotMenu/run.sh (27,334), MonkRotMenu/libs/libmonkrotoverlay.so (1,233,752), MonkRotMenu/libs/monkrotinjector (443,648), MonkRotMenu/libs/rootbypass.js (494,501), MonkRotMenu/libs/frida_injector (58,604,792), MonkRotMenu/libs/FRIDA-COPYING.txt (2,416)",
             "No auth change: in memory only, nothing written to the game folder, no fake ticket, session or attestation, Meta app attestation untouched. Use with Kestrel app 2.1.7 or newer. v1.4.9, v1.4.8, v1.4.7, v1.4.6, v1.4.5, v1.4.4 and v1.4.3 stay in the catalog as older editions",
             "Tested on a PC only (overlay NDK build exit 0, JNI_OnLoad exported, PT_LOAD 0x4000, new log strings in the .so, sh -n, dash -n, bash -n, bash --posix -n, zipfile.testzip, catalog and zip numbers from the real files); NOT tested on a headset: the v1.4.9 launch crash happened on a headset and the v1.4.10 fix and pointer/trigger are unverified. If MonkRot still crashes on launch, send /data/local/tmp/monkrot_overlay.log, /data/local/tmp/MonkRotMenu.run.log and the device log"
           ]
@@ -5003,7 +5436,7 @@
             "v1.4.9 pointer: either controller can point and click (right first, then left). The trigger is read per hand with xrGetActionStateFloat(subactionPath = hand path; press over 0.55, release under 0.45), the ray is cast from that hand's aim space in the panel's own space, X closes the menu and a new trigger press of either hand reopens it. New log lines in /data/local/tmp/monkrot_overlay.log: 'hook: wrapped xrSuggestInteractionProfileBindings', 'input: action set + hand actions created (set=.. aim=.. select=..)', 'input: bindings merged into <profile> (N game + 4 ours)' or 'input: merged bindings for <profile> failed (..), game bindings only: ..', 'input: action sets attached (game sets N + ours, result ..)', 'input: aim action spaces created (left=.. right=..)', 'input: syncing our action set with the game (game sets N + ours, result ..)' and 'input: left loc=.. flags=0x.. res=.. trig=.. act=.. | right loc=.. flags=0x.. res=.. trig=.. act=.. | hit L=.. R=.. pointer=.. down=.. open=..' (logged when the input picture changes, first 60 changes)",
             "libmonkrotoverlay.so rebuilt: 1,232,952 bytes, SHA-256 8e23d0d7147d08f39e7d15ce316b8692097a5f48ee92dd287552826059f34865; all PT_LOAD 0x4000, JNI_OnLoad exported at 0x5c930; the same 10 guard hooks in 5 classes with hook read-back and the Player wire are unchanged. monkrotinjector unchanged (443,648 bytes, SHA-256 fbeb2d99fbcee3f22f2e94ca721ee0ef2c7b73c14fd6eb0103d699fd26fe9edb); rootbypass.js, frida_injector and FRIDA-COPYING.txt unchanged",
             "run.sh banner and start line v1.4.9 (25,327 bytes, same bytes otherwise); MonkRotMenu/README.md (11,236 bytes) and monkrot_overlay/README.md updated. The loader line still reads 'loader: hooks installed (..., actions=1)' and now counts every input function the overlay needs (action set, action, suggest, stringToPath, createActionSpace, locateSpace, getActionStateFloat, destroyActionSet)",
-            "Pack files (7, top folder MonkRotMenu/, 27,025,168 bytes, SHA-256 8cbd1474b381cbafb69f5de01f4a50cf3dd0d297525370c7f01503af7aeb2027): MonkRotMenu/README.md (11,236), MonkRotMenu/run.sh (25,327), MonkRotMenu/libs/libmonkrotoverlay.so (1,232,952), MonkRotMenu/libs/monkrotinjector (443,648), MonkRotMenu/libs/rootbypass.js (491,119), MonkRotMenu/libs/frida_injector (58,604,792), MonkRotMenu/libs/FRIDA-COPYING.txt (2,416)",
+            "Pack files (7, top folder MonkRotMenu/, 27,025,168 bytes, SHA-256 8cbd1474b381cbafb69f5de01f4a50cf3dd0d297525370c7f01503af7aeb2027): MonkRotMenu/README.md (11,236), MonkRotMenu/run.sh (25,327), MonkRotMenu/libs/libmonkrotoverlay.so (1,232,952), MonkRotMenu/libs/monkrotinjector (443,648), MonkRotMenu/libs/rootbypass.js (494,501), MonkRotMenu/libs/frida_injector (58,604,792), MonkRotMenu/libs/FRIDA-COPYING.txt (2,416)",
             "No auth change: in memory only, nothing written to the game folder, no fake ticket, session or attestation, Meta app attestation untouched. Use with Kestrel app 2.1.7 or newer. v1.4.8, v1.4.7, v1.4.6, v1.4.5, v1.4.4 and v1.4.3 stay in the catalog as older editions",
             "Tested on a PC only (overlay NDK build exit 0, JNI_OnLoad exported, PT_LOAD 0x4000, new log strings in the .so, the Khronos loader exports every input function the overlay uses and libUnityOpenXR.so names xrSuggestInteractionProfileBindings / xrAttachSessionActionSets / xrSyncActions / xrCreateActionSpace / xrLocateSpace / xrGetActionStateFloat / xrDestroyActionSet, OpenXR profile check (the Touch profiles have no /input/trigger/click, so the float /input/trigger/value is used), sh -n, dash -n, bash --posix -n, zipfile.testzip, catalog and zip numbers from the real files); NOT tested on a headset. If the pointer still does not show, send /data/local/tmp/monkrot_overlay.log (the input: lines show where it stops) and /data/local/tmp/MonkRotMenu.run.log"
           ]
@@ -5022,7 +5455,7 @@
             "Menu panel: 1.6 x 0.9 m OpenXR quad layer 1.35 m ahead of the head and 0.06 m below eye line (a VIEW reference space located in the projection layer's space each frame), so it is visible in any scene; Undock keeps the last pose in the game's space, Dock attaches it to the head again. The raycast works in the panel's own space (+Z to the viewer), right controller aim + trigger; X closes the menu and a new trigger press reopens it (the trigger is read every frame, also when the ray misses the panel; the press that clicked X does not reopen it). The quad's space is looked up by layer type (first projection layer). Swapchain format from xrEnumerateSwapchainFormats (VK_FORMAT_R8G8B8A8_SRGB, else VK_FORMAT_R8G8B8A8_UNORM). HookDestroySession tears the overlay's swapchain, Vulkan objects and ImGui context down before the real call so a new session rebuilds them; first frame logs 'overlay: first menu frame submitted (game layers N + 1, docked=1)'; the 'overlay: ImGui + Vulkan ready' line keeps its text",
             "libmonkrotoverlay.so rebuilt: 1,227,544 bytes, SHA-256 5851c98d7c844e591c956d2dfcf2ecf9e6ec499ff01cab49be3dd686fa3b97a9; all PT_LOAD 0x4000, JNI_OnLoad exported; the same 10 guard hooks in 5 classes with hook read-back and the Player wire are unchanged. monkrotinjector unchanged (443,648 bytes, SHA-256 fbeb2d99fbcee3f22f2e94ca721ee0ef2c7b73c14fd6eb0103d699fd26fe9edb); rootbypass.js, frida_injector and FRIDA-COPYING.txt unchanged",
             "run.sh banner and start line v1.4.8 (25,327 bytes); it stops waiting at once when the overlay log says 'xrGetInstanceProcAddr hook FAILED' and gives up after 60 s when the hooks are in but Unity never asks for xrCreateSession; MonkRotMenu/README.md (9,423 bytes) and monkrot_overlay/README.md updated. Overlay log lines: /data/local/tmp/monkrot_overlay.log (loader:, hook: wrapped ..., overlay: lines); guard lines: /data/local/tmp/monkrot_wire.log",
-            "Pack files (7, top folder MonkRotMenu/, 27,021,884 bytes, SHA-256 7dd2ba4da6c3792a996118d51798864c85fd7d6bb8c98ab0b3bc86fbed318c0f): MonkRotMenu/README.md (9,423), MonkRotMenu/run.sh (25,327), MonkRotMenu/libs/libmonkrotoverlay.so (1,227,544), MonkRotMenu/libs/monkrotinjector (443,648), MonkRotMenu/libs/rootbypass.js (491,119), MonkRotMenu/libs/frida_injector (58,604,792), MonkRotMenu/libs/FRIDA-COPYING.txt (2,416)",
+            "Pack files (7, top folder MonkRotMenu/, 27,021,884 bytes, SHA-256 7dd2ba4da6c3792a996118d51798864c85fd7d6bb8c98ab0b3bc86fbed318c0f): MonkRotMenu/README.md (9,423), MonkRotMenu/run.sh (25,327), MonkRotMenu/libs/libmonkrotoverlay.so (1,227,544), MonkRotMenu/libs/monkrotinjector (443,648), MonkRotMenu/libs/rootbypass.js (494,501), MonkRotMenu/libs/frida_injector (58,604,792), MonkRotMenu/libs/FRIDA-COPYING.txt (2,416)",
             "No auth change: in memory only, nothing written to the game folder, no fake ticket, session or attestation, Meta app attestation untouched. Use with Kestrel app 2.1.7 or newer. v1.4.7, v1.4.6, v1.4.5, v1.4.4 and v1.4.3 stay in the catalog as older editions",
             "Tested on a PC only (overlay NDK build exit 0, JNI_OnLoad exported, PT_LOAD 0x4000, new log strings in the .so, APK check of libopenxr_loader.so / libUnityOpenXR.so, loader disassembly of xrGetInstanceProcAddr / xrCreateSession / xrEndFrame, sh -n, dash -n, bash --posix -n, zipfile.testzip, catalog and zip numbers from the real files); NOT tested on a headset. If the menu still does not show, send /data/local/tmp/monkrot_overlay.log and /data/local/tmp/MonkRotMenu.run.log"
           ]
@@ -5260,6 +5693,50 @@
       "description": "Play UG, the caveman VR game with monkeys and dinosaurs.",
       "cover": "games/ug/cover.webp",
       "versions": [
+        {
+          "version": "1.2.13",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.13/mods-1.2.13.zip",
+          "entry": "KestrelUGRootMenu/run.sh",
+          "size": 26307209,
+          "sha256": "cfb25f3a7a8b1a988c3677aa4f4308cf1a5d78167e7c8602510aa87c687bfe84",
+          "notes": [
+            "v1.2.13: newest root update and UG crash fix (request: fix all root mods for the newest root update and fix the UG mods that crash on load and reload). ug_cfg_notify() passed &arg (the address of a stack local) to Action<MovementConfigSO>.Invoke instead of the MovementConfigSO object pointer; turning on a movement row or Silent Steps called Invoke on a bad object and crashed. It now passes cfg (invoke1(inv, dlg, cfg)). ug_patch_mem() writes through /proc/self/mem with read-back first, falls back to one mprotect(RWX) over the whole two-page span, stores the 64-bit patch atomically and returns the page to RX (never a two-step RW then RX).",
+            "Root update: libs/rootbypass.js is rebuilt (494,501 bytes, SHA-256 f7abf68624497e483312c96a90640bd6fbca8ad7e365c202b0641a8949b1f782, MD5 dd5b61eeee5bc7c958b8688b5f4d09dc) with the Lucky, BUFFTER and Singularity packages, files, commands, new props, SuperUserSafetySignal overloads and SimpleFileInfoProvider probes; run.sh retries the App Safety injection once after 1 s, so a reload after a missed first injection does not start UG with App Safety unhooked. The Catrine menu and 34 rows in 7 tabs plus Settings are unchanged.",
+            "Files: libs/libkestrel.so (859,168 bytes, SHA-256 026da7163f722cfb85f9d4934abf30f5e889c2fe87a958daa2caed2243dccb2f), libs/rootbypass.js, run.sh and README.md changed; libs/kestrel_injector, libs/frida_injector and libs/FRIDA-COPYING.txt are the same bytes as v1.2.12.",
+            "Checked on a PC on 2026-12-28 (PC only): NDK build exit 0; node test/bypass-test.mjs passed 16 of 16 checks; sh -n run.sh passed; libs/rootbypass.js equals tools/root_bypass/rootbypass.js; zipfile.testzip() passes. Not tested on a headset: the UG load and reload with Lucky v2.2 / BUFFTER, and the movement/Silent Steps row that crashed, must be checked on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelUGRootMenu/README.md",
+              "size": 69202
+            },
+            {
+              "name": "KestrelUGRootMenu/run.sh",
+              "size": 31579
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/libkestrel.so",
+              "size": 859168
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/rootbypass.js",
+              "size": 494501
+            }
+          ]
+        },
         {
           "version": "1.2.12",
           "date": "2026-12-28",
@@ -5894,6 +6371,50 @@
       "description": "Kestrel Menu for Animal Company",
       "cover": "games/animal-company/cover.webp",
       "versions": [
+        {
+          "version": "1.0.21",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.21/mods-1.0.21.zip",
+          "entry": "Bu1qRootMenu/run.sh",
+          "size": 92530511,
+          "sha256": "42f7612acc121932b16218ceb00ae914c25f4025a8750bcc897c679f5894ce6b",
+          "notes": [
+            "v1.0.21: newest root update and Catrine colours for the Animal Company menu. bu1q_pack/tools/catrine_palette_patch.py re-colours the closed payload libs/libbu1q.so from the earlier Walnut look to Catrine: window #0F0F0F, title/header #181818, buttons and fields #202123, borders and hover #2A2D31, accent/selected tab/checkmark #1676F3, near-white text, dots #1676F3, dot links #2A2D31, cursor lines #4A97F7 and the hard-coded window fill #0F0F0F. It checks the old Walnut values, patches 19 palette call sites plus dots and fill, verifies them and keeps the file size (82,210,376 bytes, SHA-256 13a23f0aa432e4107957ce7f7d89ccb46f62e7e0a4eb6a8455c3a5a446113bed). Layout is the closed stripes payload layout and is unchanged.",
+            "Root update: libs/rootbypass.js is rebuilt (494,501 bytes, SHA-256 f7abf68624497e483312c96a90640bd6fbca8ad7e365c202b0641a8949b1f782, MD5 dd5b61eeee5bc7c958b8688b5f4d09dc) with the Lucky, BUFFTER and Singularity packages, files, commands, new props, SuperUserSafetySignal overloads and SimpleFileInfoProvider probes; run.sh retries the App Safety injection once after 1 s when the first attempt fails.",
+            "Files: libs/libbu1q.so, libs/rootbypass.js, run.sh and README.md changed; libs/bu1q_injector, libs/frida_injector and libs/FRIDA-COPYING.txt are the same bytes as v1.0.20.",
+            "Checked on a PC on 2026-12-28 (PC only): catrine_palette_patch.py exit 0 and verified 19 of 19 palette call sites; node test/bypass-test.mjs passed 16 of 16 checks; sh -n run.sh passed; zipfile.testzip() passes. Not tested on a headset: the Catrine colours on the Animal Company panel and the bypass with Lucky v2.2 / BUFFTER must be checked on a headset."
+          ],
+          "files": [
+            {
+              "name": "Bu1qRootMenu/README.md",
+              "size": 10409
+            },
+            {
+              "name": "Bu1qRootMenu/run.sh",
+              "size": 27426
+            },
+            {
+              "name": "Bu1qRootMenu/libs/bu1q_injector",
+              "size": 455872
+            },
+            {
+              "name": "Bu1qRootMenu/libs/libbu1q.so",
+              "size": 82210376
+            },
+            {
+              "name": "Bu1qRootMenu/libs/rootbypass.js",
+              "size": 494501
+            },
+            {
+              "name": "Bu1qRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "Bu1qRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
         {
           "version": "1.0.20",
           "date": "2026-12-27",
@@ -6551,6 +7072,49 @@
       "description": "Kestrel Menu for Scary Baboon",
       "cover": "games/scary-baboon/cover.webp",
       "versions": [
+        {
+          "version": "1.0.17",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/scary-baboon-v1.0.17/mods-1.0.17.zip",
+          "entry": "KestrelBaboonRootMenu/run.sh",
+          "size": 26288156,
+          "sha256": "641db3e58908ab74aa3ae45da15658a1291125f1c4451892a5e0dccf6c480c0b",
+          "notes": [
+            "v1.0.17: newest root update (request: fix all root mods for the newest root update). libs/rootbypass.js is rebuilt (494,501 bytes, SHA-256 f7abf68624497e483312c96a90640bd6fbca8ad7e365c202b0641a8949b1f782, MD5 dd5b61eeee5bc7c958b8688b5f4d09dc): it hides the Lucky v2.2 (com.jamman.lucky), BUFFTER temp root (com.buffter.quest3sroot) and Singularity Magisk (com.singularity.magisk) packages, their files and commands (/data/adb, asuid, rb_su, rb_daemon, submount, fixdir, lucky_*, cranberry_payload.sh, relapse.boot) and the new props (ro.boot.selinux, ro.boot.veritymode, ro.warranty_bit, ro.boot.warranty_bit, vendor.boot.verifiedbootstate, ro.build.type). SuperUserSafetySignal is hooked on all overloads and SimpleFileInfoProvider (fileExists, getFileContentAsString, getFileSha256) is hooked. run.sh retries the App Safety injection once after 1 s when the first attempt fails. The Catrine menu and 160 rows in 14 tabs plus Settings are unchanged.",
+            "Files: README.md, run.sh and libs/rootbypass.js changed; libs/libkestrel.so (889,240 bytes, SHA-256 d2915f3a03bab85df1bc6fdace1bd161d588b70fa21e7b9e34b5b478a74e54ee), libs/kestrel_injector, libs/frida_injector and libs/FRIDA-COPYING.txt are the same bytes as v1.0.16.",
+            "Checked on a PC on 2026-12-28 (PC only): node test/bypass-test.mjs passed 16 of 16 checks; sh -n run.sh passed; libs/rootbypass.js equals tools/root_bypass/rootbypass.js byte for byte; zipfile.testzip() passes. Not tested on a headset: the rebuilt bypass against Lucky v2.2 and BUFFTER, and the retry on a reload, must be checked on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelBaboonRootMenu/README.md",
+              "size": 14602
+            },
+            {
+              "name": "KestrelBaboonRootMenu/run.sh",
+              "size": 27249
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/libkestrel.so",
+              "size": 889240
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/kestrel_injector",
+              "size": 2251864
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/rootbypass.js",
+              "size": 494501
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
         {
           "version": "1.0.16",
           "date": "2026-12-28",
@@ -7324,6 +7888,38 @@
       "cover": "games/eclipsed-terror/cover.webp",
       "versions": [
         {
+          "version": "1.0.7",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/eclipsed-terror-v1.0.7/mods-1.0.7.zip",
+          "entry": "KestrelEclipsedRootMenu/run.sh",
+          "size": 1364111,
+          "sha256": "cd9d0942952ef98cdfcf4b1cde2f84d36fb1f3241ae43f649e219b7275821a39",
+          "notes": [
+            "v1.0.7: load crash fix. et_patch() in src/et_mods.h wrote the patch bytes into the MethodInfo* pointer slot instead of the dereferenced compiled method code, so a patch corrupted the pointer/code and crashed the game on load. et_patch() now resolves the compiled code pointer (*(void *const *)m), checks that the code did not move, writes through /proc/self/mem with read-back (et_write_code) and restores the original bytes on panic. Same fix as GRUM v1.0.2.",
+            "Newest root update: Eclipsed uses the direct injector and has no rootbypass.js; Kestrel app 2.1.8 finds the Lucky (com.jamman.lucky), BUFFTER temp root (com.buffter.quest3sroot) and Singularity Magisk (com.singularity.magisk) managers and their su paths for every pack.",
+            "Files: libs/libkestrel.so (860,216 bytes, SHA-256 9c2aeac94f2ab61e9862ab3e9379be3e1a3879cba350829832ab9d05a640a68c) and README.md changed; libs/kestrel_injector is the same bytes as v1.0.6; run.sh changed (starting marker v1.0.7). The Catrine menu and 68 rows in 11 tabs plus Settings are unchanged.",
+            "Checked on a PC on 2026-12-28 (PC only): NDK build exit 0; zipfile.testzip() passes. Not tested on a headset: loading the payload and the patched methods must be checked on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelEclipsedRootMenu/README.md",
+              "size": 27140
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/run.sh",
+              "size": 24367
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/libkestrel.so",
+              "size": 860216
+            }
+          ]
+        },
+        {
           "version": "1.0.6",
           "date": "2026-12-28",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/eclipsed-terror-v1.0.6/mods-1.0.6.zip",
@@ -7522,6 +8118,38 @@
       "cover": "games/grum/cover.webp",
       "versions": [
         {
+          "version": "1.0.2",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/grum-v1.0.2/mods-1.0.2.zip",
+          "entry": "KestrelGrumRootMenu/run.sh",
+          "size": 1349502,
+          "sha256": "c006b6e629e875a1501eee9b922f9036d072df626b0f750e31a2d14503fd94bf",
+          "notes": [
+            "v1.0.2: load crash fix and four new mods (request: fix GRUM, it crashes on load, and add more mods to that menu). grum_patch() in src/grum_mods.h wrote the patch bytes into the MethodInfo* pointer slot instead of the dereferenced compiled method code, so every patch corrupted the method pointer/code and crashed on load. GrPatch now stores the resolved compiled code pointer (*(void *const *)m), grum_patch() checks that the code did not move, grum_write_code() writes through /proc/self/mem with read-back and restores the original bytes on panic. Same fix as Eclipsed Terror v1.0.7.",
+            "Four new mods, 85 rows (was 81): Movement: Speed Multiplier slider (1.0x to 5.0x, step 0.1x; extra multiplier on velocityLimit, ignored while Safe Limits is on) and Teleport Up (+3 m) one-shot (moves the player 3 m straight up once). Visuals: Hide HUD (hides GrumHud, GrumSpawnShieldHud and GrumRespawnHud objects on this headset, including HUD objects spawned later; off shows them again). Extras: Mute Game Audio (mutes every active UnityEngine.AudioSource through set_mute(bool), keeps muting new AudioSources, and off restores each saved get_mute() state). Row counts: Spawn 57, Movement 10, Player 4, Visuals 5, Economy 1, Stealth 3, Sound 3, Extras 2, plus Settings. MR_CAT_MODS raised from 64 to 128.",
+            "Newest root update: GRUM uses the direct injector and has no rootbypass.js; Kestrel app 2.1.8 finds the Lucky, BUFFTER temp root and Singularity Magisk managers and their su paths for every pack. Files: libs/libkestrel.so (841,312 bytes, SHA-256 e3855245e25a3ac8c98dedc4b9e02d40cd81eb11e64f147d88761f030d5aeeea) and README.md changed; libs/kestrel_injector is the same bytes as v1.0.1; run.sh changed (starting marker v1.0.2).",
+            "Checked on a PC on 2026-12-28 (PC only): NDK build exit 0; row table parsed from src/mr_ui.h gives 85 rows with the counts above; new bindings (GrumHud, GrumSpawnShieldHud, GrumRespawnHud, GameObject.SetActive, AudioSource.get_mute/set_mute) checked in grum_work/il2cpp/dump_out6/dump.cs; zipfile.testzip() passes. Not tested on a headset: loading with the fixed patcher and each new mod must be checked on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelGrumRootMenu/README.md",
+              "size": 16994
+            },
+            {
+              "name": "KestrelGrumRootMenu/run.sh",
+              "size": 24023
+            },
+            {
+              "name": "KestrelGrumRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelGrumRootMenu/libs/libkestrel.so",
+              "size": 841312
+            }
+          ]
+        },
+        {
           "version": "1.0.1",
           "date": "2026-12-28",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/grum-v1.0.1/mods-1.0.1.zip",
@@ -7590,6 +8218,16 @@
   ],
   "app": {
     "versions": [
+      {
+        "version": "2.1.8",
+        "date": "2026-12-28",
+        "size": 247533,
+        "sha256": "44e4546485c1355acf6bf744409c2f7324d929606cc3633547087a14d0a74945",
+        "notes": [
+          "Newest root update support: RootShell now detects the Lucky (com.jamman.lucky), BUFFTER temp root (com.buffter.quest3sroot) and Singularity Magisk (com.singularity.magisk) managers, adds /data/adb/magisk/su and /data/adb/su/bin/su to the su path list, and both manifests declare <queries> for the three packages so Android 11+ can see them. Version 2.1.8 (versionCode 11): same package and signing key as 2.1.7; send only this build.",
+          "Checked on a PC on 2026-12-28 (PC only): build.sh exit 0 (javac -> R8 -> aapt2 -> pack -> zipalign -> apksigner), same signer e63a54d2..., apksigner verify OK (v3 scheme), zipalign -c 4 OK, aapt2 dump badging package com.kestrel.loader versionCode 11 versionName 2.1.8; APK 247,533 bytes, SHA-256 44e4546485c1355acf6bf744409c2f7324d929606cc3633547087a14d0a74945, 24 entries, testzip None; assets/app/app.js, index.html, native.js and styles.css equal ../kestrel/app byte for byte, assets/app/config.js says 2.1.8; manifest queries include com.jamman.lucky, com.buffter.quest3sroot and com.singularity.magisk; node --check on ../kestrel/app/app.js OK. Not tested on a headset: launching a pack through Lucky v2.2 or BUFFTER must be checked on the headset."
+        ]
+      },
       {
         "version": "2.1.7",
         "date": "2026-12-26",
