@@ -5261,6 +5261,50 @@
       "cover": "games/ug/cover.webp",
       "versions": [
         {
+          "version": "1.2.12",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.12/mods-1.2.12.zip",
+          "entry": "KestrelUGRootMenu/run.sh",
+          "size": 27667494,
+          "sha256": "31a47c395659950e98e0781f16e803ed018697bd91d3dadf0b49485aed90051c",
+          "notes": [
+            "v1.2.12: Catrine menu remake (request: remake every ImGui menu with the Catrine theme from KingsleydotDev/ImGui-Menus). The old UI is replaced by the Catrine theme in shared src/mr_catrine_ui.h: near-black #0F0F0F window, #181818 header (51 px, 19 px more per extra tab row) with Catrine's faint top-left white gradient, Kestrel letter mark and lowercase wordmark in (192,203,229), horizontal text tabs in Inter Medium (14.5 px down to 11 px, scaled to fit; one row when they fit, more rows when needed) with opacity animation (0.8 selected / 0.6 hover / 0.4 idle), two-column content flow (16 px #202123 checkboxes with radius 3, animated #1676F3 fill and white 9 px check; one-shot rows with a blue chevron; sliders with label left, value right, #202123 track and #1676F3 fill; section headers; #202123 tooltip popup), Settings with a Credits card and Controls list, footer 'Y / L-Grip: open / close | R-Trigger: select | Stick: scroll', and a white arrow cursor drawn at the right-hand ray hit point inside the panel (ImGui MouseDrawCursor=false).",
+            "Fonts: Inter Medium 15 px body, Inter SemiBold 17 px wordmark, Inter Medium 12 px small text (ASCII 0x20-0x7E subsets, 5x oversampling, 1.2 rasterizer multiply; replaces Roboto). Hand fit: panel texture 600 x 444 (was 540 x 360); panel 0.36 x 0.2664 m (was 0.40 x 0.27 m), local offset (0.0, 0.09, 0.02) m (was 0.0, 0.10, 0.04), tilt 60 degrees about X (was 65 degrees); right-hand cursor ray range 0.70 m (was 3.0 m). The list body scrolls with the wheel / thumbstick (ImGuiWindowFlags_NoScrollWithMouse is removed from the body child; a tab change resets scroll to the top); the header keeps one tab row when the labels fit at 14.5-11 px and wraps when they do not. The mod engine and 34 rows in 7 tabs plus Settings are unchanged.",
+            "libs/libkestrel.so 858,824 bytes, SHA-256 7e9e80d11667cb1370fbe2a0dd59966965fa3b55afb20397001c773421b97a9e (921,520 bytes (v1.2.11)); libs/kestrel_injector 2,251,896 bytes, SHA-256 bde18a583fc5f3b2ef9eddb53303659f4da1e45a3ea5576767534f569bc6fbf8 (unchanged bytes from v1.2.11); run.sh (starting line v1.2.12, 31,336 bytes) and README.md (65,778 bytes) changed; libs/frida_injector, libs/rootbypass.js and libs/FRIDA-COPYING.txt are the same bytes as v1.2.11.",
+            "Checked on a PC on 2026-12-28 (PC only): NDK build exit 0 with no warnings; headless PC render harness (MSYS2 g++ 15.2.0, real ImGui 1.91.5 + swrender) rendered frames to PNG and they were inspected (header tab fit, checkboxes, slider, tooltip, cursor, Settings); the single-row 8-tab header was inspected. The lists that fit on one page were not scrolled. Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelUGRootMenu/README.md",
+              "size": 65778
+            },
+            {
+              "name": "KestrelUGRootMenu/run.sh",
+              "size": 31336
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/libkestrel.so",
+              "size": 858824
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/rootbypass.js",
+              "size": 491119
+            }
+          ]
+        },
+        {
           "version": "1.2.11",
           "date": "2026-12-28",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.11/mods-1.2.11.zip",
@@ -6508,6 +6552,50 @@
       "cover": "games/scary-baboon/cover.webp",
       "versions": [
         {
+          "version": "1.0.16",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/scary-baboon-v1.0.16/mods-1.0.16.zip",
+          "entry": "KestrelBaboonRootMenu/run.sh",
+          "size": 27651081,
+          "sha256": "31c3c6a731cc83290efac8457fb391d4130ca6b17b3c98f333479768b3d707cc",
+          "notes": [
+            "v1.0.16: Catrine menu remake (request: remake every ImGui menu with the Catrine theme from KingsleydotDev/ImGui-Menus). The old UI is replaced by the Catrine theme in shared src/mr_catrine_ui.h: near-black #0F0F0F window, #181818 header (51 px, 19 px more per extra tab row) with Catrine's faint top-left white gradient, Kestrel letter mark and lowercase wordmark in (192,203,229), horizontal text tabs in Inter Medium (14.5 px down to 11 px, scaled to fit; one row when they fit, more rows when needed) with opacity animation (0.8 selected / 0.6 hover / 0.4 idle), two-column content flow (16 px #202123 checkboxes with radius 3, animated #1676F3 fill and white 9 px check; one-shot rows with a blue chevron; sliders with label left, value right, #202123 track and #1676F3 fill; section headers; #202123 tooltip popup), Settings with a Credits card and Controls list, footer 'Y / L-Grip: open / close | R-Trigger: select | Stick: scroll', and a white arrow cursor drawn at the right-hand ray hit point inside the panel (ImGui MouseDrawCursor=false).",
+            "Fonts: Inter Medium 15 px body, Inter SemiBold 17 px wordmark, Inter Medium 12 px small text (ASCII 0x20-0x7E subsets, 5x oversampling, 1.2 rasterizer multiply; replaces Roboto). Hand fit: panel texture 600 x 444 (was 540 x 360); panel 0.36 x 0.2664 m (was 0.40 x 0.27 m), local offset (0.0, 0.09, 0.02) m (was 0.0, 0.10, 0.04), tilt 60 degrees about X (was 65 degrees); right-hand cursor ray range 0.70 m (was 0.40 m). The list body scrolls with the wheel / thumbstick (ImGuiWindowFlags_NoScrollWithMouse is removed from the body child; a tab change resets scroll to the top); the header keeps one tab row when the labels fit at 14.5-11 px and wraps when they do not. The mod engine and 160 rows in 14 tabs plus Settings are unchanged.",
+            "libs/libkestrel.so 889,240 bytes, SHA-256 d2915f3a03bab85df1bc6fdace1bd161d588b70fa21e7b9e34b5b478a74e54ee (951,400 bytes (v1.0.15)); libs/kestrel_injector 2,251,864 bytes, SHA-256 97686705a400d6e76e951cdd34ed28f6e5d8a1509cdbbd0c2492e5677a326abc (rebuilt from the same source); run.sh (starting line v1.0.16, 27,006 bytes) and README.md (12,897 bytes) changed; libs/rootbypass.js, libs/frida_injector and libs/FRIDA-COPYING.txt are the same bytes as v1.0.15.",
+            "Checked on a PC on 2026-12-28 (PC only): NDK build exit 0 with no warnings; headless PC render harness (MSYS2 g++ 15.2.0, real ImGui 1.91.5 + swrender) rendered frames to PNG and they were inspected (header tab fit, checkboxes, slider, tooltip, cursor, Settings); the 2-row 15-tab header and the 44-row Cosmetics list scrolled with wheel events were inspected. The lists that fit on one page were not scrolled. Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelBaboonRootMenu/README.md",
+              "size": 12897
+            },
+            {
+              "name": "KestrelBaboonRootMenu/run.sh",
+              "size": 27006
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/libkestrel.so",
+              "size": 889240
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/kestrel_injector",
+              "size": 2251864
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.0.15",
           "date": "2026-12-27",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/scary-baboon-v1.0.15/mods-1.0.15.zip",
@@ -7014,6 +7102,38 @@
       "cover": "games/animal-rivals/cover.webp",
       "versions": [
         {
+          "version": "1.0.5",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-rivals-v1.0.5/mods-1.0.5.zip",
+          "entry": "KestrelRivalsRootMenu/run.sh",
+          "size": 1446422,
+          "sha256": "5475cb91806c58924db7af2de409d5367e83c1d93010d17bad80a04dfa59ece8",
+          "notes": [
+            "v1.0.5: Catrine menu remake (request: remake every ImGui menu with the Catrine theme from KingsleydotDev/ImGui-Menus). The old UI is replaced by the Catrine theme in src/ar_ui.cpp and shared src/mr_catrine_ui.h: near-black #0F0F0F window, #181818 header (51 px, 19 px more per extra tab row) with Catrine's faint top-left white gradient, Kestrel letter mark and lowercase wordmark in (192,203,229), horizontal text tabs in Inter Medium (14.5 px down to 11 px, scaled to fit; one row when they fit, more rows when needed) with opacity animation (0.8 selected / 0.6 hover / 0.4 idle), two-column content flow (16 px #202123 checkboxes with radius 3, animated #1676F3 fill and white 9 px check; one-shot rows with a blue chevron; sliders with label left, value right, #202123 track and #1676F3 fill; section headers; #202123 tooltip popup), Settings with a Credits card and Controls list, footer 'Y / L-Grip: open / close | R-Trigger: select | Stick: scroll', and a white arrow cursor drawn at the right-hand ray hit point inside the panel (ImGui MouseDrawCursor=false).",
+            "Fonts: Inter Medium 15 px body, Inter SemiBold 17 px wordmark, Inter Medium 12 px small text (ASCII 0x20-0x7E subsets, 5x oversampling, 1.2 rasterizer multiply; replaces Roboto). Hand fit: panel texture 1200 x 888 (was 1080 x 720; layout 600 x 444, fonts built at 2x); panel 0.36 x 0.2664 m (was 0.40 x 0.27 m), local offset (0.0, 0.09, 0.02) m (was 0.0, 0.10, 0.04), tilt 60 degrees about X (was 65 degrees); right-hand cursor ray range 0.70 m (was 0.40 m). The list body scrolls with the wheel / thumbstick (ImGuiWindowFlags_NoScrollWithMouse is removed from the body child; a tab change resets scroll to the top); the header keeps one tab row when the labels fit at 14.5-11 px and wraps when they do not. The Unity dot-cursor sprite, its material and CURSOR_PX are removed; the right-hand ray now feeds the ImGui pointer only. Default ThemeColor is Catrine blue (22, 118, 243) / 255 (was ember (1.0, 123/255, 71/255)). Settings counts visible rows (128 mods, not the hidden Soundboard placeholder). The mod engine and 128 rows in 7 visible tabs plus Settings are unchanged.",
+            "libs/libkestrel.so 969,312 bytes, SHA-256 ef68a7105caa42ef5b974b842361a96ea0a580af48131da46d69d9abd1d95385 (1,034,496 bytes (v1.0.4)); libs/kestrel_injector 2,249,368 bytes, SHA-256 2428e36142140b1c0caa6aecd4bbe8653d51368b8fa204601ae8083f2892bc55 (same bytes as v1.0.4); run.sh (starting line v1.0.5, 24,425 bytes) and README.md (15,960 bytes) changed.",
+            "Checked on a PC on 2026-12-28 (PC only): NDK build exit 0 with no warnings; headless PC render harness (MSYS2 g++ 15.2.0, real ImGui 1.91.5 + swrender) rendered frames to PNG and they were inspected (header tab fit, checkboxes, slider, tooltip, cursor, Settings); the single-row 8-tab header, the 88-row Titles list scrolled with wheel events and the Settings card showing 128 mods were inspected. The lists that fit on one page were not scrolled. Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelRivalsRootMenu/README.md",
+              "size": 15960
+            },
+            {
+              "name": "KestrelRivalsRootMenu/run.sh",
+              "size": 24425
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/libkestrel.so",
+              "size": 969312
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/kestrel_injector",
+              "size": 2249368
+            }
+          ]
+        },
+        {
           "version": "1.0.4",
           "date": "2026-12-27",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-rivals-v1.0.4/mods-1.0.4.zip",
@@ -7204,6 +7324,38 @@
       "cover": "games/eclipsed-terror/cover.webp",
       "versions": [
         {
+          "version": "1.0.6",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/eclipsed-terror-v1.0.6/mods-1.0.6.zip",
+          "entry": "KestrelEclipsedRootMenu/run.sh",
+          "size": 1403754,
+          "sha256": "e10b241fe82b361d4dbdb159a135c532e5d9c4cbab191b9ed51f65b1daa16677",
+          "notes": [
+            "v1.0.6: Catrine menu remake (request: remake every ImGui menu with the Catrine theme from KingsleydotDev/ImGui-Menus). The old UI is replaced by the Catrine theme in shared src/mr_catrine_ui.h: near-black #0F0F0F window, #181818 header (51 px, 19 px more per extra tab row) with Catrine's faint top-left white gradient, Kestrel letter mark and lowercase wordmark in (192,203,229), horizontal text tabs in Inter Medium (14.5 px down to 11 px, scaled to fit; one row when they fit, more rows when needed) with opacity animation (0.8 selected / 0.6 hover / 0.4 idle), two-column content flow (16 px #202123 checkboxes with radius 3, animated #1676F3 fill and white 9 px check; one-shot rows with a blue chevron; sliders with label left, value right, #202123 track and #1676F3 fill; section headers; #202123 tooltip popup), Settings with a Credits card and Controls list, footer 'Y / L-Grip: open / close | R-Trigger: select | Stick: scroll', and a white arrow cursor drawn at the right-hand ray hit point inside the panel (ImGui MouseDrawCursor=false).",
+            "Fonts: Inter Medium 15 px body, Inter SemiBold 17 px wordmark, Inter Medium 12 px small text (ASCII 0x20-0x7E subsets, 5x oversampling, 1.2 rasterizer multiply; replaces Roboto). Hand fit: panel texture 600 x 444 (was 540 x 360); panel 0.36 x 0.2664 m (was 0.40 x 0.27 m), local offset (0.0, 0.09, 0.02) m (was 0.0, 0.10, 0.04), tilt 60 degrees about X (was 65 degrees); right-hand cursor ray range 0.70 m (was 0.40 m). The list body scrolls with the wheel / thumbstick (ImGuiWindowFlags_NoScrollWithMouse is removed from the body child; a tab change resets scroll to the top); the header keeps one tab row when the labels fit at 14.5-11 px and wraps when they do not. The mod engine and 68 rows in 11 tabs plus Settings are unchanged.",
+            "libs/libkestrel.so 859,672 bytes, SHA-256 3d731e335f4528c50e4aa9bcd8f787c0907eb537a095415aa60f3230bd52e7fc (921,848 bytes (v1.0.5)); libs/kestrel_injector 2,251,896 bytes, SHA-256 f2d9d8d4ca3dd0cb27ccbe2a2a8920768edbb00ff64a8f11afc9544d453c402e (unchanged bytes from v1.0.5); run.sh (starting line v1.0.6, 24,367 bytes) and README.md (25,904 bytes) changed.",
+            "Checked on a PC on 2026-12-28 (PC only): NDK build exit 0 with no warnings; headless PC render harness (MSYS2 g++ 15.2.0, real ImGui 1.91.5 + swrender) rendered frames to PNG and they were inspected (header tab fit, checkboxes, slider, tooltip, cursor, Settings); the 2-row 12-tab header was inspected. The lists that fit on one page were not scrolled. Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelEclipsedRootMenu/README.md",
+              "size": 25904
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/run.sh",
+              "size": 24367
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/libkestrel.so",
+              "size": 859672
+            }
+          ]
+        },
+        {
           "version": "1.0.5",
           "date": "2026-12-28",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/eclipsed-terror-v1.0.5/mods-1.0.5.zip",
@@ -7369,6 +7521,38 @@
       "description": "Play GRUM, a VR gorilla prop game.",
       "cover": "games/grum/cover.webp",
       "versions": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/grum-v1.0.1/mods-1.0.1.zip",
+          "entry": "KestrelGrumRootMenu/run.sh",
+          "size": 1385568,
+          "sha256": "905a28977d8f410b734c923f3e4a044e0186f8099f7284f31b3cd120f11b5046",
+          "notes": [
+            "v1.0.1: Catrine menu remake (request: remake every ImGui menu with the Catrine theme from KingsleydotDev/ImGui-Menus). The old UI is replaced by the Catrine theme in shared src/mr_catrine_ui.h: near-black #0F0F0F window, #181818 header (51 px, 19 px more per extra tab row) with Catrine's faint top-left white gradient, Kestrel letter mark and lowercase wordmark in (192,203,229), horizontal text tabs in Inter Medium (14.5 px down to 11 px, scaled to fit; one row when they fit, more rows when needed) with opacity animation (0.8 selected / 0.6 hover / 0.4 idle), two-column content flow (16 px #202123 checkboxes with radius 3, animated #1676F3 fill and white 9 px check; one-shot rows with a blue chevron; sliders with label left, value right, #202123 track and #1676F3 fill; section headers; #202123 tooltip popup), Settings with a Credits card and Controls list, footer 'Y / L-Grip: open / close | R-Trigger: select | Stick: scroll', and a white arrow cursor drawn at the right-hand ray hit point inside the panel (ImGui MouseDrawCursor=false).",
+            "Fonts: Inter Medium 15 px body, Inter SemiBold 17 px wordmark, Inter Medium 12 px small text (ASCII 0x20-0x7E subsets, 5x oversampling, 1.2 rasterizer multiply; replaces Roboto). Hand fit: panel texture 600 x 444 (was 540 x 360); panel 0.36 x 0.2664 m (was 0.40 x 0.27 m), local offset (0.0, 0.09, 0.02) m (was 0.0, 0.10, 0.04), tilt 60 degrees about X (was 65 degrees); right-hand cursor ray range 0.70 m (was 0.40 m). The list body scrolls with the wheel / thumbstick (ImGuiWindowFlags_NoScrollWithMouse is removed from the body child; a tab change resets scroll to the top); the header keeps one tab row when the labels fit at 14.5-11 px and wraps when they do not. The mod engine and 81 rows in 8 tabs plus Settings are unchanged.",
+            "libs/libkestrel.so 836,096 bytes, SHA-256 587b33dd443d999042c481251e08b90bed609ec1b0dd8eda61dba16543e584a3 (898,184 bytes (v1.0.0)); libs/kestrel_injector 2,251,896 bytes, SHA-256 ded2e908695c5115834a0ac48e17683b7292fd83d27a99d28390a9bdba99607d (rebuilt from the same source); run.sh (starting line v1.0.1, 24,023 bytes) and README.md (14,708 bytes) changed.",
+            "Checked on a PC on 2026-12-28 (PC only): NDK build exit 0 with no warnings; headless PC render harness (MSYS2 g++ 15.2.0, real ImGui 1.91.5 + swrender) rendered frames to PNG and they were inspected (header tab fit, checkboxes, slider, tooltip, cursor, Settings); the 57-row Spawn list was scrolled with wheel events from the top rows to the bottom rows. The lists that fit on one page were not scrolled. Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelGrumRootMenu/README.md",
+              "size": 14708
+            },
+            {
+              "name": "KestrelGrumRootMenu/run.sh",
+              "size": 24023
+            },
+            {
+              "name": "KestrelGrumRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelGrumRootMenu/libs/libkestrel.so",
+              "size": 836096
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-28",
