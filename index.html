@@ -276,6 +276,7 @@ function renderApp(app){
 
 fetch("games.json", {cache:"no-store"}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(m => {
   const games = (m.games || []).filter(g => g && g.id && Array.isArray(g.versions)), list = $("list");   // games with no packs yet stay listed
+  games.sort((a, b) => String(a.name || a.id).localeCompare(String(b.name || b.id), "en", {sensitivity:"base"}));
   $("count").textContent = games.length + " games  \u00b7  " + games.reduce((n,g) => n + g.versions.length, 0) + " mod packs";
   const draw = () => {
     const s = $("q").value.toLowerCase(), vis = games.filter(g => g.name.toLowerCase().includes(s));

@@ -1,5 +1,5 @@
 "use strict";
-const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.1.5",repo:"",branch:"main",backendUrl:""}, window.KESTREL_CONFIG||{});
+const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.1.9",repo:"",branch:"main",backendUrl:""}, window.KESTREL_CONFIG||{});
 const SERVER = window.KestrelBridge ? String(CFG.backendUrl || "").replace(/\/+$/, "") : "";   // license server (kestrel/backend) in the real APK only; the website and preview simulate the bridge and stay offline
 const $ = id => document.getElementById(id);
 const stage = $("stage"), page = $("page"), dock = $("dock"), sheetWrap = $("sheetWrap"), toastEl = $("toast");
@@ -59,8 +59,8 @@ const backend = window.KestrelBridge || {
     return {state:"ok", keyId:K, note:"Preview buyer", hwid:H, bound:H, detail:"", file:PREVIEW_KEYFILE};
   },
   async task(kind){
-    await sleep({download:850, verify:350, extract:450, run:700, wait:900, restore:800, uninstall:900}[kind] || 300);
-    const e = q.get("err"), at = {noroot:"run", stuck:"wait", failed:"wait", missing:"run", download:"download", badpack:"extract"}[e];
+    await sleep({download:850, verify:350, extract:450, run:700, restore:800, uninstall:900}[kind] || 300);
+    const e = q.get("err"), at = {noroot:"run", stuck:"run", failed:"run", missing:"run", download:"download", badpack:"extract"}[e];
     if (at === kind && (this.failed = (this.failed || 0) + 1) <= (+q.get("times") || 99))
       throw new Error(e === "download" ? "Download failed (HTTP 500)" : e.toUpperCase() + ": simulated " + e);
     if (kind === "run" && lic && lic.state !== "ok")
@@ -144,6 +144,8 @@ async function loadManifest(){
       m.base = u.replace(/games\.json.*$/, "");
       m.games = (m.games || []).filter(g => g && g.id);   // a game with no mod packs yet stays listed
       m.games.forEach(g => { if (!Array.isArray(g.versions)) g.versions = []; });
+      // The shelf is always in ABC order by game name, even when a catalog file is not.
+      m.games.sort((a, b) => String(a.name || a.id).localeCompare(String(b.name || b.id), "en", {sensitivity:"base"}));
       return m;
     } catch(e){}
   }
@@ -503,9 +505,11 @@ function parseError(e){
 }
 async function start(g, v){
   const my = gen, me = ++launchSeq, stale = () => gen !== my || me !== launchSeq;
-  const all = FETCH.concat(["run", "wait"]);
-  let steps = installed[g.id] === v.version ? ["run", "wait"] : all;
-  const labels = {download:"Downloading " + base(v.zip), verify:"Verifying checksum", extract:"Unpacking the pack", run:"Running " + base(entry(v)) + " as root", wait:"Waiting for " + g.name};
+  // Install and start the pack, then hand control back at once. run.sh starts the game
+  // and the root bypass, so the app no longer sits on a "Waiting for <game>" step.
+  const all = FETCH.concat(["run"]);
+  let steps = installed[g.id] === v.version ? ["run"] : all;
+  const labels = {download:"Downloading " + base(v.zip), verify:"Verifying checksum", extract:"Unpacking the pack", run:"Running " + base(entry(v)) + " as root"};
   let fetches = 0, reruns = 0, fetchedAgain = false, note = "";
   if (running && running !== g.id) running = null;
   for (let i = 0; i < steps.length;){
