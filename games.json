@@ -5261,6 +5261,54 @@
       "cover": "games/ug/cover.webp",
       "versions": [
         {
+          "version": "1.2.8",
+          "date": "2026-12-27",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.8/mods-1.2.8.zip",
+          "entry": "KestrelUGRootMenu/run.sh",
+          "size": 27690790,
+          "sha256": "dd092cb980ef2fabd3a45c5d1e9c9eace44fe9758f3aa9c8887ba0be0ec3414f",
+          "notes": [
+            "v1.2.8: fixes after the report that the menu opens but none of the mods work (v1.2.7 run, 18:08-18:12). The v1.2.7 headset logs show: payload loaded into UG (pid 26994), 41 API names, XR input ready, [stealth] diagnostics shield on, UI ready at 18:08:10, OVRInput connected=0 active=0 (all input via UnityEngine.XR). The v1.2.7 diag file was 0600 app-only (5,003 bytes, last write 18:09), so the lines after 18:08:11 could not be read with adb.",
+            "Clicks: right-hand ray range HOVER_DIST 0.40 -> 3.0 m; pointer dot drawn at the ray hit point (grows and fills while the trigger is down); scroll dead zone 0.25 -> 0.50 so thumbstick drift no longer freezes the pointer or blocks clicks; the redraw threshold follows the dead zone (was 0.18).",
+            "ug_patch fix: the stub was written into the MethodInfo struct instead of the compiled code (first pointer of the MethodInfo); stealthy methods (Moderation Shield, Report Guard, No Raid Telemetry, Diagnostics Shield) were corrupted and direct calls ran the original code. Now it patches the code pointer and restores the original 8 bytes when the toggle turns off.",
+            "Pinned cached objects with GC handles: boxed XR InputDevice objects (new box only when the 16-byte device data changes), tracked MovementConfigSO objects (least recently seen entry reused when the table is full, values restored first), found lights, the empty clip array.",
+            "New diag lines: [ui] toggle/press/slider/tab clicks; [i] pointer over/trigger changes (150 ms stable, at most 3 per second) and a 2 s heartbeat; [i] mods on at menu close; [mov] speed mods on/off and applied values; kestrel_diag.log is now mode 0660, which should let adb shell read it while the game runs (not checked on a headset).",
+            "Game crash at 18:12:38: SIGSEGV, fault addr 0x0, pc 0x0 in RemoteRig$$ApplyTeleport (+0xe0) <- RemoteRig$$Render; the _teleportPoseProvider delegate (field 0x210) was zero ([x8+0x18] invoke_impl = 0). It is set only in RemoteRig.RequestTeleportToMaster; Kestrel TP-to-Aim passes a null provider, as the game does in PlayerRespawner. Recorded as seen; no Kestrel path was found that causes it.",
+            "libs/libkestrel.so (906,256 bytes, SHA-256 43b7cc26adacdb228b840f7105de143c253dad533c495bcc503c94fe2d75fc60) changes from src/menu.cpp, src/mr_ui.h and src/ug_mods.h; run.sh starting line v1.2.8; README.md. libs/kestrel_injector is unchanged from v1.2.4 (2,251,896 bytes, SHA-256 bde18a583fc5f3b2ef9eddb53303659f4da1e45a3ea5576767534f569bc6fbf8); frida_injector, rootbypass.js and FRIDA-COPYING.txt are unchanged.",
+            "Checked on a PC: NDK build exit 0 (-Wall -Wextra); ug_dump/tools/check_mod_targets.py 119/119 engine checks, 41/41 alias rows and 3/3 Sprite.Create lookup checks; bash -n / sh -n pass; stub harness: normal start ends with INJECTION OK - MENU IS LIVE, crashed game ends with GAME CLOSED - NO MENU LOADED; zipfile.testzip() passes. Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelUGRootMenu/README.md",
+              "size": 48601
+            },
+            {
+              "name": "KestrelUGRootMenu/run.sh",
+              "size": 31335
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/libkestrel.so",
+              "size": 906256
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/rootbypass.js",
+              "size": 491119
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.2.7",
           "date": "2026-12-27",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.7/mods-1.2.7.zip",
