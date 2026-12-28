@@ -7361,6 +7361,47 @@
           ]
         }
       ]
+    },
+    {
+      "id": "grum",
+      "name": "GRUM",
+      "package": "com.Flixzy.Grum",
+      "description": "Play GRUM, a VR gorilla prop game.",
+      "cover": "games/grum/cover.webp",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/grum-v1.0.0/mods-1.0.0.zip",
+          "entry": "KestrelGrumRootMenu/run.sh",
+          "size": 1417690,
+          "sha256": "dafae485c9216a5b61895172892994c8368cd85cc3eee109b2c8907ca393835c",
+          "notes": [
+            "v1.0.0: first Kestrel pack for GRUM (com.Flixzy.Grum 0.0.0.5.3, versionCode 53, Unity 2022.3.23f1 IL2CPP arm64). 81 rows in 8 tabs plus Settings (9 tabs): Spawn (57 rows that request the game's server-side spawn io.dwp, one for every GrumPropKind 0..56), Movement (Speed Boost, Super Jump, Long Arms, Low Gravity, Launch Up, Save Position, Teleport to Saved, Teleport to Aim), Player (God Mode, No Arm Loss, No World Damage, Refill Health), Visuals (Fullbright, No Fog, FOV 60-130, Hide Own Body), Economy (Unlimited Gadgets (Client)), Stealth (Clean Client (Stealth Layer) on at start, Panic: All Mods Off, Safe Limits), Sound (Play Next / Random GrumSoundboard Clip (All), Stop Soundboard), Extras (FPS Boost (Shadows Off)).",
+            "Server-sided spawning: each Spawn row calls GRUM's own io.dwp(GrumPropKind, Vector3, Quaternion) 2.2 m ahead of your aim. As room master io.dwp goes to io.dwr -> PhotonNetwork.InstantiateRoomObject; as client it sends the game's Photon event 68 to the room master, who spawns the prop for all players. Not in a room: GrumNetProp.dze local fallback. Stock limits are kept: kinds 17-20 (Dynamite, Lighter, Det Wire, Sword) need VIP in io.dwp / io.OnEvent, and the master also checks sender VIP/level, a 25 m distance and a 4-per-2 s per-player rate limit; a rejected request spawns nothing. The row logs '[spawn] server spawn request ...' (request sent, not master-accepted).",
+            "Clean Client (Stealth Layer): no-ops GrumAntiTamper status/report methods (ifn/ifo/ifp/ifr/ift/ifs/iho/igr/igc) and GrumAntiTamper.Runner Update/OnApplicationFocus/OnApplicationPause; a JNI watchdog clears the Java GrumGuard fields (reason/foundAt/heardAt/blocked/bits) every 120 ms. Every applied method is recorded; off/Panic restores all of them, including Runner.OnApplicationFocus/OnApplicationPause and a partial apply. The clean layer tick runs before the UI-is-ready check, so the watchdog and patches start even if the menu panel fails to build. Real PlayFab/Photon login, Meta/Oculus attestation and tokens are untouched; no fake token or ticket.",
+            "Checked on a PC only (2026-12-28): NDK build exit 0 with no warnings, 81/81 enum rows aligned, FOV slider uses MR_SLIDER, stock spawn limits checked in the io.dwp / io.OnEvent disassembly, all class/method/field names and argument counts checked against the GRUM 0.0.0.5.3 dump and script.json, bash -n/sh -n pass, zipfile.testzip passes. Not tested on a headset: menu, server spawn, clean layer and every row."
+          ],
+          "files": [
+            {
+              "name": "KestrelGrumRootMenu/README.md",
+              "size": 12570
+            },
+            {
+              "name": "KestrelGrumRootMenu/run.sh",
+              "size": 24023
+            },
+            {
+              "name": "KestrelGrumRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelGrumRootMenu/libs/libkestrel.so",
+              "size": 898184
+            }
+          ]
+        }
+      ]
     }
   ],
   "app": {
