@@ -1271,6 +1271,48 @@
       "cover": "games/big-scary/cover.webp",
       "versions": [
         {
+          "version": "1.0.1",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/big-scary-v1.0.1/mods-1.0.1.zip",
+          "entry": "KestrelBigScaryRootMenu/run.sh",
+          "size": 27664794,
+          "sha256": "313c4991fd3f65acd12ea1519714e09c7b5b26155fa9bb2b0f99eb7159ea9eba",
+          "notes": [
+            "Fix for the reported Big Scary install/no-mods problem (PC-only diagnosis, still not tested on a headset): 87 mods in 10 tabs plus Settings. New Server tab (7 rows): Leave Online Room (PhotonNetwork.LeaveRoom(true), with a LeaveRoom() fallback), Rejoin After Drop (PhotonNetwork.ReconnectAndRejoin() after a connection drop; returns false while still connected), Kick All Others (Master) (PhotonNetwork.CloseConnection for up to 31 other players after claiming master), Set My Server Tag (Player.SetCustomProperties with a Hashtable Kestrel=true; 3-arg overload, the 3rd argument is null when that parameter is the WebFlags object type and false only when it is a bool), Set My Server Tag Off (SetCustomProperties with Kestrel=false), Flush Network Queue (SendAllOutgoingCommands), Log Room Info (room name, players, master, ping). Removed the two crash rows Crash All (1500 Hellephants) and Crash Zombies (600 pairs); Lag All (Z) is now 6 pairs per 200 ms, Lag All (PLR) 200 ms, rig spam and rig gun rows 250-300 ms; Rename All claims master once and stops at 31 players.",
+            "IL2CPP table discovery fix: api_load() still checks libunity+0x14aec18 (game is Unity 2021.3.45f2, clean reference is 2021.3.45f1); if the 26 key slots are not executable libil2cpp pointers, bs_scan_table() scans libunity writable PT_LOAD segments for a run of at least 200 libil2cpp pointers and accepts a 230-slot window with at least 200 valid pointers and valid key slots, logging the offset found. bs_ensure() is now usable as soon as GorillaLocomotion.Player and Photon.Pun.PhotonNetwork resolve (retries every 500 ms until then and every 2 s after; partial -> ready in the 3 s status line), the local rig LocalPlayer field and SetColour are resolved on the runtime class of PhotonVRManager.get_Manager(), and nickname changes flush the Photon queue. Files: src/menu.cpp, src/sb_mods.h, src/mr_ui.h, README.md, run.sh (start marker v1.0.1). libkestrel.so 878,488 bytes, SHA-256 2cab164b4724f6f30fafd8e5ac349a2c1e93d7ce8dca540d0a134f57d83ab6b4; kestrel_injector, frida_injector, rootbypass.js and FRIDA-COPYING.txt unchanged. PC-only checks: NDK r27 build exit 0, sh -n run.sh passed, zipfile.testzip() passed. Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelBigScaryRootMenu/README.md",
+              "size": 12520
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/run.sh",
+              "size": 25879
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/kestrel_injector",
+              "size": 2251864
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/libkestrel.so",
+              "size": 878488
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/rootbypass.js",
+              "size": 502694
+            }
+          ]
+        },
+        {
           "version": "1.0.0",
           "date": "2026-12-28",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/big-scary-v1.0.0/mods-1.0.0.zip",
@@ -9659,6 +9701,48 @@
       "description": "Play UG, the caveman VR game with monkeys and dinosaurs.",
       "cover": "games/ug/cover.webp",
       "versions": [
+        {
+          "version": "1.2.20",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.20/mods-1.2.20.zip",
+          "entry": "KestrelUGRootMenu/run.sh",
+          "size": 27719521,
+          "sha256": "a6a818a61f9ac88dc19e68554da3adb983b4b6fedaff402a7c5ed9557ff1960d",
+          "notes": [
+            "Network tab 38 -> 56 rows: 18 new Fusion RPC rows, each null-checked and capped, with authority gating. Requests: Reset All Corn (NetworkCorn.RPC_RequestRelease), Reset All Apples (NetworkApple.RPC_RequestRelease), Respawn All Apples (NetworkApple.RPC_RequestResetToSpawn), Release Golden Egg Cage (CagedGoldenEgg.RPC_OnButtonReleased), Mosasugus: Report Egg Broken (MosasugusEncounter.RPC_RequestEggBrokenIncrement), Mosasugus: Drop Tooth (MosasugusToothSpawner.RPC_RequestDropTooth), Narwhug: Open Egg Field (NarwhugEggField.RPC_RequestOpen 0..3), Despawn Baby Chickens (NetBabyChickenSwarmManager.RPC_RequestDespawn 0..7), Heist: Take Seat / Leave Seat (FlaptorHeistEncounter and BallrugHeistEncounter RPC_RequestSeat / RPC_RequestUnseat), Mark Me Ready / Not Ready (NetworkedTeamManager.RPC_SetPlayerReadyStatus). Broadcasts (only while this client holds state authority): Request Ping From All (PingBasedMasterClientManager.RPC_RequestPingFromAll(0)), Ugor: Let Him Cook / Declare Alive (UgorController), Raid: Update Leaderboard (NetRaidLeaderboard.RPC_UpdatePersonalBest), Break Amber Cluster (NetworkedAmberPickaxe.RPC_TriggerAmberClusterBroken), Force Drop Held Items (NetGrabInteractor.ForceDropRpc). Session state only; nothing is written to PlayFab or Supabase.",
+            "Files: src/mr_ui.h, src/ug_mods.h, README.md, run.sh (start marker v1.2.20). libkestrel.so 944,176 bytes, SHA-256 43a7753b155d816ed20d034ef5a81b759545dae807c4f2d981c6f50f3e44166e; kestrel_injector, frida_injector, rootbypass.js and FRIDA-COPYING.txt unchanged. Checks (PC only, 2026-12-28): NDK r27 build exit 0, no warnings; check_mod_targets.py 167 engine checks + 41 alias rows + 3 Sprite.Create checks, RESULT OK; dump.cs check of all 54 ug_net/ug_net_core RPC targets (class, method name, argument count) passed with 0 problems; sh -n run.sh passed; zipfile.testzip() passed. Not tested on a headset: the 18 new rows."
+          ],
+          "files": [
+            {
+              "name": "KestrelUGRootMenu/README.md",
+              "size": 91360
+            },
+            {
+              "name": "KestrelUGRootMenu/run.sh",
+              "size": 28836
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/libkestrel.so",
+              "size": 944176
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/rootbypass.js",
+              "size": 502694
+            }
+          ]
+        },
         {
           "version": "1.2.19",
           "date": "2026-12-28",
