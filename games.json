@@ -9,6 +9,48 @@
       "cover": "games/animal-company/cover.webp",
       "versions": [
         {
+          "version": "1.0.23",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.23/mods-1.0.23.zip",
+          "entry": "Bu1qRootMenu/run.sh",
+          "size": 92532194,
+          "sha256": "c7d73f9c8073d7b3397158a763b86b869548317637e3ae1d2d8a518dca760b8b",
+          "notes": [
+            "Soundboard folder files/sounds and the shared download folder are created at launch; MP3s in the download folder are copied into files/sounds. Root hide failure stops the launch; a background watcher re-injects rootbypass.js when App Safety restarts.",
+            "Review fix: copies MP3 files with any letter case of the extension."
+          ],
+          "files": [
+            {
+              "name": "Bu1qRootMenu/README.md",
+              "size": 13399
+            },
+            {
+              "name": "Bu1qRootMenu/run.sh",
+              "size": 30936
+            },
+            {
+              "name": "Bu1qRootMenu/libs/bu1q_injector",
+              "size": 455872
+            },
+            {
+              "name": "Bu1qRootMenu/libs/libbu1q.so",
+              "size": 82210376
+            },
+            {
+              "name": "Bu1qRootMenu/libs/rootbypass.js",
+              "size": 494501
+            },
+            {
+              "name": "Bu1qRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "Bu1qRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.0.22",
           "date": "2026-12-28",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-company-v1.0.22/mods-1.0.22.zip",
@@ -751,6 +793,48 @@
       "cover": "games/animal-rivals/cover.webp",
       "versions": [
         {
+          "version": "1.0.7",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-rivals-v1.0.7/mods-1.0.7.zip",
+          "entry": "KestrelRivalsRootMenu/run.sh",
+          "size": 26356191,
+          "sha256": "6619df7c904eff3939fc1be7983c476b09090b009bf983a65293e7d61a4bd892",
+          "notes": [
+            "MP3 soundboard (Mic) rows in the Sound tab play KestrelSoundboard MP3 files through the game microphone; folders are created at launch. Root hide failure stops the launch; a background watcher re-injects rootbypass.js when App Safety restarts.",
+            "Review fix: shared soundboard retries and backs off after failures."
+          ],
+          "files": [
+            {
+              "name": "KestrelRivalsRootMenu/README.md",
+              "size": 19231
+            },
+            {
+              "name": "KestrelRivalsRootMenu/run.sh",
+              "size": 32304
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/libkestrel.so",
+              "size": 1008096
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/kestrel_injector",
+              "size": 2249368
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelRivalsRootMenu/libs/rootbypass.js",
+              "size": 494501
+            }
+          ]
+        },
+        {
           "version": "1.0.6",
           "date": "2026-12-28",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/animal-rivals-v1.0.6/mods-1.0.6.zip",
@@ -1032,6 +1116,48 @@
       "cover": "games/eclipsed-terror/cover.webp",
       "versions": [
         {
+          "version": "1.0.9",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/eclipsed-terror-v1.0.9/mods-1.0.9.zip",
+          "entry": "KestrelEclipsedRootMenu/run.sh",
+          "size": 26317294,
+          "sha256": "ce2cd2d492a010da0b8ff2a75e5a3fb8e8d744e9592e9f76864bf466d22ee1aa",
+          "notes": [
+            "MP3 soundboard (Mic) rows in the Sound tab play KestrelSoundboard MP3 files through the game microphone; folders are created at launch. Root hide failure stops the launch; a background watcher re-injects rootbypass.js when App Safety restarts.",
+            "Review fix: 6-arg AudioClip.Create fallback for the MP3 soundboard and the synthetic sounds; shared retry/backoff."
+          ],
+          "files": [
+            {
+              "name": "KestrelEclipsedRootMenu/README.md",
+              "size": 30389
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/run.sh",
+              "size": 32328
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/libkestrel.so",
+              "size": 898904
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/rootbypass.js",
+              "size": 494501
+            }
+          ]
+        },
+        {
           "version": "1.0.8",
           "date": "2026-12-28",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/eclipsed-terror-v1.0.8/mods-1.0.8.zip",
@@ -1302,6 +1428,47 @@
       "description": "Play Gilla's multiplayer VR ape horror game.",
       "cover": "games/gilla/cover.webp",
       "versions": [
+        {
+          "version": "1.0.18",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gilla-v1.0.18/mods-1.0.18.zip",
+          "entry": "GillaRootMenu/run.sh",
+          "size": 25194111,
+          "sha256": "801c4ec25e0c46ed0d1edefc3a4b3ac06f771f4fc9d36445cae609aac10dd95f",
+          "notes": [
+            "C MP3 soundboard on the Self page plays KestrelSoundboard MP3 files through the game microphone; folders are created at launch. Root hide failure stops the launch; a background watcher re-injects rootbypass.js when App Safety restarts."
+          ],
+          "files": [
+            {
+              "name": "GillaRootMenu/README.md",
+              "size": 10871
+            },
+            {
+              "name": "GillaRootMenu/run.sh",
+              "size": 31404
+            },
+            {
+              "name": "GillaRootMenu/libs/gilla_injector",
+              "size": 455872
+            },
+            {
+              "name": "GillaRootMenu/libs/libgilla_rt.so",
+              "size": 100992
+            },
+            {
+              "name": "GillaRootMenu/libs/rootbypass.js",
+              "size": 494501
+            },
+            {
+              "name": "GillaRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "GillaRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
         {
           "version": "1.0.17",
           "date": "2026-12-28",
@@ -1884,6 +2051,184 @@
       "description": "Seralyth Menu Port",
       "cover": "games/gorilla-tag/cover.webp",
       "versions": [
+        {
+          "version": "1.0.13",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/gorilla-tag-v1.0.13/mods-1.0.13.zip",
+          "entry": "run.sh",
+          "size": 25401356,
+          "sha256": "fde9c2b5ea5745c843608de003628a38abb01c62ca72397e930c2818df39d2d8",
+          "notes": [
+            "MP3 soundboard (Mic) rows in Sound Mods play KestrelSoundboard MP3 files through the game microphone; folders are created at launch. Root hide failure stops the launch; a background watcher re-injects rootbypass.js when App Safety restarts.",
+            "Review fix: top comment of src/ext/sound_voice.ts lists the MP3 soundboard rows (bundle unchanged)."
+          ],
+          "files": [
+            {
+              "name": "run.sh",
+              "size": 397
+            },
+            {
+              "name": "SeralythRootMenu/LICENSE",
+              "size": 35149
+            },
+            {
+              "name": "SeralythRootMenu/README.md",
+              "size": 12938
+            },
+            {
+              "name": "SeralythRootMenu/THIRD_PARTY_NOTICES.md",
+              "size": 2316
+            },
+            {
+              "name": "SeralythRootMenu/build.sh",
+              "size": 2054
+            },
+            {
+              "name": "SeralythRootMenu/run.sh",
+              "size": 34965
+            },
+            {
+              "name": "SeralythRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "SeralythRootMenu/libs/libseralyth.js",
+              "size": 998038
+            },
+            {
+              "name": "SeralythRootMenu/libs/rootbypass.js",
+              "size": 494501
+            },
+            {
+              "name": "SeralythRootMenu/libs/seralyth_injector",
+              "size": 58604792
+            },
+            {
+              "name": "SeralythRootMenu/libs/seralyth_injector.sha256",
+              "size": 84
+            },
+            {
+              "name": "SeralythRootMenu/src/frida-il2cpp-bridge.js",
+              "size": 162065
+            },
+            {
+              "name": "SeralythRootMenu/src/package.json",
+              "size": 317
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth.ts",
+              "size": 228987
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth_buttons.ts",
+              "size": 146053
+            },
+            {
+              "name": "SeralythRootMenu/src/seralyth_themes.ts",
+              "size": 11415
+            },
+            {
+              "name": "SeralythRootMenu/src/tsconfig.json",
+              "size": 244
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/api.ts",
+              "size": 8118
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/experimental_misc.ts",
+              "size": 28930
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_a.ts",
+              "size": 21084
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_b.ts",
+              "size": 29932
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/fun_c.ts",
+              "size": 25669
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/master_admin.ts",
+              "size": 2185
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu2.ts",
+              "size": 29363
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu3.ts",
+              "size": 9792
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/menu_settings.ts",
+              "size": 28690
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/movement.ts",
+              "size": 41247
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/movement2.ts",
+              "size": 49612
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/overpowered_detected.ts",
+              "size": 3527
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/port3.ts",
+              "size": 54655
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/projectiles.ts",
+              "size": 30798
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety2.ts",
+              "size": 17631
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety3.ts",
+              "size": 9762
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/safety_important.ts",
+              "size": 22415
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings2.ts",
+              "size": 20378
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings3.ts",
+              "size": 18590
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/settings_misc.ts",
+              "size": 15042
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/sound_voice.ts",
+              "size": 26351
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals.ts",
+              "size": 52141
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals2.ts",
+              "size": 56337
+            },
+            {
+              "name": "SeralythRootMenu/src/ext/visuals3.ts",
+              "size": 37705
+            }
+          ]
+        },
         {
           "version": "1.0.12",
           "date": "2026-12-28",
@@ -3919,6 +4264,48 @@
       "cover": "games/grum/cover.webp",
       "versions": [
         {
+          "version": "1.0.4",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/grum-v1.0.4/mods-1.0.4.zip",
+          "entry": "KestrelGrumRootMenu/run.sh",
+          "size": 26302271,
+          "sha256": "fd586e97ce4e2a6f75b364ba4088d4c8d21eb1415573f87264e344512157785e",
+          "notes": [
+            "MP3 soundboard (Mic) rows in the Sound category play KestrelSoundboard MP3 files through the game microphone; folders are created at launch. Root hide failure stops the launch; a background watcher re-injects rootbypass.js when App Safety restarts.",
+            "Review fix: shared soundboard retries and backs off after failures."
+          ],
+          "files": [
+            {
+              "name": "KestrelGrumRootMenu/README.md",
+              "size": 20791
+            },
+            {
+              "name": "KestrelGrumRootMenu/run.sh",
+              "size": 31979
+            },
+            {
+              "name": "KestrelGrumRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelGrumRootMenu/libs/libkestrel.so",
+              "size": 880472
+            },
+            {
+              "name": "KestrelGrumRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelGrumRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelGrumRootMenu/libs/rootbypass.js",
+              "size": 494501
+            }
+          ]
+        },
+        {
           "version": "1.0.3",
           "date": "2026-12-28",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/grum-v1.0.3/mods-1.0.3.zip",
@@ -4073,6 +4460,52 @@
       "description": "Kestrel Menu for MonkRot",
       "cover": "games/monkrot/cover.webp",
       "versions": [
+        {
+          "version": "1.4.17",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/monkrot-v1.4.17/mods-1.4.17.zip",
+          "entry": "MonkRotMenu/run.sh",
+          "size": 25721400,
+          "sha256": "56d3b5664330e3e82a6ddc8eab4dda6fc06f871cab14df477a46ac764fa53cfc",
+          "notes": [
+            "MP3 soundboard (Mic) rows on the Music page play KestrelSoundboard MP3 files through the game microphone; folders are created at launch. Root hide failure stops the launch; a background watcher re-injects rootbypass.js when App Safety restarts.",
+            "Review fix: 6-arg AudioClip.Create fallback; shared soundboard retries and backs off after failures."
+          ],
+          "files": [
+            {
+              "name": "MonkRotMenu/README.md",
+              "size": 28944
+            },
+            {
+              "name": "MonkRotMenu/run.sh",
+              "size": 30196
+            },
+            {
+              "name": "MonkRotMenu/monkrot_pc.py",
+              "size": 5135
+            },
+            {
+              "name": "MonkRotMenu/libs/libmonkrotoverlay.so",
+              "size": 1326624
+            },
+            {
+              "name": "MonkRotMenu/libs/monkrotinjector",
+              "size": 443648
+            },
+            {
+              "name": "MonkRotMenu/libs/rootbypass.js",
+              "size": 494501
+            },
+            {
+              "name": "MonkRotMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "MonkRotMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
         {
           "version": "1.4.16",
           "date": "2026-12-28",
@@ -4498,6 +4931,163 @@
       "description": "Another Axiom's robot sports game in space.",
       "cover": "games/orion-drift/cover.webp",
       "versions": [
+        {
+          "version": "2.0.17",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/orion-v2.0.17/mods-2.0.17.zip",
+          "entry": "OrionRootMenu/run.sh",
+          "size": 26659500,
+          "sha256": "df36811d6a22c289685d84580812da53479a6ee46b1babd6c012fbbec2940667",
+          "notes": [
+            "Soundboard folders are created at launch. Root hide failure stops the launch in all launch paths; a background watcher re-injects rootbypass.js when App Safety restarts. MP3-through-microphone is not implemented for UE5."
+          ],
+          "files": [
+            {
+              "name": "OrionRootMenu/README.md",
+              "size": 25925
+            },
+            {
+              "name": "OrionRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "OrionRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "OrionRootMenu/libs/liborion_kestrel.so",
+              "size": 1274464
+            },
+            {
+              "name": "OrionRootMenu/libs/liborion_rt.so",
+              "size": 11816
+            },
+            {
+              "name": "OrionRootMenu/libs/orion_injector",
+              "size": 459712
+            },
+            {
+              "name": "OrionRootMenu/libs/orion_obbpatch.jar",
+              "size": 12632
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.pak",
+              "size": 1080
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.ucas",
+              "size": 3192711
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/A2-Android_ASTC_EveryEnding_P.utoc",
+              "size": 3929
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/assets.txt",
+              "size": 1260
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/every-ending/mod.txt",
+              "size": 106
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.ucas",
+              "size": 84544
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/A2-Android_ASTC_P.utoc",
+              "size": 426
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/assets.txt",
+              "size": 36
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/no-speedcap/mod.txt",
+              "size": 115
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.ucas",
+              "size": 84663
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/A2-Android_ASTC_RewardShower_P.utoc",
+              "size": 426
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/assets.txt",
+              "size": 36
+            },
+            {
+              "name": "OrionRootMenu/libs/paks-optional/reward-shower/mod.txt",
+              "size": 79
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.pak",
+              "size": 347
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.ucas",
+              "size": 605386
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/A2-Android_ASTC_UnlockAllCosmetics_P.utoc",
+              "size": 610
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/assets.txt",
+              "size": 76
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/cosmeticz/mod.txt",
+              "size": 69
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/A2-Android_ASTC_DriftrinthClient_P.pak",
+              "size": 7742
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/A2-Android_ASTC_DriftrinthClient_P.ucas",
+              "size": 1026533
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/A2-Android_ASTC_DriftrinthClient_P.utoc",
+              "size": 2138
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/assets.txt",
+              "size": 793
+            },
+            {
+              "name": "OrionRootMenu/libs/paks/kestrel-client/mod.txt",
+              "size": 126
+            },
+            {
+              "name": "OrionRootMenu/libs/rootbypass.js",
+              "size": 494501
+            },
+            {
+              "name": "OrionRootMenu/mods.conf",
+              "size": 865
+            },
+            {
+              "name": "OrionRootMenu/mods.txt",
+              "size": 2111
+            },
+            {
+              "name": "OrionRootMenu/run.sh",
+              "size": 57062
+            }
+          ]
+        },
         {
           "version": "2.0.16",
           "date": "2026-12-28",
@@ -7143,6 +7733,48 @@
       "cover": "games/scary-baboon/cover.webp",
       "versions": [
         {
+          "version": "1.0.18",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/scary-baboon-v1.0.18/mods-1.0.18.zip",
+          "entry": "KestrelBaboonRootMenu/run.sh",
+          "size": 26314517,
+          "sha256": "7a1fb290efe7eb241040c62a07dddb3ce69be96103d642eab9576bd50c579537",
+          "notes": [
+            "MP3 soundboard (Mic) rows in the Audio tab play KestrelSoundboard MP3 files through the game microphone; folders are created at launch. Root hide failure stops the launch; a background watcher re-injects rootbypass.js when App Safety restarts.",
+            "Review fix: MP3 enum values align with the Audio row table; shared soundboard retries and backs off after failures."
+          ],
+          "files": [
+            {
+              "name": "KestrelBaboonRootMenu/README.md",
+              "size": 16604
+            },
+            {
+              "name": "KestrelBaboonRootMenu/run.sh",
+              "size": 29333
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/libkestrel.so",
+              "size": 927928
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/kestrel_injector",
+              "size": 2251864
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/rootbypass.js",
+              "size": 494501
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelBaboonRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            }
+          ]
+        },
+        {
           "version": "1.0.17",
           "date": "2026-12-28",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/scary-baboon-v1.0.17/mods-1.0.17.zip",
@@ -7735,6 +8367,48 @@
       "description": "Play UG, the caveman VR game with monkeys and dinosaurs.",
       "cover": "games/ug/cover.webp",
       "versions": [
+        {
+          "version": "1.2.15",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.15/mods-1.2.15.zip",
+          "entry": "KestrelUGRootMenu/run.sh",
+          "size": 26332690,
+          "sha256": "edd0f918796959749ada7183eccbd67a9f16649a4fadbf5ff0ddd1fb0c09d605",
+          "notes": [
+            "MP3 soundboard (Mic) rows in the Sound tab play KestrelSoundboard MP3 files through the game microphone; folders are created at launch. Root hide failure stops the launch; a background watcher re-injects rootbypass.js when App Safety restarts.",
+            "Review fix: shared soundboard retries and backs off after failures."
+          ],
+          "files": [
+            {
+              "name": "KestrelUGRootMenu/README.md",
+              "size": 72939
+            },
+            {
+              "name": "KestrelUGRootMenu/run.sh",
+              "size": 34702
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/libkestrel.so",
+              "size": 897672
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/rootbypass.js",
+              "size": 494501
+            }
+          ]
+        },
         {
           "version": "1.2.14",
           "date": "2026-12-28",
