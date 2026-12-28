@@ -7204,6 +7204,38 @@
       "cover": "games/eclipsed-terror/cover.webp",
       "versions": [
         {
+          "version": "1.0.5",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/eclipsed-terror-v1.0.5/mods-1.0.5.zip",
+          "entry": "KestrelEclipsedRootMenu/run.sh",
+          "size": 1436974,
+          "sha256": "d74d1b9a7d369aa969ea6b060239828964bf63e4e9b00d55c737d9542f76688c",
+          "notes": [
+            "v1.0.5: server auth fix, Spawn tab and Clean Client like UG. The old Fake Auth (Clean Client) row also patched attestationauth (AttestationClaimAuthentication, GetIngegrityTokenCallback, GetUserProof, coroutine <AuthenticateAttestationClaims>), which is the game's Meta/Oculus platform attestation step that runs before the backend login. All attestationauth patches are removed: PlayFablogin (Kubian login), KubianCore/KubianIntegrity and attestationauth are not patched at all. The row is now 'Clean Client (Stealth Layer)', starts on, and is applied as soon as the UI is up (one try a second, max 10, off/on resets). It logs [stealth] clean client layer on (Kubian login + Meta attestation untouched), and logs [stealth] patch miss: <name> when a method cannot be found. Fixed SendWarning (takes 1 argument; the old 0-argument patch never applied) and added SendDiscord; removed four AntiCheatPhotonReporter patch names that do not exist in the game (the <PeriodicChecks> coroutine is still ended).",
+            "New rows (68 rows in 11 tabs plus Settings = 12 tabs): Spawn tab with Give Coins +1,000 / +10,000 (Addcurency.coinsAmount + StartGrant), Wear Random Cosmetics / Clear Cosmetics (PhotonVRManager.SetCosmetic with child object names under the PhotonVRPlayer cosmetic parents), Spawn Ragdoll (Local, Aim) (NetworkedRagdollSpawner.SpawnLocal) and Spawn Ragdoll (All, Aim) (PhotonView.RPC RPC_RequestSpawnMaster to RpcTarget.MasterClient with boxed Vector3 + Quaternion; the master runs RPC_SpawnRagdoll on all clients). Stealth: Report Guard (Leaderboard / LeaderBoard Report and webhook void, <PostToDiscord> ended) and Panic: All Mods Off (all rows off, FOV and Fly Speed reset, patches restored). Players: Kestrel Name is now a toggle that starts on and restores your previous Photon nickname when off. Unlock All Cosmetics queues TryMigrateLocalToPlayFab (one upload every 0.2 s, up to 96) so owned flags are saved to PlayFab; the give/unlock rows need the shop or cash nodes loaded in the current scene.",
+            "libs/libkestrel.so 921,848 bytes, SHA-256 b7c8b6b4006eac38702076d04fc7bb8dfad9c08df0fd319066bd05ed66245786 (v1.0.4 was 909,896 bytes); libs/kestrel_injector unchanged (2,251,896 bytes, SHA-256 f2d9d8d4ca3dd0cb27ccbe2a2a8920768edbb00ff64a8f11afc9544d453c402e); run.sh (starting line v1.0.5) and README.md changed.",
+            "Checked on a PC only: NDK build exit 0 with no warnings; enum / g_mods[] 68/68 aligned in order; every new class, method, field and argument count checked against eclipsed_terror/il2cpp/dump.cs and libil2cpp.so disassembly; attestationauth absent from the built payload (0 matches); bash -n / sh -n pass; zipfile.testzip() passes; catalog size and SHA-256 come from the real zip file. Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelEclipsedRootMenu/README.md",
+              "size": 23797
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/run.sh",
+              "size": 24367
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/libkestrel.so",
+              "size": 921848
+            },
+            {
+              "name": "KestrelEclipsedRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            }
+          ]
+        },
+        {
           "version": "1.0.4",
           "date": "2026-12-27",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/eclipsed-terror-v1.0.4/mods-1.0.4.zip",
