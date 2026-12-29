@@ -1262,6 +1262,47 @@
       "cover": "games/argos/cover.webp",
       "versions": [
         {
+          "version": "1.2.4",
+          "date": "2026-12-29",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/argos-v1.2.4/mods-1.2.4.zip",
+          "entry": "KestrelArgosRootMenu/run.sh",
+          "size": 27688630,
+          "sha256": "79606c570231a61759a9464575825e26396405116cde886474c2d4c7158b72c2",
+          "notes": [
+            "ARGOS 1.2.4 is for the report that ARGOS and Big Scary still crash on the first and 2nd launch and the menu does not load (no new headset log was attached; cause not confirmed). Likely cause: the v1.2.3 launch loop gave every launch command a fixed 10 s wait, so after a command that reported 'Starting: Intent' the next launch command (for example the VR activity am start) could be sent while the first start was still in flight, and the game was started twice (v1.2.2 waited 30 s after a success). run.sh now waits LAUNCH_OK_WAIT=30 s after a command that reported success (LAUNCH_OK=1 set in launch_ok) and LAUNCH_FAIL_WAIT=3 s after a failed command; the fast game_pid, the 4-round loop, the 180 s game wait and the 90 s menu wait stay. Payload (menu.cpp): LoadRawTextureData selection is back to the plain meth(k_tex2d, 'LoadRawTextureData', 1) used in v1.2.1 and v1.2.2 (Unity 6000.5 has only the byte[] overload); build_panel keeps the [ui] build 1/6..6/6 and build done lines; banner pack v1.2.4. Start marker v1.2.4. Checks PC only: sh -n, bash --posix -n, dash -n; dash harness with stub am/cmd/monkey/pidof and a counting sleep ran launch_game (failed broadcast -> 3 s, vrshell launch intent reports success and starts the game -> return 0 after 3 s with no second command; success without a game -> 30 s then VR activity start -> 0; dead injector -> return 1 at once); NDK r27 build exit 0, no warnings; zipfile.testzip() passed. Not tested on a headset: if it still crashes, send KestrelARGOS-last.log."
+          ],
+          "files": [
+            {
+              "name": "KestrelArgosRootMenu/README.md",
+              "size": 36054
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/kestrel_injector",
+              "size": 2252088
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/libkestrel.so",
+              "size": 896408
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/rootbypass.js",
+              "size": 502694
+            },
+            {
+              "name": "KestrelArgosRootMenu/run.sh",
+              "size": 33933
+            }
+          ]
+        },
+        {
           "version": "1.2.3",
           "date": "2026-12-29",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/argos-v1.2.3/mods-1.2.3.zip",
@@ -1527,6 +1568,47 @@
       "description": "Play Big Scary, a VR horror game.",
       "cover": "games/big-scary/cover.webp",
       "versions": [
+        {
+          "version": "1.0.6",
+          "date": "2026-12-29",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/big-scary-v1.0.6/mods-1.0.6.zip",
+          "entry": "KestrelBigScaryRootMenu/run.sh",
+          "size": 27678776,
+          "sha256": "500798b81d9a020d533214a6a75eef4a14ea8e2b2b91096c5175dfe00d0f5b80",
+          "notes": [
+            "Big Scary 1.0.6 is for the report that Big Scary and ARGOS still crash on the first and 2nd launch and the menu does not load (no new headset log was attached; cause not confirmed). Likely cause (both packs): the v1.0.5 / v1.2.3 launch loop gave every launch command a fixed 10 s wait, so after a command that reported 'Starting: Intent' the next launch command (for example the VR activity am start) could be sent while the first start was still in flight, and the game was started twice (v1.0.4 / v1.2.2 waited 30 s after a success). run.sh now waits LAUNCH_OK_WAIT=30 s after a command that reported success (LAUNCH_OK=1 set in launch_ok) and LAUNCH_FAIL_WAIT=3 s after a failed command; the fast game_pid, the 4-round loop, the 180 s game wait and the 90 s menu wait stay. Payload (menu.cpp): LoadRawTextureData(byte[]) is picked by a new loadraw_byte_array() helper (1-arg method accepted when the parameter type name is System.Byte[] or the IL2CPP type tag is SZARRAY of U1/I1; meth() fallback); build_panel keeps the [ui] build 1/6..6/6 and build done lines; banner pack v1.0.6. Start marker v1.0.6. Checks PC only: sh -n, bash --posix -n, dash -n; dash harness with stub am/cmd/monkey/pidof and a counting sleep ran launch_game (failed broadcast -> 3 s, vrshell launch intent reports success and starts the game -> return 0 after 3 s with no second command; success without a game -> 30 s then VR activity start -> 0; dead injector -> return 1 at once); NDK r27 build exit 0, no warnings; zipfile.testzip() passed. Not tested on a headset: if it still crashes, send KestrelBigScary-last.log; the diag shows the last [ui] build N/6 line."
+          ],
+          "files": [
+            {
+              "name": "KestrelBigScaryRootMenu/README.md",
+              "size": 33856
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/kestrel_injector",
+              "size": 2252152
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/libkestrel.so",
+              "size": 889576
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/rootbypass.js",
+              "size": 502694
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/run.sh",
+              "size": 33517
+            }
+          ]
+        },
         {
           "version": "1.0.5",
           "date": "2026-12-29",
