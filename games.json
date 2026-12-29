@@ -1255,6 +1255,56 @@
       ]
     },
     {
+      "id": "argos",
+      "name": "ARGOS",
+      "package": "com.villanstudios.ARGOS",
+      "description": "Play ARGOS, a VR adventure game.",
+      "cover": "games/argos/cover.webp",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-28",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/argos-v1.0.0/mods-1.0.0.zip",
+          "entry": "KestrelArgosRootMenu/run.sh",
+          "size": 26293385,
+          "sha256": "b3f47f45fd583a8c2e147b2181d6c32d391233bdc992422f46f4e29774a04b36",
+          "files": [
+            {
+              "name": "KestrelArgosRootMenu/README.md",
+              "size": 8499
+            },
+            {
+              "name": "KestrelArgosRootMenu/run.sh",
+              "size": 27852
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/libkestrel.so",
+              "size": 863680
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/rootbypass.js",
+              "size": 502694
+            }
+          ],
+          "notes": [
+            "First ARGOS pack (com.villanstudios.ARGOS, ARGOS - Evo 1.1 APK 6.466, Unity 6000.5.6f1 IL2CPP; global-metadata.dat was encrypted with a SplitMix64 stream and was decrypted only for static class/method checks). 46 rows in 8 tabs plus Settings, all local-only and all off at start, sliders neutral: Movement (13: Speed Boost, Super Jump, Long Arms, Fly [B], Fly Speed, Platforms [Grip], No Clip [RT], Low Gravity, TP to Aim [Grip+RT], TP Distance, Save Position, Teleport to Saved, Switch Movement Mode), Players (8: God Mode, Infinite Shield, Feed Me, Infinite Breath, Refill Vitals, Hide Own Body, Mic Mute, Kestrel Name), Combat (2: Strong Fists, Fast Fists), Visuals (3: FOV, Fullbright, No Fog), Server (3: Log Room Info, Leave Session, Disconnect), Fun (2: Time Scale, Super Leap), Auth (3: two info rows, Panic: All Mods Off), Sound (12: voice soundboard on, 6 clips, Stop Sound, MP3 Soundboard (Mic), Play Next, Play Random, Refresh Folder). Targets: ArgosLocomotion.ArgosPlayer (velocityLimit, maxJumpSpeed, jumpMultiplier, maxArmLength, joystickWalkSpeed, disableMovement, Leap, TeleportHeadTo, Rigidbody), PlayerVitals, BreathMeter, FirstPersonBody, ArgosVoice.set_Muted, Fist.All, ArgosNet (set_NickName, get_CurrentRoom, get_IsMasterClient, Disconnect), ArgosSessionCode.Leave, ArgosMovementSettings.Toggle, Camera, Light, RenderSettings, Time and Photon.Voice.Unity.Recorder found through ArgosVoice.instance.recorder. No RPCs and no calls to other players. Auth is not touched: ARGOS login, ArgosAttestation (PlayFab nonce, Meta token, server verify), ArgosTomahawk, ArgosStanding, ArgosNet.AuthValues, PlayFab, Oculus and Fusion auth are left alone; no token, ban, attestation or patched game method; server/staff classes (Argos.Watch.*, Staff*, Console*) are not called. No client anti-cheat detector or player-report class exists in Assembly-CSharp, so there is no Clean Client or Report Guard row. Root hiding: run.sh calls root_harden_game (Magisk DenyList for com.villanstudios.ARGOS) and injects the shared 502,694-byte rootbypass.js (SHA-256 071a9179a645927b5e404fa0d1dda24680ff797f5b873dfdcb3d5c2446e07986) and frida_injector (58,604,792 bytes) into Meta App Safety before launch; launch stops if App Safety hiding fails, and a watcher re-injects after an App Safety restart. libkestrel.so 863,680 bytes SHA-256 e1ed73bb41012fe8dd34f54c9d4e85d59aa3f0b3ce0b4f05378901e4d502ba6d; kestrel_injector 2,251,896 bytes SHA-256 01bb76a364c9830df6771dc2b3e4e9fcb2bdd8a64d79d3c8f3a04a4bfc246e88. Zip 26,293,385 bytes, SHA-256 b3f47f45fd583a8c2e147b2181d6c32d391233bdc992422f46f4e29774a04b36, 9 entries (2 folders, 7 files), testzip OK. Launcher renamed KestrelArgosRootMenu (log /data/local/tmp/KestrelArgosRootMenu.log, run log /data/local/tmp/KestrelArgosRootMenu.run.log, start marker v1.0.0); payload and run.sh both read logcat tag KestrelMenu. Audit fixes in this build: run.sh reads payload lines under tag KestrelMenu for BEFORE_LINES, the ready-line wait and the log hint; Fullbright restores light range as well as intensity; movement and Fist fields are written only while a row is active and restored once when it goes off (nothing is written with all rows off); No Clip puts back the previous isKinematic and disableMovement values; dead state and duplicate platform cleanup removed. Checked on a PC: NDK r27 build exit 0, sh -n run.sh passed, target check script 21 classes 0 failures against the Il2CppDumper output. Not tested on a headset."
+          ]
+        }
+      ]
+    },
+    {
       "id": "big-ballers",
       "name": "Big Ballers 26",
       "package": "com.dogelabs.bigballersbasketball",
