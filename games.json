@@ -1262,6 +1262,88 @@
       "cover": "games/argos/cover.webp",
       "versions": [
         {
+          "version": "1.2.0",
+          "date": "2026-12-29",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/argos-v1.2.0/mods-1.2.0.zip",
+          "entry": "KestrelArgosRootMenu/run.sh",
+          "size": 26312647,
+          "sha256": "f007f4e8fcc323ced08d453c966a58da1a404b8622a11542080dbec6aa3c9a1e",
+          "files": [
+            {
+              "name": "KestrelArgosRootMenu/README.md",
+              "size": 20659
+            },
+            {
+              "name": "KestrelArgosRootMenu/run.sh",
+              "size": 27852
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/libkestrel.so",
+              "size": 889936
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/rootbypass.js",
+              "size": 502694
+            }
+          ],
+          "notes": [
+            "ARGOS 1.2.0 aligns the menu with MENU.md and HIDINGROOT.md and keeps the Tomahawk Bypass (on at start) and all root hiding unchanged. 47 mod rows in 8 tabs plus Settings now has 8 interactive menu setting rows (55 rows total): Menu Scale 0.5-1.6x, Menu Offset Right -0.30..0.30 m, Menu Offset Up -0.10..0.50 m, Menu Offset Forward -0.30..0.30 m, Menu Tilt -30..30 deg, Animation Speed 0.5-2.0x, Toggle Button dropdown (Y, B, Left Grip, Right Grip; default Y only - left grip no longer toggles the menu), Reset Menu Defaults. Mod toggles still start off except Tomahawk Bypass and mod sliders stay neutral; menu settings are MR_PREF/MR_CHOICE rows that Panic does not reset. Panel: floats above the left hand using the offsets, faces the headset every frame from the eye position with camera-up upright text (fallback head right vector, q_face_head), position exponential smoothing 18/s, rotation quaternion slerp 16/s, snaps on open and after resume; pointer raycast uses scaled panel size and keyboard raycast uses KB_W*scale*open_ease. Settings save/load: /sdcard/Android/data/com.villanstudios.ARGOS/files/KestrelMenu/settings.cfg with fallback /data/data/com.villanstudios.ARGOS/files/KestrelMenu.cfg; key=value with version=1; debounced 400 ms save through .tmp + rename with fsync fallback; missing file uses defaults, corrupt/empty/truncated/unknown/missing/out-of-range file logs [cfg] settings file corrupt, restores defaults and rewrites the file; logs [cfg] loaded/saved. UI: Kestrel orange and black theme (panel 11,11,12,236; header 22,21,21,246; accent 255,122,24; highlight 255,163,74), 11 px ImDrawList category tab icons (9 tabs), 16 drifting orange/white background particles behind the header (g_mr_anim keeps the 33 ms raster cap active while open), orange selected-tab underline, real dropdown list with dim backdrop for Toggle Button (blocks row/tab/page clicks while open; outside click closes), scroll pagination with footer arrows and page/pages counter, footer and Controls card show the selected toggle button. Robustness: tick gap over 0.5 s logs [ui] resume after N s gap, resets trigger edges, ImGui mouse, dropdown, keyboard and panel placement; input_hand_pose now returns validity, lost left/right hand poses keep the last valid pose cached and log [ui] left/right controller pose lost (right hand blocks pointer raycast and releases the mouse), restored poses log tracked; hidden panel stays inactive and no ImGui frame or texture upload runs. Auth and root hiding untouched: TomahawkGamePlugin.T_CV and ArgosTomahawk.get_Blocked patches, ag_early_tick timing, root_harden_game, rootbypass.js in Meta App Safety and stop-on-failure launch stay as in 1.1.0. run.sh start marker is v1.2.0; README.md, run.sh, src/menu.cpp, src/mr_ui.h, src/mr_catrine_ui.h, src/argos_mods.h and libs/libkestrel.so changed (libkestrel.so 889,936 bytes, SHA-256 29041523b181b8554c2417b4b26599269ac2bc798f89ce9d9162bb348325420e); kestrel_injector, frida_injector, rootbypass.js and FRIDA-COPYING.txt unchanged. Zip 26,312,647 bytes, SHA-256 f007f4e8fcc323ced08d453c966a58da1a404b8622a11542080dbec6aa3c9a1e, 9 entries (2 folders, 7 files), testzip OK. Audit fix: MR_PICK now sets vmax from the option count so a saved toggle=1..3 is valid and loads instead of being rejected as corrupt; the dropdown overlay draws on the ImGui foreground draw list above body child windows and closes on an off-panel trigger press or right-pose loss; Settings stacks Credits and Controls below the setting rows so it is always 2 pages and shows the pagination arrows; README tab icon count (nine) and Panic row text fixed. Checked on a PC (2026-12-29): NDK r27 build exit 0, sh -n run.sh passed, llvm-readelf SONAME libkestrel.so, target check script 23 classes 0 failures, payload strings only have the existing Auth description names plus new settings/config/[cfg]/[ui] strings. Not tested on a headset: headset-facing smoothing, dropdown, config save/load on Android storage, pagination, particles, icons, pause/resume reset, controller loss and all unchanged mods/Tomahawk bypass/root hiding still need a headset run."
+          ]
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-29",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/argos-v1.1.0/mods-1.1.0.zip",
+          "entry": "KestrelArgosRootMenu/run.sh",
+          "size": 26296525,
+          "sha256": "6994357dab7b4ec3cdcb95a5ab58742ec7d3efec019d3268477fe894135994c0",
+          "files": [
+            {
+              "name": "KestrelArgosRootMenu/README.md",
+              "size": 11472
+            },
+            {
+              "name": "KestrelArgosRootMenu/run.sh",
+              "size": 27852
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/libkestrel.so",
+              "size": 867656
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/rootbypass.js",
+              "size": 502694
+            }
+          ],
+          "notes": [
+            "ARGOS 1.1.0 adds the Tomahawk Bypass row in the Auth tab (toggle, on at start): 47 rows in 8 tabs plus Settings (Movement 13, Players 8, Combat 2, Visuals 3, Server 3, Fun 2, Auth 4: Tomahawk Bypass, Login & Attestation Untouched, Root Hiding (On at Launch), Panic: All Mods Off; Sound 12). Every other toggle starts off and sliders stay neutral. Tomahawk Bypass is applied from ag_early_tick(), called from dt_hook_thread right after IL2CPP thread attach and on each tick-hook resolve try (so it does not depend on the delta hook being installed), then from bypass_tick() every frame, including before the UI is ready. The loading-scene LoadingManager.CheckTomahawk / ArgosTomahawk.Begin check runs after this, so the patch is normally in place before it. It patches two IL2CPP method prologues with 8-byte ARM64 stubs: mprotect RWX, one 64-bit atomic store when the entry is 8-byte aligned, otherwise (these entries are 4-byte aligned) three ordered 32-bit stores with ret in word 0 during the change so a concurrent caller returns at once instead of running a mixed prologue, then clear_cache, RX restore and readback: TomahawkGamePlugin.T_CV (namespace Tomahawk, RVA 0x7AD521C) returns raw 23 (0x17), which the game's MapNativeCVResult mapping turns into ClientValidationResult.Valid, so ArgosTomahawk.RunAsync settles Passed(1) instead of Refused(2); ArgosTomahawk.get_Blocked (RVA 0x3ED991C) returns false, so the Tomahawk ban page (LoadingManager.RouteTomahawkToBanPage), refusal screen and keypad hold (LoadingManager.Refused), network entry gate (ArgosNetworkManager.EntryAllowed and Start) and reconnect gate (ArgosReconnect) stay off. Original 8 bytes are saved on first use and restored the same way when the toggle goes off or Panic is pressed (a Tomahawk state already settled in that session is not re-evaluated); misses log [auth] waiting for Tomahawk classes, [auth] tomahawk bypass patch wait or [auth] tomahawk bypass restore wait and retry (200 ms throttle). Client-side only: ARGOS login, ArgosAttestation (PlayFab cloud script nonce, Meta/Oculus token, server verify), ArgosStanding, ArgosNet.AuthValues, PlayFab, Oculus and Fusion auth are untouched; the Tomahawk native core still initializes and still supplies the session nonce that ArgosBackend.ApplyPhotonAuth uses, so server-side Tomahawk, Photon custom auth and attestation decisions are not changed. No token, ticket, attestation or fake-login patch, and no staff/server class patch. run.sh start marker is v1.1.0; README.md, run.sh and libs/libkestrel.so changed (libkestrel.so 867,656 bytes, SHA-256 438575fd0ab25a6ed316faa7e9727380e50086fadf3bf086b414c4198f5aa2e1); kestrel_injector 2,251,896 bytes, frida_injector, rootbypass.js and FRIDA-COPYING.txt unchanged. Zip 26,296,525 bytes, SHA-256 6994357dab7b4ec3cdcb95a5ab58742ec7d3efec019d3268477fe894135994c0, 9 entries (2 folders, 7 files), testzip OK. Checked on a PC (2026-12-29): NDK r27 build exit 0, sh -n run.sh passed, llvm-readelf SONAME libkestrel.so, target check script 23 classes 0 failures (added TomahawkGamePlugin.T_CV and ArgosTomahawk.get_Blocked against ARGOS 6.466 dump.cs). Not tested on a headset; verify the payload log line [auth] tomahawk bypass on: T_CV -> Valid, Blocked -> false at launch."
+          ]
+        },
+        {
           "version": "1.0.0",
           "date": "2026-12-28",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/argos-v1.0.0/mods-1.0.0.zip",
@@ -1320,6 +1402,47 @@
       "description": "Play Big Scary, a VR horror game.",
       "cover": "games/big-scary/cover.webp",
       "versions": [
+        {
+          "version": "1.0.2",
+          "date": "2026-12-29",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/big-scary-v1.0.2/mods-1.0.2.zip",
+          "entry": "KestrelBigScaryRootMenu/run.sh",
+          "size": 26303300,
+          "sha256": "6045619d5ce3abc2c0f0ac13b201d0219e05c61396ae406555bf3b832294ee9f",
+          "notes": [
+            "Fix for the second Big Scary report (PC-only diagnosis, still not tested on a headset): mods never started, the menu did not show, and the game crashed when joining a gamemode. Likely cause: the v1.0.1 tick hung on GorillaLocomotion.Player.Update and the main-menu scene has no active Player, so the hook may not fire there and the first tick could run during a gamemode join. The per-frame tick moved from the GorillaLocomotion.Player.Update MethodInfo hook to a UnityEngine.Time.get_deltaTime hook (icall slot pointer read from the get_deltaTime wrapper, MethodInfo methodPointer fallback; page protection restored after the patch), the same tick the GRUM, Baboon and ARGOS packs use. The tick runs only when /proc/self/task/<tid>/comm is UnityMain or Unity Main, at most every 5 ms. The Player.Update hook is kept as a dormant backup: installed whenever GorillaLocomotion.Player exists (retried every 150 ms for 120 s) and runs only while the deltaTime hook has been silent for 1.5 s. The menu now opens on load (g_menu_open starts true; Y or left grip closes and reopens it) and a failed panel build retries every 1.5 s instead of disabling the menu. Scene-change guard for the gamemode join crash: refresh_rig() reads Camera.main every tick, and a new GorillaLocomotion.Player.get_Instance() object also counts as a scene change; on a change while the menu is up it logs camera changed / Player instance changed, drops cached camera/eye/track/Player/platform objects (bs_scene_reset()) and skips bs_mods_tick for 1.5 s. Diagnostics: the [api] waiting line shows valid slots n/230 and the first bad slot and key slot; the tick thread keeps retrying instead of giving up after 90 s and logs the active tick source. The 87 rows are unchanged. Files: src/menu.cpp, src/sb_mods.h, run.sh (start marker v1.0.2), README.md. libkestrel.so 883,424 bytes, SHA-256 f541d4503ae17336eb41ba5cadb21e2515ebbd19cd95973735a1406024674558; kestrel_injector, frida_injector, rootbypass.js and FRIDA-COPYING.txt unchanged. PC-only checks: NDK r27 build exit 0, sh -n run.sh passed, zipfile.testzip() passed. Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelBigScaryRootMenu/README.md",
+              "size": 17852
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/run.sh",
+              "size": 25879
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/kestrel_injector",
+              "size": 2251864
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/libkestrel.so",
+              "size": 883424
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/rootbypass.js",
+              "size": 502694
+            }
+          ]
+        },
         {
           "version": "1.0.1",
           "date": "2026-12-28",
