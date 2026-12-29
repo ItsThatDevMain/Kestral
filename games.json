@@ -1262,6 +1262,49 @@
       "cover": "games/argos/cover.webp",
       "versions": [
         {
+          "version": "1.2.2",
+          "date": "2026-12-29",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/argos-v1.2.2/mods-1.2.2.zip",
+          "entry": "KestrelArgosRootMenu/run.sh",
+          "size": 26319746,
+          "sha256": "183dcca3fe0859cb8cc8052acfdee76b2ca859e3be935f6868c3fb51e3507a40",
+          "files": [
+            {
+              "name": "KestrelArgosRootMenu/README.md",
+              "size": 29302
+            },
+            {
+              "name": "KestrelArgosRootMenu/run.sh",
+              "size": 32975
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/kestrel_injector",
+              "size": 2252088
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/libkestrel.so",
+              "size": 895856
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/rootbypass.js",
+              "size": 502694
+            }
+          ],
+          "notes": [
+            "ARGOS 1.2.2 is for the report that the start script gets stuck on launch. No headset log from the previous run was available, so the cause is not confirmed. run.sh had blocking external calls with no time limit (frida_injector root hide, am, monkey, pm path, logcat, dumpsys, cmd, mkdir, cp, tail, kill + wait); one stuck call could stop the script for good, and a new Start ran run.sh again while the old injector was still alive. Changes in run.sh: new helpers tmo (timeout -k 2 around a command, shell watchdog fallback, returns 124, or 137 when the kill was needed, on timeout), stop_injector (TERM, up to 6 s, then KILL) and kill_stale (stops a leftover kestrel_injector --package com.villanstudios.ARGOS injector and frida_injector ... rootbypass.js at start); every blocking call runs under tmo: root-hide injector 30 s then killed (the fail-closed check is unchanged: no [bypass] all hooks active line = launch stops), frida_injector copy 60 s and cmp 10 s (copy to a .tmp file then rename), rootbypass.js copy 30 s, injector staging 30 s, restorecon 10 s, am 8-15 s, monkey, cmd, pm path, logcat 8-10 s, mkdir, cp, mv, tail 5 s, dumpsys 8 s; payload staging 30 s; START_WAIT 30 s (was 15 s); wait_for_game now logs 'no game process after 30s' when the game does not show, and launch_game checks the game process and the live injector between tries (vrshell broadcast, vrshell main, VR activity, monkey, plain activity, implicit intent); auto launch waits 90 s for the game and 75 s for the menu (was 65/65); a run token in $TMP/.kestrel_rbwatch.id makes the background App Safety watcher exit when the token changes, so only one watcher runs; new phase lines in the run log at each step (root hide, root harden, root bypass start/active, injector start, launch method, injector exit rc, menu wait) with a copy to /sdcard/Download/KestrelLogs/KestrelARGOS-last.log at each phase. src/injector.c: the waitpid after PTRACE_ATTACH now polls with WNOHANG for 5 s and detaches on failure; if the game process was seen and then closes before libil2cpp.so loads (50 x 80 ms) the injector logs 'game process exited before libil2cpp.so loaded' and exits with code 3. The dead root_bypass_recheck() function (now inlined in root_bypass()) is removed.",
+            "ARGOS 1.2.2 files: run.sh (size 32975, start marker v1.2.2), src/injector.c, README.md (29302), libs/kestrel_injector (2252088 bytes, SHA-256 e36ca617aa89a5a937fc9a33f36dab9558e716a1d904683f1cf9d8f52a1d2442). libs/libkestrel.so (895856 bytes, SHA-256 094964e4a97051c25fa9738b7a3c5f149583e3c2a9780137744f9e574f5d3812), frida_injector, rootbypass.js, FRIDA-COPYING.txt, Tomahawk Bypass, mod rows and root hiding are unchanged. Run log: /data/local/tmp/KestrelArgosRootMenu.run.log and /sdcard/Download/KestrelLogs/KestrelARGOS-last.log.",
+            "ARGOS 1.2.2 checks (PC only, 2026-12-29): bash --posix -n run.sh passed; NDK r27 build exit 0; the tmo, stop_injector, kill_stale and phase code from run.sh passed a sh test (timeout rc 124 in 1 s, output and exit code passthrough, fallback watchdog rc 124, stop kills a live process, phase writes the run log and the copy); the new injector string is in the binary; zipfile.testzip() passed. Not tested on a headset: whether the launch now completes, whether the menu shows, and where a run stops. If it still gets stuck, send /sdcard/Download/KestrelLogs/KestrelARGOS-last.log."
+          ]
+        },
+        {
           "version": "1.2.1",
           "date": "2026-12-29",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/argos-v1.2.1/mods-1.2.1.zip",
@@ -1443,6 +1486,49 @@
       "description": "Play Big Scary, a VR horror game.",
       "cover": "games/big-scary/cover.webp",
       "versions": [
+        {
+          "version": "1.0.4",
+          "date": "2026-12-29",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/big-scary-v1.0.4/mods-1.0.4.zip",
+          "entry": "KestrelBigScaryRootMenu/run.sh",
+          "size": 26310676,
+          "sha256": "5e94194d3171779b952d06e32c46fd7708d982dc05c75e0dde1a6db7724d07a0",
+          "files": [
+            {
+              "name": "KestrelBigScaryRootMenu/README.md",
+              "size": 26725
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/run.sh",
+              "size": 32559
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/kestrel_injector",
+              "size": 2252152
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/libkestrel.so",
+              "size": 889000
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/rootbypass.js",
+              "size": 502694
+            }
+          ],
+          "notes": [
+            "Big Scary 1.0.4 is for the report that the start script gets stuck on launch. No headset log from the previous run was available, so the cause is not confirmed. run.sh had blocking external calls with no time limit (frida_injector root hide, am, monkey, pm path, logcat, dumpsys, cmd, mkdir, cp, tail, kill + wait); one stuck call could stop the script for good, and a new Start ran run.sh again while the old injector was still alive. Changes in run.sh: new helpers tmo (timeout -k 2 around a command, shell watchdog fallback, returns 124, or 137 when the kill was needed, on timeout), stop_injector (TERM, up to 6 s, then KILL) and kill_stale (stops a leftover kestrel_injector --package com.Axelmatic.Bigscary injector and frida_injector ... rootbypass.js at start); every blocking call runs under tmo: root-hide injector 30 s then killed (the fail-closed check is unchanged: no [bypass] all hooks active line = launch stops), frida_injector copy 60 s and cmp 10 s (copy to a .tmp file then rename), rootbypass.js copy 30 s, injector staging 30 s, restorecon 10 s, am 8-15 s, monkey, cmd, pm path, logcat 8-10 s, mkdir, cp, mv, tail 5 s, dumpsys 8 s; START_WAIT 30 s (was 15 s); wait_for_game now logs 'no game process after 30s' when the game does not show, and launch_game checks the game process and the live injector between tries (vrshell broadcast, vrshell main, VR activity, monkey, plain activity, implicit intent); auto launch waits 90 s for the game and 75 s for the menu (was 65/65); a run token in $TMP/.kestrel_rbwatch.id makes the background App Safety watcher exit when the token changes, so only one watcher runs; new phase lines in the run log at each step (root hide, root harden, root bypass start/active, injector start, launch method, injector exit rc, menu wait) with a copy to /sdcard/Download/KestrelLogs/KestrelBigScary-last.log at each phase. src/injector.c: the waitpid after PTRACE_ATTACH now polls with WNOHANG for 5 s and detaches on failure; if the game process was seen and then closes before libil2cpp.so loads (50 x 80 ms) the injector logs 'game process exited before libil2cpp.so loaded' and exits with code 3. Big Scary also gets the ARGOS staged root-hide injector retry and PID-change re-inject (RB_PIDFILE).",
+            "Big Scary 1.0.4 files: run.sh (size 32559, start marker v1.0.4), src/injector.c, README.md (26725), libs/kestrel_injector (2252152 bytes, SHA-256 65fdb17e6ee52c52535dbbdf9712debe62e12aaca625ea6dca24d2710e037ab5). libs/libkestrel.so (889000 bytes, SHA-256 2769277c1b7d249857860d04adb8d88a56b6453dbd7b34d2d1a581efe809334d), frida_injector, rootbypass.js, FRIDA-COPYING.txt, the 87 mod rows and root hiding are unchanged. Run log: /data/local/tmp/KestrelBigScaryRootMenu.run.log and /sdcard/Download/KestrelLogs/KestrelBigScary-last.log.",
+            "Big Scary 1.0.4 checks (PC only, 2026-12-29): bash --posix -n run.sh passed; NDK r27 build exit 0; the tmo, stop_injector, kill_stale and phase code from run.sh passed a sh test (timeout rc 124 in 1 s, output and exit code passthrough, fallback watchdog rc 124, stop kills a live process, phase writes the run log and the copy); the new injector string is in the binary; zipfile.testzip() passed. Not tested on a headset: whether the launch now completes, whether the menu shows, and where a run stops. If it still gets stuck, send /sdcard/Download/KestrelLogs/KestrelBigScary-last.log."
+          ]
+        },
         {
           "version": "1.0.3",
           "date": "2026-12-29",
@@ -10929,15 +11015,15 @@
     "versions": [
       {
         "version": "2.1.9",
-        "date": "2026-12-28",
-        "size": 243437,
-        "sha256": "c1017a8d0cb39d84fecbd50a4acb3ef39977af5e8a5e8d8f453288817cc68519",
+        "date": "2026-12-29",
+        "size": 247533,
+        "sha256": "c260e873df0b3ae9ea620f461b25f9b1c7b6f42d557c659fc72f58ed54606854",
         "notes": [
-          "Removed the wait step from the Launch pipeline: Kestrel now downloads, verifies, extracts and runs the pack without waiting for the game or its menu, so the pack installs and starts in one pass and does not depend on the game showing up first. The native PackBridge \"wait\" case and PackTasks.awaitReady() are removed too.",
-          "Dead wait path removed: the app no longer offers \"Keep waiting\" on a stuck start (selecting it used to call task(\"run\") again and restart the pack), and the native bridge no longer has the \"wait\" task or PackTasks.awaitReady(). The preview mock has no wait step; STUCK/FAILED map to run.",
+          "Removed the wait step from the Launch pipeline: Kestrel now downloads, verifies, extracts and runs the pack without waiting for the game or its menu, so the pack installs and starts in one pass and does not depend on the game showing up first. Launch no longer waits for the script to report that the mods loaded, so the Start script looks stuck sheet cannot appear on Launch and cannot restart a pack that is still starting.",
+          "Dead wait path removed from the app: the app no longer offers Keep waiting on a stuck start. Try again used to call task(\"run\") again and restart the pack (run.sh runs am force-stop on the game), and Keep waiting only called the native wait task again. The stuck sheet now shows only for Restore stock files and Uninstall. The preview mock has no wait step; STUCK/FAILED map to run. The Java bridge in this build still has the unused wait case; the page never calls it.",
           "Catalog sorts all games A to Z by name on load (app.js loadManifest, plus index.html for the website). New coming-soon cards: Big Ballers 26, Big Scary and Gym Class, each with cover art; all 13 games are in ABC order: Animal Company, Animal Rivals, Big Ballers 26, Big Scary, Eclipsed Terror, Gilla, Gorilla Tag, GRUM, Gym Class, MonkRot, Orion Drift, Scary Baboon, UG.",
-          "Version 2.1.9 (versionCode 12): same package and signing key as 2.1.8; send only this build.",
-          "Checked on a PC on 2026-12-28 (PC only): build.sh exit 0 (javac -> R8 -> aapt2 -> pack -> zipalign -> apksigner), same signer e63a54d2..., apksigner verify OK (v3 scheme), zipalign -c 4 OK, aapt2 dump badging package com.kestrel.loader versionCode 12 versionName 2.1.9; APK 243,437 bytes, SHA-256 9d1c68980a5103d727a19cbac743a8845c44e0b55981d9c5760796c4d1cb5c92, 24 entries, testzip None; assets/app/app.js, index.html, native.js and styles.css equal ../kestrel/app byte for byte, assets/app/config.js says 2.1.9; node --check on ../kestrel/app/app.js OK. Not tested on a headset: the one-pass launch must be checked on the headset."
+          "Version 2.1.9 (versionCode 12): same package and signing key as 2.1.8, so it installs over older builds and keeps the key file on the headset. Built from repo commit 61b85f4 (the 2.1.9 commit). Repo main also has commit 8eadb02 (encrypted vault packs and server catalog), which needs the backend deploy and the pack vault; that version is not in this APK because the live server has no /api/catalog yet.",
+          "Checked on a PC on 2026-12-29 (PC only): built from repo commit 61b85f4 with kestrelapk/build.sh exit 0 (javac -> R8 -> aapt2 -> pack -> zipalign -> apksigner), same signer e63a54d2..., apksigner verify OK (v3 scheme), zipalign -c 4 OK, aapt2 dump badging package com.kestrel.loader versionCode 12 versionName 2.1.9; APK 247,533 bytes, SHA-256 c260e873df0b3ae9ea620f461b25f9b1c7b6f42d557c659fc72f58ed54606854, 24 entries, testzip None; assets/app/app.js, index.html, native.js and styles.css equal ../kestrel/app at commit 61b85f4 (git cat-file blob, LF) byte for byte, assets/app/config.js says 2.1.9; the catalog is read from games.json on GitHub as before and the dex has no catalog or vault code; node --check on app.js OK. Not tested on a headset: installing 2.1.9 over the old app and the one-pass launch must be checked on the headset."
         ]
       },
       {
