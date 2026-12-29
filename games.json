@@ -10211,15 +10211,15 @@
           "date": "2026-12-29",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.21/mods-1.2.21.zip",
           "entry": "KestrelUGRootMenu/run.sh",
-          "size": 26358598,
-          "sha256": "ff4b4a2d1aee2ad5bf99384d2063d4d007e4f97f4406363fa929daaaaa6bf193",
+          "size": 26359933,
+          "sha256": "fd525258e071b537d678148619789d22344a54b6a435e194b420bfc1a7252b25",
           "notes": [
-            "Works on UG 0.1.946 (new metadata cipher and rotated il2cpp API export names solved). Dinos are picked by name; new Spawn rows: Spawn Chosen Dino (Hatch + Cloud Save), Spawn Chosen Dino at Aim."
+            "Works on UG 0.1.946 (new metadata cipher and rotated il2cpp API export names solved; all 167 mod targets still present). Dinos are picked by name from the game's list; Spawn tab has 5 new rows: Spawn Dino (Pick by Name), Dino Picker: Previous / Next, Spawn Chosen Dino (Hatch + Cloud Save), Spawn Chosen Dino at Aim. Not tested on a headset."
           ],
           "files": [
             {
               "name": "KestrelUGRootMenu/README.md",
-              "size": 97228
+              "size": 98280
             },
             {
               "name": "KestrelUGRootMenu/run.sh",
@@ -10235,11 +10235,11 @@
             },
             {
               "name": "KestrelUGRootMenu/libs/kestrel_injector",
-              "size": 2251896
+              "size": 2251768
             },
             {
               "name": "KestrelUGRootMenu/libs/libkestrel.so",
-              "size": 951472
+              "size": 954696
             },
             {
               "name": "KestrelUGRootMenu/libs/rootbypass.js",
