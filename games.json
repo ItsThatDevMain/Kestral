@@ -10207,6 +10207,47 @@
       "cover": "games/ug/cover.webp",
       "versions": [
         {
+          "version": "1.2.21",
+          "date": "2026-12-29",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.21/mods-1.2.21.zip",
+          "entry": "KestrelUGRootMenu/run.sh",
+          "size": 26358598,
+          "sha256": "ff4b4a2d1aee2ad5bf99384d2063d4d007e4f97f4406363fa929daaaaa6bf193",
+          "notes": [
+            "Works on UG 0.1.946 (new metadata cipher and rotated il2cpp API export names solved). Dinos are picked by name; new Spawn rows: Spawn Chosen Dino (Hatch + Cloud Save), Spawn Chosen Dino at Aim."
+          ],
+          "files": [
+            {
+              "name": "KestrelUGRootMenu/README.md",
+              "size": 97228
+            },
+            {
+              "name": "KestrelUGRootMenu/run.sh",
+              "size": 28836
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/kestrel_injector",
+              "size": 2251896
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/libkestrel.so",
+              "size": 951472
+            },
+            {
+              "name": "KestrelUGRootMenu/libs/rootbypass.js",
+              "size": 502694
+            }
+          ]
+        },
+        {
           "version": "1.2.20",
           "date": "2026-12-28",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.20/mods-1.2.20.zip",
