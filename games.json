@@ -1262,6 +1262,47 @@
       "cover": "games/argos/cover.webp",
       "versions": [
         {
+          "version": "1.2.3",
+          "date": "2026-12-29",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/argos-v1.2.3/mods-1.2.3.zip",
+          "entry": "KestrelArgosRootMenu/run.sh",
+          "size": 27687732,
+          "sha256": "5bde40406801e9d8f0ba2558fee1f20e6b318659878b671a6578c5f1c99499d4",
+          "notes": [
+            "ARGOS 1.2.3 is for the report that Kestrel still does not work (KestrelARGOS-last.log sent 2026-12-29). The log shows the payload worked in the previous run: payload loaded, il2cpp API 41 resolved / 0 missing, tomahawk bypass on, main-thread tick installed on the Time.get_deltaTime slot, UI ready (47 mods + 8 menu settings, 9 tabs), [ag] ready, both poses tracked, menu across two scene loads. The current run stopped at launch: after 'launch: vrshell library launch failed' (this headset rejects the vrshell broadcast), 33 s passed before the next phase line with only one game_pid call between them. pidof does not see the game, so game_pid scanned /proc/[0-9]*/cmdline with tr + head for every process (~30 s per scan on the headset), and wait_for_game called it once per second, so a launch method that did not start the game held the script until the 90 s injector game wait was over and the later methods never ran. Changes in run.sh (same as Big Scary 1.0.5): game_pid reads /proc/<pid>/cmdline with the shell builtin read (no fork per process, exact package match as before); the launch commands are separate (cmd_vrshell_broadcast, cmd_vrshell_main, cmd_vr_activity, cmd_monkey, cmd_plain_activity, cmd_implicit); launch_game tries each one, waits LAUNCH_TRY_WAIT=10 s for the game after each, stops at once when the injector is gone and repeats the list up to 4 rounds while it is alive; auto launch waits 180 s for the game (was 90) and 90 s for the menu (was 75); a launch command killed by tmo (rc 124/137) gets a 'timed out' note; launch_line keeps the last 320 characters (it kept the first 150 and cut the am error). Payload (menu.cpp): build_panel logs [ui] build 1/6..6/6 and build done, LoadRawTextureData (1 arg) is picked with find_overload by parameter type (System.Byte[]), banner now pack v1.2.3 (it said v1.2.1). Start marker v1.2.3. Checks PC only: sh -n, bash --posix -n, dash -n; dash harness with stub am/cmd/monkey/pidof ran the new launch block (rejected broadcast noted with the output tail, next command runs at once, launch returns 0 when the game appears, wait_for_game exits in 0 s when the injector is dead, tmo rc 124 -> 'timed out' note); NDK r27 build exit 0, no warnings; zipfile.testzip() passed. Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelArgosRootMenu/README.md",
+              "size": 33569
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/kestrel_injector",
+              "size": 2252088
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/libkestrel.so",
+              "size": 896656
+            },
+            {
+              "name": "KestrelArgosRootMenu/libs/rootbypass.js",
+              "size": 502694
+            },
+            {
+              "name": "KestrelArgosRootMenu/run.sh",
+              "size": 33357
+            }
+          ]
+        },
+        {
           "version": "1.2.2",
           "date": "2026-12-29",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/argos-v1.2.2/mods-1.2.2.zip",
@@ -1486,6 +1527,47 @@
       "description": "Play Big Scary, a VR horror game.",
       "cover": "games/big-scary/cover.webp",
       "versions": [
+        {
+          "version": "1.0.5",
+          "date": "2026-12-29",
+          "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/big-scary-v1.0.5/mods-1.0.5.zip",
+          "entry": "KestrelBigScaryRootMenu/run.sh",
+          "size": 27677766,
+          "sha256": "0090cbb91b3c9a29eb99fa0ec2dbed0de5d45c8220d8af7ab2a1ffdcc335838e",
+          "notes": [
+            "Big Scary 1.0.5 is for the report that Kestrel still does not work (KestrelBigScary-last.log and KestrelARGOS-last.log sent 2026-12-29). Cause of the stuck launch found in the log: after 'launch: vrshell library launch failed' (this headset rejects the vrshell broadcast), 29 s passed before the next phase line with only one game_pid call between them. pidof does not see the game, so game_pid scanned /proc/[0-9]*/cmdline with tr + head for every process (~30 s per scan on the headset), and wait_for_game called it once per second, so a launch method that did not start the game held the script until the 90 s injector game wait was over and the later methods never ran. Changes in run.sh: game_pid reads /proc/<pid>/cmdline with the shell builtin read (no fork per process, exact package match as before); the launch commands are separate (cmd_vrshell_broadcast, cmd_vrshell_main, cmd_vr_activity, cmd_monkey, cmd_plain_activity, cmd_implicit); launch_game tries each one, waits LAUNCH_TRY_WAIT=10 s for the game after each, stops at once when the injector is gone and repeats the list up to 4 rounds while it is alive; auto launch waits 180 s for the game (was 90) and 90 s for the menu (was 75); a launch command killed by tmo (rc 124/137) gets a 'timed out' note; launch_line keeps the last 320 characters (it kept the first 150 and cut the am error). Payload (menu.cpp): the previous-run diag shows the payload loaded, IL2CPP table 230/230, tick + Player.Update backup, XR input, ImGui 1.91.5 ready (87 mods, 10 tabs) and stops after '[ui] step 5/5: building panel' with no UI ready and no error, so the game closed inside build_panel; build_panel now logs [ui] build 1/6..6/6 and build done, and LoadRawTextureData (1 arg) is picked with find_overload by parameter type (System.Byte[]) instead of the first method with that name and count (Unity 2021.3 also has a generic NativeArray<T> overload). The crash cause is not confirmed; the payload changes are a diagnostic step and a candidate fix. Start marker v1.0.5. Checks PC only: sh -n, bash --posix -n, dash -n; dash harness with stub am/cmd/monkey/pidof ran the new launch block (rejected broadcast noted with the output tail, next command runs at once, launch returns 0 when the game appears, wait_for_game exits in 0 s when the injector is dead, tmo rc 124 -> 'timed out' note); NDK r27 build exit 0, no warnings; zipfile.testzip() passed. Not tested on a headset."
+          ],
+          "files": [
+            {
+              "name": "KestrelBigScaryRootMenu/README.md",
+              "size": 31112
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/FRIDA-COPYING.txt",
+              "size": 2416
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/frida_injector",
+              "size": 58604792
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/kestrel_injector",
+              "size": 2252152
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/libkestrel.so",
+              "size": 889448
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/libs/rootbypass.js",
+              "size": 502694
+            },
+            {
+              "name": "KestrelBigScaryRootMenu/run.sh",
+              "size": 32941
+            }
+          ]
+        },
         {
           "version": "1.0.4",
           "date": "2026-12-29",
