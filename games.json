@@ -10211,15 +10211,15 @@
           "date": "2026-12-29",
           "zip": "https://github.com/ItsThatDevMain/Kestral/releases/download/ug-v1.2.21/mods-1.2.21.zip",
           "entry": "KestrelUGRootMenu/run.sh",
-          "size": 26359933,
-          "sha256": "fd525258e071b537d678148619789d22344a54b6a435e194b420bfc1a7252b25",
+          "size": 26360548,
+          "sha256": "78704f06b389915c0e4a5f24601e1063909be0b515668d521a7a65d7801c3bfb",
           "notes": [
             "Works on UG 0.1.946 (new metadata cipher and rotated il2cpp API export names solved; all 167 mod targets still present). Dinos are picked by name from the game's list; Spawn tab has 5 new rows: Spawn Dino (Pick by Name), Dino Picker: Previous / Next, Spawn Chosen Dino (Hatch + Cloud Save), Spawn Chosen Dino at Aim. Not tested on a headset."
           ],
           "files": [
             {
               "name": "KestrelUGRootMenu/README.md",
-              "size": 98280
+              "size": 99703
             },
             {
               "name": "KestrelUGRootMenu/run.sh",

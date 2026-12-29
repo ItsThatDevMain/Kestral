@@ -4,6 +4,14 @@ Kestrel is a mod shelf for rooted Android and Quest headsets, plus the catalog i
 
 Kestrel 2.0 is a full look-and-flow remake. It does not use the old launcher layout or screens.
 
+## What changed on 2026-12-29, part 22 (UG v1.2.21 zip rebuilt: UG pack README now lists all 82 pet names)
+
+- **Request:** add the full list of 82 pet names to the UG pack README, then rebuild the v1.2.21 zip, re-upload the release asset, and update `games.json` and this catalog README so the release matches the local pack.
+- **UG pack README:** new top section `Pet names in UG 0.1.946 (82)` in `ug_pack/KestrelUGRootMenu/README.md` lists the display names (`_displayName`) from the 82 `DinosaurSO` assets at `Assets/ContinuumXR/Ug/_ScriptableObjects/Items/Dinosaurs/Dino_*.asset` in the 0.1.946 APK, read from the APK on 2026-12-29 and sorted A-Z. The picker rows read the same names at runtime from `PlayerDataManager.GetAvailableDinos()`, so the slider lists only pets the game returns as available. **Not checked on a headset:** the slider list (the names come from the game files).
+- **Zip rebuilt and release asset re-uploaded:** `ug_pack/dist/mods-1.2.21.zip` (release `ug-v1.2.21`, asset `mods-1.2.21.zip`) is **26360548 bytes, SHA-256 `78704f06b389915c0e4a5f24601e1063909be0b515668d521a7a65d7801c3bfb`**. Same 9 entries (2 folders, 7 files), same order, dates, modes (folders `40755` stored, files `100644` deflated at zlib level 9). Only `KestrelUGRootMenu/README.md` changed (98280 -> 99703 bytes); `run.sh` and all 5 `libs/` files are byte-identical and keep their compressed sizes. This size and SHA-256 supersede the ones in part 21.
+- **Catalog:** `games.json` ug 1.2.21 `size`, `sha256` and the `files` entry for `KestrelUGRootMenu/README.md` (99703) updated to match the rebuilt zip.
+- **Checks (PC only, 2026-12-29):** zip `zipfile.testzip()` passes; 9 entries with the expected names, modes and compression; every entry equals the local pack file; unchanged entries keep their old compressed sizes; `games.json` size and SHA-256 equal the zip file and the GitHub asset digest. **Not tested on a headset.**
+
 ## What changed on 2026-12-29, part 21 (UG v1.2.21: works on UG 0.1.946, dino picker by name, new Spawn rows)
 
 - **Request:** UG updated to 0.1.946 (`Ug(2).apk`): find what got patched, find a new way around it, add new spawnable content to the Spawn tab, and pick what to spawn by name instead of ID.
