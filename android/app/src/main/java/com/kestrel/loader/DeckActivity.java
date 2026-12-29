@@ -17,12 +17,6 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
-/**
- * Single activity: a full-screen WebView with the Kestrel web UI.
- * Pages come from the APK assets at
- * https://appassets.androidplatform.net/assets/app/index.html.
- * The page talks to Android through the "KestrelNative" bridge (PackBridge).
- */
 public class DeckActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String PAGE = "https://" + HOST + "/assets/app/index.html";
@@ -52,13 +46,12 @@ public class DeckActivity extends Activity {
 
         this.web.setBackgroundColor(0xFF040A12);
         this.web.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        WebView.setWebContentsDebuggingEnabled(true);
+        WebView.setWebContentsDebuggingEnabled(false);
         this.web.addJavascriptInterface(new PackBridge(this, this.web), "KestrelNative");
         this.web.setWebViewClient(new AssetClient(this));
         this.web.loadUrl(PAGE);
     }
 
-    /** Serves /assets/... from the APK and lets every other request go to the network. */
     private static final class AssetClient extends WebViewClient {
         private final DeckActivity host;
 
@@ -116,7 +109,6 @@ public class DeckActivity extends Activity {
         }
     }
 
-    /** Hide the status bar and the navigation bar (immersive sticky). */
     private void immersive() {
         getWindow().getDecorView().setSystemUiVisibility(
                 View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY

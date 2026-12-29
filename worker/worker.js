@@ -1,15 +1,5 @@
-// Kestrel upload gate (Cloudflare Worker).
-//
-// GitHub Pages cannot check who is visiting, so the upload page lives here instead.
-// Every request is checked against ALLOWED_IPS on the server. Anyone else gets a plain
-// 404, the same as for an address that does not exist. The allowed address and the
-// GitHub token are Worker secrets: they are never in this file, the repo or any page.
-//
-// Secrets (set with `npx wrangler secret put NAME`):  ALLOWED_IPS, GITHUB_TOKEN
-// Variables (wrangler.toml):                           REPO, BRANCH
-
 const API = "https://api.github.com";
-const MAX_ZIP = 100 * 1024 * 1024;   // Cloudflare's request limit on the free plan
+const MAX_ZIP = 100 * 1024 * 1024;
 const MAX_ICON = 3 * 1024 * 1024;
 const ID = /^[a-z0-9][a-z0-9-]{0,62}$/, VERSION = /^\d+(\.\d+){0,3}$/, PACKAGE = /^[A-Za-z][\w]*(\.[A-Za-z][\w]*)+$/;
 
@@ -26,8 +16,6 @@ const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g
 const versionKey = v => v.split(".").map(Number);
 const byVersionDesc = (a, b) => { const x = versionKey(a.version), y = versionKey(b.version); for (let i = 0; i < 4; i++){ const d = (y[i] || 0) - (x[i] || 0); if (d) return d; } return 0; };
 
-// Version numbers that were published and then deleted. A headset only compares numbers, so if one
-// came back with a different zip, everyone who had the old one would silently keep it.
 const retired = (data, id, version) => !!data.removed && Object.hasOwn(data.removed, id) && data.removed[id].includes(version);
 const RETIRED = v => "v" + v + " was published before and deleted. Use a new number, or headsets that still have the old one will not get this one";
 
@@ -50,7 +38,7 @@ async function readCatalog(env){
   const r = await gh(env, path);
   if (r.status === 404) return {data: {schema: 1, games: []}, sha: null};
   const meta = await (await ok(r, "read games.json")).json();
-  const text = meta.content ? unb64(meta.content)   // files over 1 MB come back without content
+  const text = meta.content ? unb64(meta.content)
     : await (await ok(await gh(env, path, {headers: {accept: "application/vnd.github.raw+json"}}), "read games.json")).text();
   const data = JSON.parse(text);
   data.games = data.games || [];
@@ -62,13 +50,9 @@ function putFile(env, path, content64, message, sha){
     .then(r => ok(r, "write " + path));
 }
 
-// Release tag of one game version: "<id>-v<version>", except TAG_PREFIX games (Orion Drift
-// releases are tagged "orion-v<version>"). tools/add_game.py uses the same mapping.
 const TAG_PREFIX = {"orion-drift": "orion"};
 const releaseTag = (id, version) => (TAG_PREFIX[id] || id) + "-v" + version;
 
-// The zip is stored as a GitHub Release asset: it is streamed straight through, so it
-// never sits in the Worker's memory and never bloats the repository's history.
 async function uploadZip(request, env, url){
   const id = url.searchParams.get("id") || "", version = url.searchParams.get("version") || "";
   const length = +request.headers.get("content-length");
@@ -130,17 +114,14 @@ async function publish(request, env){
     entry: /^[^\0]{1,200}$/.test(b.entry || "") && /(^|\/)run\.sh$/.test(b.entry) ? b.entry : "",
     notes: (b.notes || []).map(n => String(n).slice(0, 200)).filter(Boolean).slice(0, 20),
     files: (b.files || []).slice(0, 500).map(f => ({name: String(f.name).slice(0, 200), size: +f.size || 0}))};
-  if (b.restore === true) vrec.restore = true;   // run.sh accepts --restore: the app shows Restore stock files
+  if (b.restore === true) vrec.restore = true;
   game.versions.push(vrec);
   game.versions.sort(byVersionDesc);
   await putFile(env, "games.json", b64(JSON.stringify(data, null, 2) + "\n"), game.name + " v" + version, sha);
   return json({ok: true, game: game.name, version});
 }
 
-// The app's own APK. Same idea as a mod version: stored as a release asset, its
-// version recorded in games.json under "app", never overwritten.
 async function uploadApk(request, env, url){
-  // Kestrel is a paid app: an uploaded APK becomes a public release asset, so this path is off.
   throw fail("App updates by upload are off: Kestrel is a paid app. Add the version to games.json without an apk link.", 403);
   const version = url.searchParams.get("version") || "";
   const length = +request.headers.get("content-length");
@@ -166,7 +147,6 @@ async function uploadApk(request, env, url){
 }
 
 async function publishApp(request, env){
-  // Off for the same reason as uploadApk: it would add a public apk link to games.json.
   throw fail("App updates by upload are off: Kestrel is a paid app. Add the version to games.json without an apk link.", 403);
   const b = await request.json();
   const version = String(b.version || "");
@@ -183,20 +163,15 @@ async function publishApp(request, env){
   return json({ok: true, version});
 }
 
-// Deleting a mod. The catalog is rewritten first, because it is what Kestrel and
-// the website read. Then the files behind it go: each version's release, and the game's
-// icon. Only things made for that exact game and version (by this page or by
-// tools/add_game.py) are ever touched, and never anything the catalog still points at.
 const COVER = /^cover\.(png|jpe?g|webp|svg)$/, NUMS = /^\d+(\.\d+){0,9}$/;
-const INLINE = 8;   // versions cleaned up per request, to stay inside the Worker's limit on GitHub calls
+const INLINE = 8;
 const used = (data, s) => JSON.stringify(data).includes(s);
-function missing(r, also){   // GitHub says it is already gone
+function missing(r, also){
   if (r.status !== 404 && r.status !== also) return false;
-  if (r.body) r.body.cancel().catch(() => {});   // the reply is not read, so free its connection
+  if (r.body) r.body.cancel().catch(() => {});
   return true;
 }
 
-// One version's zip: the asset "mods-<version>.zip" on the release tagged with releaseTag().
 async function dropRelease(env, id, version, data){
   const repo = "/repos/" + env.REPO, tag = releaseTag(id, version), asset = "mods-" + version + ".zip";
   if (used(data, "/releases/download/" + tag + "/" + asset + '"')) return;
@@ -204,7 +179,7 @@ async function dropRelease(env, id, version, data){
   if (!missing(r)){
     const rel = await (await ok(r, "read the release " + tag)).json(), all = rel.assets || [];
     const mine = all.filter(a => a.name === asset);
-    if (mine.length < all.length){   // the release holds something else as well: take out only the zip
+    if (mine.length < all.length){
       for (const a of mine){
         r = await gh(env, repo + "/releases/assets/" + a.id, {method: "DELETE"});
         if (!missing(r)) await ok(r, "delete " + asset);
@@ -218,8 +193,6 @@ async function dropRelease(env, id, version, data){
   if (!missing(r, 422)) await ok(r, "delete the tag " + tag);
 }
 
-// Files kept in the repository for a game: its cover picture. (Older copies of pack zips in games/<id>/
-// are removed here too; pack zips now live only as release assets.)
 async function dropFiles(env, id, data, versions, covers, why){
   const dir = "/repos/" + env.REPO + "/contents/games/" + id, zips = versions.map(v => "mods-" + v + ".zip");
   const r = await gh(env, dir + "?ref=" + env.BRANCH);
@@ -233,8 +206,6 @@ async function dropFiles(env, id, data, versions, covers, why){
   }
 }
 
-// {id, version} removes one version, {id, all: true} the whole game. A game left with no versions goes too.
-// The whole game has to be asked for by name, so a missing or broken version can never mean "everything".
 async function removeMod(request, env){
   const b = await request.json();
   const id = String(b.id || ""), all = b.all === true, version = !all && typeof b.version === "string" ? b.version : "";
@@ -257,7 +228,6 @@ async function removeMod(request, env){
   }
   await putFile(env, "games.json", b64(JSON.stringify(data, null, 2) + "\n"), "Remove " + name + (whole ? "" : " v" + version), sha);
 
-  // From here on the mod is gone for everyone. What cannot be cleaned up is reported, and the page asks again.
   const tidy = ID.test(id), mine = tidy ? gone.map(v => String(v.version)).filter(v => NUMS.test(v)) : [];
   const now = mine.slice(0, INLINE), left = new Set(mine.slice(INLINE));
   let cover = false, warning = "";
@@ -271,15 +241,13 @@ async function removeMod(request, env){
   return json({ok: true, name, whole, removed: gone.map(v => String(v.version)), left: {versions: [...left], cover}, warning});
 }
 
-// Second pass, asked for by the page when the first could not finish (a GitHub hiccup, or
-// a game with many versions). Refuses anything the catalog still lists.
 async function cleanup(request, env){
   const b = await request.json();
   const id = String(b.id || ""), version = String(b.version || "");
   if (!ID.test(id) || version.length > 60 || (version && !NUMS.test(version))) throw fail("Bad game id or version");
   const {data} = await readCatalog(env);
   const game = data.games.find(g => g.id === id);
-  if (!version && game) return json({ok: true});   // published again since: the icon belongs to it now
+  if (!version && game) return json({ok: true});
   if (version && game && (game.versions || []).some(v => v.version === version)) throw fail("That is still published. Delete it from the list first.", 409);
   if (version){
     await dropRelease(env, id, version, data);
@@ -291,12 +259,12 @@ async function cleanup(request, env){
 export default {
   async fetch(request, env){
     const url = new URL(request.url), ip = request.headers.get("cf-connecting-ip") || "";
-    if (!env.ALLOWED_IPS){   // first run: tell the visitor their own address so it can be saved as the secret
+    if (!env.ALLOWED_IPS){
       return url.pathname !== "/" ? notFound() : new Response("Upload gate is not set up yet.\n\nYou are visiting from: " + ip +
         "\n\nIf this is you, run:  npx wrangler secret put ALLOWED_IPS\nand paste that address. Nothing can be uploaded until then.\n", {headers: {"content-type": "text/plain"}});
     }
     if (!allowed(ip, env)) return notFound();
-    if (request.method !== "GET"){   // only this page may post here, not some other site open in the same browser
+    if (request.method !== "GET"){
       const origin = request.headers.get("origin");
       if ((origin && origin !== url.origin) || request.headers.get("x-ks") !== "1") return notFound();
     }
@@ -322,7 +290,6 @@ export default {
   }
 };
 
-// The upload page. Only ever sent to an allowed address. (No backticks or dollar-braces inside.)
 const ADMIN = String.raw`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Kestrel - upload</title>
@@ -433,7 +400,7 @@ dialog .del.sure{background:#df5a2b;border-color:#b8431f;color:#fff7ee;box-shado
 <script>
 "use strict";
 var $ = function(i){ return document.getElementById(i); }, games = [], removed = {}, app = {versions: []};
-var deleting = false, publishing = false;   // one at a time: both rewrite the same catalog
+var deleting = false, publishing = false;
 function slug(s){ return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60); }
 function say(t, cls){ $("msg").textContent = t; $("msg").className = cls || ""; }
 function bar(p){ $("bar").style.width = p + "%"; }
@@ -442,7 +409,7 @@ function bump(v){ var p = v.split("."); p[p.length - 1] = +p[p.length - 1] + 1; 
 
 function cmp(a, b){ a = a.split("."); b = b.split("."); for (var i = 0; i < 4; i++){ var d = (+b[i] || 0) - (+a[i] || 0); if (d) return d; } return 0; }
 function gone(id){ return Object.prototype.hasOwnProperty.call(removed, id) ? removed[id] : []; }
-function next(id){   // one above every number this game has ever used, deleted ones included
+function next(id){
   var g = games.filter(function(x){ return x.id === id; })[0], all = (g ? g.versions.map(function(v){ return v.version; }) : []).concat(gone(id)).sort(cmp);
   return all.length ? bump(all[0]) : "1.0.0";
 }
@@ -452,7 +419,7 @@ function showGames(){
   sel.length = 1;
   games.forEach(function(g){ var o = document.createElement("option"); o.value = g.id; o.textContent = g.name + (newest(g) ? "  (v" + newest(g) + ")" : ""); sel.append(o); });
   sel.value = games.some(function(g){ return g.id === was; }) ? was : "";
-  if (sel.value !== was) sel.onchange();   // the picked game was deleted: empty the form
+  if (sel.value !== was) sel.onchange();
   showDelete();
 }
 function loadGames(){
@@ -495,7 +462,6 @@ $("zip").onchange = function(){ var f = $("zip").files[0]; if (f) $("zipName").t
   d.ondragover = function(){ d.classList.add("over"); }; d.ondragleave = d.ondrop = function(){ d.classList.remove("over"); };
 });
 
-// Reads the file names inside the zip (its central directory) so Kestrel can list the mods.
 function listZip(buf){
   var v = new DataView(buf), n = buf.byteLength, i, out = [], td = new TextDecoder();
   for (i = n - 22; i >= Math.max(0, n - 65557); i--) if (v.getUint32(i, true) === 0x06054b50) break;
@@ -520,8 +486,7 @@ function send(method, url, body, type, progress){
 }
 function dataOf(file){ return new Promise(function(res, rej){ var r = new FileReader(); r.onload = function(){ res(String(r.result).split(",")[1]); }; r.onerror = rej; r.readAsDataURL(file); }); }
 
-// ---- Delete mods ----
-var leftovers = [];   // deleted mods whose files GitHub would not remove yet
+var leftovers = [];
 function sayD(t, cls){ $("dmsg").textContent = t; $("dmsg").className = cls || ""; }
 function node(tag, cls, text){ var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 function mb(n){ return n ? (n / 1048576).toFixed(1) + " MB" : ""; }
@@ -565,7 +530,6 @@ function askDelete(g, version){
 $("askNo").onclick = function(){ $("ask").close(); };
 function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
 function post(url, o){ return send("POST", url, JSON.stringify(o), "application/json"); }
-// Asks for whatever the first request could not clean up. A few tries each: GitHub can be briefly behind.
 async function finish(id, left){
   var jobs = left.versions.map(function(v){ return {id: id, version: v}; }), stuck = {versions: [], cover: false}, why = "";
   if (left.cover) jobs.push({id: id});
@@ -594,7 +558,6 @@ async function doDelete(g, version){
   try {
     var d = await post("/api/delete", version ? {id: g.id, version: version} : {id: g.id, all: true});
     if (d.whole) what = g.name;
-    // Use the answer, not a fresh read: GitHub can serve the old list for a moment.
     if (d.whole) games = games.filter(function(x){ return x.id !== g.id; });
     else games.forEach(function(x){ if (x.id === g.id) x.versions = x.versions.filter(function(v){ return d.removed.indexOf(v.version) < 0; }); });
     removed[g.id] = gone(g.id).concat(d.removed);
@@ -656,7 +619,6 @@ $("f").onsubmit = async function(e){
       restore: $("restore").checked, icon: icon ? {ext: icon.name.split(".").pop(), data: await dataOf(icon)} : null}), "application/json");
     bar(100); say($("name").value + " v" + ver + " is published. The website updates in about a minute.", "ok");
     $("zip").value = ""; $("zipName").textContent = "Mods .zip";
-    // The icon must not carry over: the next upload would re-send it and overwrite another game's cover.
     $("icon").value = ""; $("iconName").textContent = "Game icon"; $("pic").textContent = "PNG";
     $("game").value = ""; $("name").value = ""; $("pkg").value = ""; $("desc").value = ""; $("notes").value = ""; $("ver").value = "1.0.0"; $("restore").checked = false;
     loadGames().catch(function(){});

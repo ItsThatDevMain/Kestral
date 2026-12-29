@@ -1,11 +1,12 @@
-"""Kestrel license server: a small Flask API for license keys and headset activations.
+"""Kestrel license server: Flask API for license keys, plans, payments, the bot and gated packs.
 
 Runs on PythonAnywhere (see README.md) or locally for tests:
 
     python app.py                      # http://127.0.0.1:5000, dev only
     flask --app app run                # same, Flask CLI
 
-The server holds only the PUBLIC key of the key pair in kestrelapk/keys.
+The server checks KST1 keys with the PUBLIC key of the key pair in kestrelapk/keys.
+The private key is used only by the signing code (keymint.py) when KESTREL_PRIVATE_KEY_FILE is set.
 It checks KST1 keys offline-style (ECDSA P-256 / SHA-256, DER signature,
 base64url, no padding), records the first headset that activates a key and
 answers status / revocation questions. The data is kept in a SQLite file
@@ -22,18 +23,20 @@ import base64
 import json
 import os
 import sqlite3
+import sys
 import time
 
 from flask import Flask, g, jsonify, request
+
+import cloud
 
 try:
     from cryptography.exceptions import InvalidSignature
     from cryptography.hazmat.primitives import hashes, serialization
     from cryptography.hazmat.primitives.asymmetric import ec
-except Exception:  # pragma: no cover - cryptography is in requirements.txt
+except Exception:
     raise SystemExit("the 'cryptography' package is needed: pip install -r requirements.txt")
 
-# Public half of the Kestrel signing key. Same constant as KeyCheck.java (PUBLIC_KEY_B64).
 PUBLIC_KEY_B64 = (
     "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEhDm8aNxvh5euyFRGPqzZg1KIxFDB"
     "9EOEWLyjoxpSELmaTPz2w3ikc1iNWgwoH3H5iA/HmoCMvIC7WV59uB0T4g=="
@@ -75,8 +78,6 @@ CREATE INDEX IF NOT EXISTS events_key ON events (key_id, ts);
 _READY = set()
 _PUBKEY = None
 
-
-# --------------------------------------------------------------------------- helpers
 def public_key():
     global _PUBKEY
     if _PUBKEY is None:
@@ -84,17 +85,14 @@ def public_key():
         _PUBKEY = serialization.load_der_public_key(der)
     return _PUBKEY
 
-
 def b64u_dec(text):
     """Decode base64url without padding; ValueError on bad text."""
     if not text or any(c not in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_" for c in text):
         raise ValueError("not base64url")
     return base64.urlsafe_b64decode(text + "=" * (-len(text) % 4))
 
-
 def is_hex16(s):
     return isinstance(s, str) and len(s) == 16 and all(c in HEX for c in s)
-
 
 def norm_hwid(value):
     """'A1B2-C3D4-E5F6-0718' -> 'a1b2c3d4e5f60718'. Returns None when not valid."""
@@ -103,7 +101,6 @@ def norm_hwid(value):
         return ""
     return h if is_hex16(h) else None
 
-
 def pretty(s):
     """16-hex -> A1B2-C3D4-E5F6-0718 (the Device code shown in the app)."""
     if not is_hex16(s):
@@ -111,11 +108,9 @@ def pretty(s):
     u = s.upper()
     return "-".join(u[i:i + 4] for i in range(0, 16, 4))
 
-
 def norm_key_id(value):
     k = "".join(c for c in str(value or "").strip().lower() if c not in "- \t")
     return k if is_hex16(k) else None
-
 
 def verify_key(text):
     """Check one KST1 key. Returns (info dict, None) or (None, error text)."""
@@ -147,7 +142,6 @@ def verify_key(text):
         return None, "the key is not in the right format"
     return {"id": fields[1], "iat": issued, "hwid": fields[3], "note": fields[4]}, None
 
-
 def public_row(row):
     return {
         "keyId": pretty(row["key_id"]),
@@ -160,7 +154,6 @@ def public_row(row):
         "revokedAt": row["revoked_at"],
         "revokeNote": row["revoke_note"],
     }
-
 
 def answer(state, info=None, hwid="", detail="", row=None, code=200):
     """One answer shape for every license endpoint."""
@@ -189,11 +182,8 @@ def answer(state, info=None, hwid="", detail="", row=None, code=200):
         body["note"] = row["note"]
     return jsonify(body), code
 
-
-# --------------------------------------------------------------------------- database
 def db_path():
     return os.environ.get("KESTREL_DB") or DEFAULT_DB
-
 
 def connect(path=None):
     path = path or db_path()
@@ -205,17 +195,14 @@ def connect(path=None):
         _READY.add(path)
     return con
 
-
 def get_db():
     if "db" not in g:
         g.db = connect()
     return g.db
 
-
 def log_event(con, key_id, hwid, action, detail=""):
     con.execute("INSERT INTO events (ts, key_id, hwid, action, detail) VALUES (?, ?, ?, ?, ?)",
                 (int(time.time()), key_id or "", hwid or "", action, detail or ""))
-
 
 def body_json():
     """Read the JSON body (size limited). Returns a dict, or None when it is not JSON."""
@@ -230,8 +217,6 @@ def body_json():
         return None
     return data if isinstance(data, dict) else None
 
-
-# --------------------------------------------------------------------------- app
 def create_app():
     app = Flask(__name__)
     app.config["MAX_CONTENT_LENGTH"] = MAX_BODY
@@ -245,12 +230,11 @@ def create_app():
 
     @app.after_request
     def _cors(resp):
-        # The Kestrel web app (GitHub Pages) and the Android WebView call this API.
         resp.headers["Access-Control-Allow-Origin"] = "*"
         resp.headers["Access-Control-Allow-Headers"] = "Content-Type"
         resp.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
         resp.headers["Cache-Control"] = "no-store"
-        if request.method == "OPTIONS":   # CORS preflight: no body, no work
+        if request.method == "OPTIONS":
             resp.status_code = 204
             resp.set_data(b"")
         return resp
@@ -269,9 +253,12 @@ def create_app():
             return answer("bad", hwid=data.get("hwid", ""), detail=err, code=400)
         con = get_db()
         row = con.execute("SELECT * FROM activations WHERE key_id = ?", (info["id"],)).fetchone()
+        block = cloud.license_block(con, info["id"])
         log_event(con, info["id"], norm_hwid(data.get("hwid")) or "", "verify",
-                  "revoked" if row and row["revoked"] else "valid")
+                  block or ("revoked" if row and row["revoked"] else "valid"))
         con.commit()
+        if block:
+            return answer("revoked", info, data.get("hwid", ""), block, row, code=403)
         if row and row["revoked"]:
             return answer("revoked", info, data.get("hwid", ""), "this key was revoked", row)
         return answer("ok", info, data.get("hwid", ""), "", row)
@@ -294,14 +281,17 @@ def create_app():
             return answer("locked", info, hwid, "this key is bound to another headset", code=409)
         con = get_db()
         now = int(time.time())
-        # INSERT OR IGNORE keeps two first activations racing on different headsets from
-        # failing: the winner inserts the row, the other one re-reads it and gets 409 locked.
         cur = con.execute(
             "INSERT OR IGNORE INTO activations (key_id, key, hwid, note, issued, activated_at, last_seen_at) "
             "VALUES (?, ?, ?, ?, ?, ?, ?)",
             (info["id"], str(data.get("key")).strip(), hwid, info["note"], info["iat"], now, now))
         inserted = cur.rowcount == 1
         row = con.execute("SELECT * FROM activations WHERE key_id = ?", (info["id"],)).fetchone()
+        block = cloud.license_block(con, info["id"], now)
+        if block:
+            log_event(con, info["id"], hwid, "activate", block)
+            con.commit()
+            return answer("revoked", info, hwid, block, row, code=403)
         if row["revoked"]:
             log_event(con, info["id"], hwid, "activate", "revoked")
             con.commit()
@@ -342,6 +332,9 @@ def create_app():
             return answer("bad", detail="hwid must be 16 hex digits", code=400)
         con = get_db()
         row = con.execute("SELECT * FROM activations WHERE key_id = ?", (key_id,)).fetchone()
+        block = cloud.license_block(con, key_id)
+        if block:
+            return answer("revoked", info, hwid, block, row)
         if row is None:
             return answer("none", info, hwid, "this key is not active on any headset yet")
         if row["revoked"]:
@@ -366,12 +359,10 @@ def create_app():
     def _500(_e):
         return jsonify({"ok": False, "state": "bad", "detail": "server error"}), 500
 
+    cloud.register(app, sys.modules[__name__])
     return app
-
 
 app = create_app()
 
-
 if __name__ == "__main__":
-    # Local test only. On PythonAnywhere the WSGI file serves the app.
     app.run(host="127.0.0.1", port=int(os.environ.get("PORT", "5000")), debug=False)

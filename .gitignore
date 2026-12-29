@@ -3,10 +3,13 @@ node_modules/
 .wrangler/
 .dev.vars
 
-# Android build
 android/local.properties
 android/.gradle/
 android/build/
 android/app/build/
 android/.idea/
 *.apk
+backend/kestrel_vault/
+backend/kestrel-key.pem
+backend/vault.key
+backend/.env

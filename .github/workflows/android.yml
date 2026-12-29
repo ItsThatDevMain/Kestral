@@ -1,9 +1,5 @@
 name: Build APK
 
-# Builds the app on GitHub's servers to check that it compiles. Nothing is
-# uploaded (no artifact and no release asset): the app is a paid download and
-# the APK is sent to buyers by email. For a build to deliver, run
-# bash ../kestrelapk/build.sh on your PC.
 on:
   push:
     branches: [main]
@@ -20,8 +16,6 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      # The ubuntu-latest runner already has the Android SDK (ANDROID_HOME set,
-      # licenses accepted), so no setup-android step is needed.
       - name: Build debug APK
         working-directory: android
         run: |

@@ -10,9 +10,8 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.concurrent.TimeUnit;
 
-/** All root access goes through this class: manager lookup, su, process cleanup. */
 final class RootShell {
-    /** Known root managers: package name, display name. */
+
     private static final String[][] MANAGERS = {
         {"com.jamman.lucky", "Lucky"},
         {"com.buffter.quest3sroot", "BUFFTER temp root"},
@@ -26,7 +25,6 @@ final class RootShell {
         {"io.github.vvb2060.magisk", "Magisk"},
     };
 
-    /** su locations, tried in this order. */
     private static final String[] SU_PATHS = {
         "su", "/system/bin/su", "/system/xbin/su", "/sbin/su",
         "/debug_ramdisk/su", "/data/adb/magisk/su", "/data/adb/su/bin/su",
@@ -47,7 +45,7 @@ final class RootShell {
                 pm.getPackageInfo(m[0], 0);
                 return m[0];
             } catch (PackageManager.NameNotFoundException e) {
-                // not installed
+
             }
         }
         return null;
@@ -80,7 +78,6 @@ final class RootShell {
         return true;
     }
 
-    /** Try each su path with "su -c id". Keep the first one that gives uid=0. */
     boolean escalate(StringBuilder why) {
         for (String candidate : SU_PATHS) {
             try {
@@ -98,13 +95,12 @@ final class RootShell {
                 why.append(candidate).append(": ")
                         .append(out.isEmpty() ? "exit " + p.exitValue() : firstLine(out)).append("; ");
             } catch (Exception e) {
-                // try the next path
+
             }
         }
         return false;
     }
 
-    /** Quick root check with the saved su path (20 s timeout). */
     boolean hasRoot() {
         Process p = null;
         try {
@@ -122,12 +118,10 @@ final class RootShell {
         }
     }
 
-    /** Start a shell command as root. Stdout and stderr are merged. */
     Process start(String command) throws IOException {
         return new ProcessBuilder(su, "-c", command).redirectErrorStream(true).start();
     }
 
-    /** Kill a running script and all of its children, then the process itself. */
     void killTree(Process p, File dir, String entry) {
         if (p == null || !p.isAlive()) {
             return;
@@ -141,7 +135,7 @@ final class RootShell {
                 k.waitFor(5L, TimeUnit.SECONDS);
                 k.destroy();
             } catch (Exception e) {
-                // best effort
+
             }
         }
         p.destroy();

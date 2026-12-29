@@ -16,9 +16,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
-# SQLite file next to this file unless KESTREL_DB is set.
 os.environ.setdefault("KESTREL_DB", os.path.join(HERE, "kestrel_license.sqlite3"))
 
-from app import app as application  # noqa: E402
+from app import app as application
 
 __all__ = ["application"]

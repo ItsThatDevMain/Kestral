@@ -6,8 +6,7 @@
 <title>Kestrel</title>
 <meta name="description" content="Kestrel - a mod shelf for rooted Android and Quest headsets.">
 <link rel="icon" href="app/icon.png">
-<style>
-:root{--bg:#17100d;--bg2:#110b09;--card:#231914;--line:rgba(244,232,215,.13);--line2:rgba(244,232,215,.25);--text:#d9c6b4;--hi:#fbf1e4;--dim:#a88e7a;
+<style>:root{--bg:#17100d;--bg2:#110b09;--card:#231914;--line:rgba(244,232,215,.13);--line2:rgba(244,232,215,.25);--text:#d9c6b4;--hi:#fbf1e4;--dim:#a88e7a;
   --paper:#f4e8d7;--ink:#22150f;--ink-dim:#6d5647;--ember:#ff7b47;--ember2:#ffa66b;--honey:#ffd27a;--sage:#93d9b2;
   --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif","Times New Roman",serif;
   --ui:"Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;
@@ -161,10 +160,8 @@ const params = new URLSearchParams(location.search);
 const PRICE = +CFG.price > 0 ? "$" + (+CFG.price) : "";
 const cashTag = (String(CFG.cashApp || "").trim().replace(/^\$/, "").match(/^[A-Za-z0-9_]{1,20}$/) || [""])[0];
 const cashUrl = /^https:\/\/(www\.)?cash\.app\/\S+$/.test(String(CFG.cashUrl || "").trim()) ? String(CFG.cashUrl).trim() : "";
-// Cash App pay link: a full payment link if set, else the $cashtag with the price filled in.
 const payUrl = cashUrl || (cashTag && +CFG.price > 0 ? "https://cash.app/$" + cashTag + "/" + (+CFG.price) : "");
 const payNote = "Pay" + (PRICE ? " " + PRICE : "") + " with Cash App" + (cashTag && !cashUrl ? " ($" + cashTag + ")" : "") + ". Put your email in the payment note (required): after payment, the APK and your key are sent to that email.";
-// On GitHub Pages the repository is read from the address, so no setup is needed there.
 const pages = location.hostname.match(/^([^.]+)\.github\.io$/);
 const detected = pages ? pages[1] + "/" + (location.pathname.split("/")[1] || pages[0]) : "";
 const repo = detected || (CFG.repo && !/YOUR_GITHUB_USER/.test(CFG.repo) ? CFG.repo : "");
@@ -206,8 +203,6 @@ function project(g){
   const h = el("h3", "", g.name); if (g.package) h.append(el("small", "", g.package));
   const chips = el("div", "chips");
   if (!latest){
-    // A game can be listed before its first mod pack: no download button and no edition history.
-    // A game with "comingSoon": true says "Coming soon" instead of "No packs yet".
     chips.append(el("span", "g", g.comingSoon ? "Coming soon" : "No packs yet"));
     mid.append(h, el("p", "", g.description || ""), chips);
     row.append(icon(g), mid);
@@ -275,7 +270,7 @@ function renderApp(app){
 }
 
 fetch("games.json", {cache:"no-store"}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(m => {
-  const games = (m.games || []).filter(g => g && g.id && Array.isArray(g.versions)), list = $("list");   // games with no packs yet stay listed
+  const games = (m.games || []).filter(g => g && g.id && Array.isArray(g.versions)), list = $("list");
   games.sort((a, b) => String(a.name || a.id).localeCompare(String(b.name || b.id), "en", {sensitivity:"base"}));
   $("count").textContent = games.length + " games  \u00b7  " + games.reduce((n,g) => n + g.versions.length, 0) + " mod packs";
   const draw = () => {

@@ -10,19 +10,6 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 import org.json.JSONObject;
 
-/**
- * The license key on this headset.
- *
- * The key lives in one file: Android/data/com.kestrel.loader/files/kestrel.key
- * (the app's own folder on shared storage, so it needs no permission and can be
- * reached with SideQuest or adb). A buyer can paste the key in System > License,
- * or copy kestrel.key into that folder. The first time the app sees a seller key
- * it writes this headset's device code (HWID) and a lock into the file: the key
- * is now locked to this headset only. Delete the file and mods will not start.
- *
- * This is an offline check stored on the device. It stops key sharing and
- * deleting the key, but a person who takes the APK apart can patch it out.
- */
 final class License {
     static final String FILE_NAME = "kestrel.key";
     private static final int MAX_BYTES = 65536;
@@ -32,10 +19,13 @@ final class License {
         this.ctx = ctx;
     }
 
-    /** The app's folder on shared storage (Android/data/com.kestrel.loader/files). */
     File folder() {
+        return ctx.getFilesDir();
+    }
+
+    private File legacyFile() {
         File ext = ctx.getExternalFilesDir(null);
-        return ext != null ? ext : ctx.getFilesDir();
+        return ext != null ? new File(ext, FILE_NAME) : null;
     }
 
     File file() {
@@ -46,27 +36,25 @@ final class License {
         return file().getAbsolutePath();
     }
 
-    /** This headset's device code: 16 hex characters from the Android ID, board and model (stable across updates). */
     String hwid() {
         String id = "";
         try {
             id = Settings.Secure.getString(ctx.getContentResolver(), Settings.Secure.ANDROID_ID);
         } catch (Exception e) {
-            // no Android ID: the build fields still make a code
+
         }
         return KeyCheck.makeHwid(id, Build.BOARD, Build.MODEL);
     }
 
-    /** What the page shows in System > License. state is "ok", "locked", "bad" or "none". */
     static final class Status {
         String state = "none";
         String keyId = "";
         String note = "";
-        String hwid = "";    // this headset, pretty
-        String bound = "";   // headset the key is locked to, pretty
+        String hwid = "";
+        String bound = "";
         String detail = "";
         String file = "";
-        String rawHwid = "";   // this headset, 16 hex; used for checks, not sent to the page
+        String rawHwid = "";
 
         JSONObject json() {
             JSONObject o = new JSONObject();
@@ -79,18 +67,15 @@ final class License {
                 o.put("detail", detail);
                 o.put("file", file);
             } catch (Exception e) {
-                // JSONObject.put(String, String) does not throw
+
             }
             return o;
         }
     }
 
-    /**
-     * Read the key file and report its state. A file that holds a bare seller key
-     * is locked to this headset here, and the file is written back bound.
-     */
     Status status() {
         Status st = start();
+        migrateLegacy();
         File f = file();
         if (!f.isFile()) {
             st.state = "none";
@@ -124,11 +109,6 @@ final class License {
         return st;
     }
 
-    /**
-     * Lock a key to this headset and save it as the key file. Takes the key text
-     * from the seller (KST1...) or the text of a kestrel.key file. Never throws:
-     * a wrong key comes back as state "locked" or "bad" with a reason.
-     */
     Status activate(String text) {
         Status st = start();
         String t = text == null ? "" : text.replace("\r\n", "\n").replace('\r', '\n').trim();
@@ -163,10 +143,47 @@ final class License {
         return status();
     }
 
-    /**
-     * Throw NOKEY, KEYLOCK or KEYBAD when mods must not start. Called before run.sh.
-     * The message format matches the other task errors: "CODE: text".
-     */
+    private void migrateLegacy() {
+        File f = file();
+        File old = legacyFile();
+        if (f.isFile() || old == null || !old.isFile()) {
+            return;
+        }
+        String text = read(old);
+        if (text == null || text.trim().isEmpty()) {
+            return;
+        }
+        try {
+            write(f, text);
+            old.delete();
+        } catch (Exception e) {
+
+        }
+    }
+
+    String rawKey() {
+        migrateLegacy();
+        File f = file();
+        if (!f.isFile()) {
+            return "";
+        }
+        String text = read(f);
+        if (text == null) {
+            return "";
+        }
+        String t = text.replace("\r\n", "\n").replace('\r', '\n').trim();
+        if (KeyCheck.looksLikeBareKey(t)) {
+            return t;
+        }
+        for (String line : t.split("\n", -1)) {
+            String s = line.trim();
+            if (s.startsWith("key=")) {
+                return s.substring(4).trim();
+            }
+        }
+        return "";
+    }
+
     void ensure() throws Exception {
         Status st = status();
         if ("ok".equals(st.state)) {
@@ -182,9 +199,6 @@ final class License {
                 + path() + ".");
     }
 
-    // ---- helpers ----------------------------------------------------------
-
-    /** A fresh status with the device code and file path filled in. rawHwid is not shown to the page. */
     private Status start() {
         Status st = new Status();
         st.rawHwid = hwid();
@@ -193,7 +207,6 @@ final class License {
         return st;
     }
 
-    /** Lock a bare seller key to this headset, save the key file, and report the result. */
     private Status lockBare(String key, Status st) {
         KeyCheck.Info info;
         try {

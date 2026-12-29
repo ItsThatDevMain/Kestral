@@ -4,6 +4,11 @@ import android.content.Context;
 import android.os.Build;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -11,17 +16,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import org.json.JSONObject;
 
-/**
- * JavaScript bridge, exposed to the page as "KestrelNative".
- * Each call takes a request id and runs on a background thread. The answer goes
- * back with window.__ksResolve(id, ok, arg) (see assets/app/native.js).
- *
- * Methods: info, requestRoot, openManager, checkRoot, task, stop, license.
- * task() runs one step of the pack pipeline (download, verify, extract, run, wait),
- * one stock restore (kind "restore": runs the pack's run.sh --restore as root) or
- * a full uninstall (kind "uninstall": stop the game, restore + clean, delete files).
- * license() reads or activates the license key (actions: status, activate).
- */
 public final class PackBridge {
     private final WebView web;
     private final RootShell root;
@@ -36,8 +30,6 @@ public final class PackBridge {
         this.lic = new License(ctx);
         this.tasks = new PackTasks(ctx, this.root, this.lic);
     }
-
-    // ---- replies ---------------------------------------------------------------
 
     private void settle(String id, boolean ok, String rawArg) {
         String arg = rawArg == null ? "null" : rawArg;
@@ -60,8 +52,6 @@ public final class PackBridge {
     private void fail(String id, String message) {
         settle(id, false, quote(message == null ? "failed" : message));
     }
-
-    // ---- methods called by the page --------------------------------------------
 
     @JavascriptInterface
     public void info(String id, String arg) {
@@ -104,7 +94,7 @@ public final class PackBridge {
             try {
                 opened = root.openManager();
             } catch (Exception e) {
-                // report false below
+
             }
             okBool(id, opened);
         });
@@ -120,10 +110,6 @@ public final class PackBridge {
         pool.execute(() -> handleTask(id, arg));
     }
 
-    /**
-     * The license key. arg is JSON: {"action":"status"} or {"action":"activate","key":"..."}.
-     * The answer is the status JSON from License.Status.json().
-     */
     @JavascriptInterface
     public void license(String id, String arg) {
         pool.execute(() -> {
@@ -134,6 +120,79 @@ public final class PackBridge {
                         ? lic.activate(a.optString("key", ""))
                         : lic.status();
                 okJson(id, st.json().toString());
+            } catch (Exception e) {
+                fail(id, e.getMessage());
+            }
+        });
+    }
+
+    @JavascriptInterface
+    public void catalog(String id, String arg) {
+        pool.execute(() -> {
+            try {
+                String base = arg == null ? "" : arg.trim();
+                while (base.endsWith("/")) {
+                    base = base.substring(0, base.length() - 1);
+                }
+                if (!base.startsWith("https://") && !base.startsWith("http://")) {
+                    throw new Exception("The server address is not valid");
+                }
+                License.Status st = lic.status();
+                if (!"ok".equals(st.state)) {
+                    throw new Exception("NOKEY: Activate your key in System > License first.");
+                }
+                String key = lic.rawKey();
+                if (key.isEmpty()) {
+                    throw new Exception("KEYBAD: The key file could not be read. Paste your key again.");
+                }
+                HttpURLConnection c = (HttpURLConnection) new URL(base + "/api/catalog").openConnection();
+                c.setRequestMethod("POST");
+                c.setConnectTimeout(15000);
+                c.setReadTimeout(30000);
+                c.setDoOutput(true);
+                c.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+                c.setRequestProperty("Accept", "application/json");
+                c.setRequestProperty("X-Kestrel-Key", key);
+                c.setRequestProperty("X-Kestrel-Device", lic.hwid());
+                byte[] body = new JSONObject().put("key", key).put("hwid", lic.hwid()).toString().getBytes("UTF-8");
+                try (OutputStream out = c.getOutputStream()) {
+                    out.write(body);
+                }
+                int code = c.getResponseCode();
+                InputStream in = code / 100 == 2 ? c.getInputStream() : c.getErrorStream();
+                ByteArrayOutputStream buf = new ByteArrayOutputStream();
+                if (in != null) {
+                    try (InputStream stream = in) {
+                        byte[] b = new byte[16384];
+                        int r;
+                        while ((r = stream.read(b)) > 0) {
+                            buf.write(b, 0, r);
+                            if (buf.size() > 4 * 1024 * 1024) {
+                                throw new Exception("The catalog from the server is too large");
+                            }
+                        }
+                    }
+                }
+                c.disconnect();
+                String text = new String(buf.toByteArray(), "UTF-8");
+                JSONObject o;
+                try {
+                    o = new JSONObject(text);
+                } catch (Exception e) {
+                    throw new Exception("The server did not send a catalog");
+                }
+                if (code / 100 != 2 || !o.optBoolean("ok", false)) {
+                    String detail = o.optString("detail", "The server refused the catalog request.");
+                    String error = o.optString("error", "");
+                    if ("locked".equals(error)) {
+                        throw new Exception("KEYLOCK: " + detail);
+                    }
+                    if (!error.isEmpty()) {
+                        throw new Exception("KEYBAD: " + detail);
+                    }
+                    throw new Exception(detail);
+                }
+                okJson(id, text);
             } catch (Exception e) {
                 fail(id, e.getMessage());
             }
@@ -156,8 +215,6 @@ public final class PackBridge {
             }
         });
     }
-
-    // ---- task steps --------------------------------------------------------------
 
     private PackJob job(String gid) {
         return jobs.computeIfAbsent(gid, k -> new PackJob());
@@ -192,9 +249,6 @@ public final class PackBridge {
                 case "run":
                     tasks.run(j, gid, v);
                     break;
-                case "wait":
-                    tasks.awaitReady(j);
-                    break;
                 case "restore":
                     tasks.restore(j, gid, v);
                     break;
@@ -214,8 +268,6 @@ public final class PackBridge {
             fail(id, e.getMessage());
         }
     }
-
-    // ---- helpers -------------------------------------------------------------------
 
     private static String quote(String s) {
         if (s == null) {

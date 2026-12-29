@@ -1,10 +1,10 @@
 "use strict";
 const CFG = Object.assign({name:"Kestrel",tagline:"Mod shelf",version:"2.1.9",repo:"",branch:"main",backendUrl:""}, window.KESTREL_CONFIG||{});
-const SERVER = window.KestrelBridge ? String(CFG.backendUrl || "").replace(/\/+$/, "") : "";   // license server (kestrel/backend) in the real APK only; the website and preview simulate the bridge and stay offline
+const SERVER = window.KestrelBridge ? String(CFG.backendUrl || "").replace(/\/+$/, "") : "";
 const $ = id => document.getElementById(id);
 const stage = $("stage"), page = $("page"), dock = $("dock"), sheetWrap = $("sheetWrap"), toastEl = $("toast");
 const q = new URLSearchParams(location.search);
-if (q.get("shot")) stage.classList.add("noanim");   // still preview screenshots (preview.py --shots)
+if (q.get("shot")) stage.classList.add("noanim");
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const svg = p => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + "</svg>";
@@ -25,12 +25,8 @@ const ic = {
 };
 const LOGO = '<img src="icon.png" alt="">';
 
-/* ---------- bridge ----------
-   Everything the UI needs from the device goes through here. The APK provides
-   window.KestrelBridge (see native.js); this fallback only simulates it.
-   License states for preview: ?lic=ok (default), none, locked, bad. */
 const PREVIEW_KEYFILE = "/storage/emulated/0/Android/data/com.kestrel.loader/files/kestrel.key";
-let demoLic = q.get("lic") || "ok";   // preview key state; activating a key changes it to ok
+let demoLic = q.get("lic") || "ok";
 const backend = window.KestrelBridge || {
   async info(){ return {device:"Preview device", android:"14", kernel:"5.15.137-android14", manager:"Simulated"}; },
   async openManager(){ await sleep(100); return true; },
@@ -47,7 +43,7 @@ const backend = window.KestrelBridge || {
       const ok = {state:"ok", keyId:K, note:"Preview buyer", hwid:H, bound:H, detail:"", file:PREVIEW_KEYFILE};
       if (/^KST1\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(t) || /^KESTREL-KEY-1\n/.test(t + "\n")){
         if (/locked/i.test(t)) return {state:"locked", keyId:K, note:"Other buyer", hwid:H, bound:B, detail:"This key is locked to another headset.", file:PREVIEW_KEYFILE};
-        demoLic = "ok";   // like the real app: the key is now saved on this headset
+        demoLic = "ok";
         return ok;
       }
       return {state:"bad", hwid:H, detail:"That is not a Kestrel key.", file:PREVIEW_KEYFILE};
@@ -70,15 +66,16 @@ const backend = window.KestrelBridge || {
   async checkRoot(){ return q.get("err") !== "gone"; }
 };
 
-/* ---------- state ---------- */
 let sys = {}, rooted = false, ready = false, loadErr = false, M = null, gen = 0;
-let lic = null;   // license status from the bridge: state ok / locked / bad / none
+let lic = null;
 async function refreshLicense(){
   if (!backend.license) return;
   try { lic = await backend.license("status"); } catch(e){ if (!lic) lic = {state:"none", detail:String(e && e.message || e)}; }
-  if (SERVER && lic && lic.state === "ok") await serverStatus();
+  if (SERVER && lic && lic.state === "ok"){
+    const s = await serverStatus();
+    if (s && s.state === "revoked"){ lic.state = "bad"; lic.detail = s.detail || "This key was revoked."; }
+  }
 }
-/* ---------- license server (APK only: needs the native bridge and CFG.backendUrl; empty = offline) ---------- */
 async function serverCall(path, body){
   if (!SERVER) return null;
   const ctl = typeof AbortController === "function" ? new AbortController() : null;
@@ -98,7 +95,6 @@ let route = {name:"home"}, filter = "all", query = "", tab = "pack";
 let running = null, job = null, sheetOpen = false;
 let installed = {};
 try { installed = JSON.parse(localStorage.getItem("kestrel.installed") || "{}"); } catch(e){}
-// Games whose stock files were put back with Restore stock files (until the next Launch).
 let restored = {};
 try { restored = JSON.parse(localStorage.getItem("kestrel.restored") || "{}"); } catch(e){}
 const chosen = {};
@@ -107,15 +103,12 @@ const saveRestored = () => { try { localStorage.setItem("kestrel.restored", JSON
 const size = n => n == null ? "" : n >= 1048576 ? (n/1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n/1024)) + " KB";
 const base = p => String(p || "").split("/").pop();
 const repoSet = !!(CFG.repo && !/YOUR_GITHUB_USER/.test(CFG.repo));
-const source = () => repoSet ? "github.com/" + CFG.repo : "Local preview";
+const source = () => M && M.server ? "Kestrel server" : repoSet ? "github.com/" + CFG.repo : "Local preview";
 const game = id => M && M.games.find(g => g.id === id);
 const ver = g => g.versions[chosen[g.id] || 0];
 const hasUpdate = g => !!(installed[g.id] && g.versions[0] && installed[g.id] !== g.versions[0].version);
-// A pack can put its stock game files back when its catalog version says "restore": true.
-// The app then runs "run.sh --restore" as root (no shell needed).
 const instVer = g => (installed[g.id] && (g.versions || []).find(x => x.version === installed[g.id])) || null;
 const canRestore = g => { const iv = instVer(g); return !!(iv && iv.restore); };
-// A pack is a zip with a run.sh in it. Source code and docs inside the zip are not shown.
 const NOISE = /\.(c|cc|cpp|h|hpp|txt|md|mk|cmake|gradle)$|(^|\/)(build\.sh|license|notice[^\/]*)$/i;
 const mods = v => (v.files || []).filter(f => !NOISE.test(f.name));
 const entry = v => v.entry || (v.files || []).map(f => f.name).filter(n => /(^|\/)run\.sh$/.test(n)).sort((a,b) => a.split("/").length - b.split("/").length)[0] || "";
@@ -123,16 +116,38 @@ const role = n => /(^|\/)run\.sh$/.test(n) ? "Start script" : /\.so$/.test(n) ? 
 
 function fit(){
   const vw = innerWidth || document.documentElement.clientWidth, vh = innerHeight || document.documentElement.clientHeight;
-  if (!vw || !vh) return;                       // a WebView can report 0 before its first layout
-  const s = Math.max(.5, Math.min(vh / 720, vw / 1000));   // never narrower than 1000 design px
+  if (!vw || !vh) return;
+  const s = Math.max(.5, Math.min(vh / 720, vw / 1000));
   const st = stage.style;
   st.setProperty("--s", s); st.setProperty("--w", (vw / s) + "px"); st.setProperty("--h", (vh / s) + "px");
 }
 addEventListener("resize", fit); addEventListener("orientationchange", fit); addEventListener("load", fit);
 if (window.visualViewport) visualViewport.addEventListener("resize", fit);
-fit(); setTimeout(fit, 120); setTimeout(fit, 600);   // WebViews settle their size a moment after start
+fit(); setTimeout(fit, 120); setTimeout(fit, 600);
 
 async function loadManifest(){
+  if (window.KestrelBridge && backend.catalog){
+    const srv = String(CFG.backendUrl || "").replace(/\/+$/, "");
+    if (!srv) throw new Error("No server is set in config.js");
+    await refreshLicense();
+    if (!lic || lic.state !== "ok") return {games: [], base: srv + "/", server: true, locked: true};
+    let m;
+    try { m = await backend.catalog(srv); }
+    catch(e){
+      const msg = String(e && e.message || e), p = msg.match(/^(NOKEY|KEYLOCK|KEYBAD): ([\s\S]*)$/);
+      if (p){
+        if (lic){ lic.state = p[1] === "KEYLOCK" ? "locked" : p[1] === "KEYBAD" ? "bad" : "none"; lic.detail = p[2]; }
+        return {games: [], base: srv + "/", server: true, locked: true};
+      }
+      throw e;
+    }
+    m.base = srv + "/";
+    m.server = true;
+    m.games = (m.games || []).filter(g => g && g.id);
+    m.games.forEach(g => { if (!Array.isArray(g.versions)) g.versions = []; });
+    m.games.sort((a, b) => String(a.name || a.id).localeCompare(String(b.name || b.id), "en", {sensitivity:"base"}));
+    return m;
+  }
   const local = new URL("../games.json", location.href).href;
   const remote = repoSet ? "https://raw.githubusercontent.com/" + CFG.repo + "/" + CFG.branch + "/games.json" : null;
   const dev = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -142,18 +157,14 @@ async function loadManifest(){
       if (!r.ok) continue;
       const m = await r.json();
       m.base = u.replace(/games\.json.*$/, "");
-      m.games = (m.games || []).filter(g => g && g.id);   // a game with no mod packs yet stays listed
+      m.games = (m.games || []).filter(g => g && g.id);
       m.games.forEach(g => { if (!Array.isArray(g.versions)) g.versions = []; });
-      // The shelf is always in ABC order by game name, even when a catalog file is not.
       m.games.sort((a, b) => String(a.name || a.id).localeCompare(String(b.name || b.id), "en", {sensitivity:"base"}));
       return m;
     } catch(e){}
   }
   throw new Error("Could not load games.json");
 }
-// Versions can be added or deleted between loads, so a picked position from the old list is dropped.
-// An installed record that no longer matches a version in the catalog (a removed game or edition) is dropped too:
-// a game with no packs yet must never show an "Installed" stamp from an old, removed pack.
 function pruneInstalled(){
   let changed = false, rchanged = false;
   for (const id in installed){
@@ -166,7 +177,7 @@ function pruneInstalled(){
   if (changed) save();
   if (rchanged) saveRestored();
 }
-function setCatalog(m){ M = m; for (const k in chosen) delete chosen[k]; pruneInstalled(); }
+function setCatalog(m){ M = m; for (const k in chosen) delete chosen[k]; if (!m.locked) pruneInstalled(); }
 const coverUrl = g => g.cover ? new URL(g.cover, M.base).href : "";
 const preload = g => new Promise(res => { if (!g || !g.cover) return res(); const i = new Image(); i.onload = i.onerror = res; i.src = coverUrl(g); setTimeout(res, 4000); });
 const hue = g => { let h = 0; for (const c of g.id) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
@@ -176,7 +187,6 @@ function art(g){
 }
 function reveal(){ page.classList.remove("reveal"); void page.offsetWidth; page.classList.add("reveal"); clearTimeout(reveal.t); reveal.t = setTimeout(() => page.classList.remove("reveal"), 1100); }
 
-/* ---------- toast + sheets ---------- */
 let toastT = 0;
 function toast(msg){
   toastEl.textContent = msg; toastEl.classList.add("on");
@@ -189,7 +199,6 @@ function sheetShell(html, role){
 }
 function closeSheet(){ sheetWrap.classList.remove("on"); sheetWrap.innerHTML = ""; sheetOpen = false; }
 
-/* ---------- shell: top brand row + bottom dock ---------- */
 const rootChip = () => rooted
   ? `<span class="chip on" title="Superuser is on">${ic.lock}<i class="dot"></i>Root on</span>`
   : `<button class="chip" data-root title="Allow root access">${ic.lock}<i class="dot"></i>Root off</button>`;
@@ -220,7 +229,6 @@ function render(){
   else pHome();
 }
 
-/* ---------- home: spotlight + shelf ---------- */
 function pHome(){
   if (!M){
     page.innerHTML = topbar() + (loadErr
@@ -230,7 +238,9 @@ function pHome(){
   }
   const games = M.games;
   if (!games.length){
-    page.innerHTML = topbar() + `<div class="state"><b>The shelf is empty.</b><span>Add a game with tools/add_game.py, or reload the catalog in System.</span><button class="b ember" data-act="reload">${ic.refresh}Reload catalog</button></div>`;
+    page.innerHTML = topbar() + (M.locked
+      ? `<div class="state"><b>Your catalog is locked.</b><span>Activate your key in System > License, then reload the catalog. New keys come from the Discord bot.</span><button class="b ember" data-act="reload">${ic.refresh}Reload catalog</button></div>`
+      : `<div class="state"><b>The shelf is empty.</b><span>No games are on your plan right now. Reload the catalog in System, or check your plan on Discord.</span><button class="b ember" data-act="reload">${ic.refresh}Reload catalog</button></div>`);
     return;
   }
   const f = game(running) || (job && game(job.id)) || games.find(g => installed[g.id] && g.versions.length) || games.find(g => g.versions.length) || games[0];
@@ -265,12 +275,11 @@ function drawShelf(){
   const box = $("shelf"); if (!box || !M) return;
   const vis = M.games.filter(g => (filter === "all" || (filter === "installed" ? installed[g.id] : hasUpdate(g))) && g.name.toLowerCase().includes(query.toLowerCase()));
   box.innerHTML = vis.length ? vis.map((g, i) => card(g, i)).join("")
-    : `<div class="empty">${M.games.length ? "Nothing on this shelf. Try another filter or name." : "No games yet. Add one with tools/add_game.py"}</div>`;
+    : `<div class="empty">${M.games.length ? "Nothing on this shelf. Try another filter or name." : M.locked ? "Activate your key in System > License, then press Reload catalog." : "No games are on your plan yet."}</div>`;
 }
 function card(g, i){
   const v = g.versions[0], busy = job && job.id === g.id, isRun = running === g.id, soon = !v && g.comingSoon;
   const stamp = isRun ? '<span class="stamp run">Running</span>' : hasUpdate(g) ? '<span class="stamp upd">Update</span>' : soon ? '<span class="stamp">Coming soon</span>' : installed[g.id] ? '<span class="stamp">Installed</span>' : "";
-  // A game with no mod packs yet has no play button and says so.
   const btn = v ? `<button class="play${isRun ? " stop" : ""}" data-play="${esc(g.id)}" title="${isRun ? "Stop" : "Launch"}">${busy ? '<span class="spin"></span>' : isRun ? ic.stop : ic.play}</button>` : "";
   const sub = v ? `<span>v${esc(v.version)}</span><span>&middot;</span><span>${size(v.size)}</span><span class="st${installed[g.id] ? "" : " off"}">${installed[g.id] ? "Ready" : "Not installed"}</span>` : soon ? `<span>Coming soon</span>` : `<span>No packs yet</span>`;
   return `<article class="card" style="--i:${i}" data-game="${esc(g.id)}">
@@ -280,7 +289,6 @@ function card(g, i){
   </article>`;
 }
 
-/* ---------- all games ---------- */
 function pGames(){
   const nAll = M ? M.games.length : 0, nInst = M ? M.games.filter(g => installed[g.id]).length : 0, nUpd = M ? M.games.filter(hasUpdate).length : 0;
   page.innerHTML = topbar() + `
@@ -297,7 +305,6 @@ function pGames(){
   const qi = $("q"); if (qi) qi.oninput = e => { query = e.target.value; drawShelf(); };
 }
 
-/* ---------- stage (game page) ---------- */
 const EXT = {sh:"#ffd27a", bin:"#c99cff", so:"#ffa66b", pak:"#93d9b2", json:"#ffcf70", zip:"#c99cff", dll:"#ffa66b", apk:"#ff6574"};
 function pStage(){
   if (!M) return go("home");
@@ -349,14 +356,13 @@ function fileCard(f){
     <span class="rt${r === "Start script" ? " s" : ""}">${r}</span></div>`;
 }
 
-/* ---------- system ---------- */
 function licInfo(L){
   L = L || {state:"none"};
   const map = {
     ok: ["Locked to this headset", "var(--sage)", "This key is locked to this headset. Mods will not start if the key file is deleted."],
-    locked: ["Locked to another headset", "#ffa3ac", "This key file belongs to a different headset. Paste your own key from your email."],
-    bad: ["Key is not valid", "#ffa3ac", "The key file is damaged or is not a Kestrel key. Paste your key from your email again."],
-    none: ["No key yet", "var(--honey)", "Paste the key from your email and press Activate. Or copy kestrel.key into the key file path above with SideQuest, then press Check again."]
+    locked: ["Locked to another headset", "#ffa3ac", "This key file belongs to a different headset. Paste your own key from your email or the Discord bot."],
+    bad: ["Key is not valid", "#ffa3ac", "The key was disabled, expired or is not valid. Get a new key from the Discord bot or the admin."],
+    none: ["No key yet", "var(--honey)", "Paste the key from your email or the Discord bot and press Activate, then press Reload catalog in System."]
   };
   return map[L.state] || ["Checking...", "var(--honey)", ""];
 }
@@ -401,7 +407,6 @@ function pSystem(){
     </div>`;
 }
 
-/* ---------- superuser sheet ---------- */
 function deniedText(){
   const i = window.__ksRootInfo || {};
   if (!i.manager) return "Superuser was denied. Packs cannot be installed without root.";
@@ -464,7 +469,6 @@ function rootSheet(startMode){
   });
 }
 
-/* ---------- launch pipeline ---------- */
 let launchSeq = 0;
 const FETCH = ["download", "verify", "extract"];
 async function quietStop(g){ try { await backend.stop(g); } catch(e){} }
@@ -481,7 +485,6 @@ async function play(g){
   const v = ver(g);
   if (!v){ toast("No mod packs for " + g.name + " yet."); return; }
   if (!entry(v)){ toast("This pack has no run.sh, so it cannot start."); return; }
-  // The license key must be on this headset and locked to it. The app checks again before run.sh.
   await refreshLicense();
   if (!lic || lic.state !== "ok"){
     const code = lic && lic.state === "locked" ? "KEYLOCK" : lic && lic.state === "bad" ? "KEYBAD" : "NOKEY";
@@ -505,8 +508,6 @@ function parseError(e){
 }
 async function start(g, v){
   const my = gen, me = ++launchSeq, stale = () => gen !== my || me !== launchSeq;
-  // Install and start the pack, then hand control back at once. run.sh starts the game
-  // and the root bypass, so the app no longer sits on a "Waiting for <game>" step.
   const all = FETCH.concat(["run"]);
   let steps = installed[g.id] === v.version ? ["run"] : all;
   const labels = {download:"Downloading " + base(v.zip), verify:"Verifying checksum", extract:"Unpacking the pack", run:"Running " + base(entry(v)) + " as root"};
@@ -552,7 +553,6 @@ async function start(g, v){
   running = g.id; job = null; render();
 }
 
-/* ---------- put the stock files back (packs with "restore": true) ---------- */
 let restoring = false;
 async function askRestore(g){
   if (!g || job || restoring) return;
@@ -574,7 +574,7 @@ async function askRestore(g){
 }
 async function restoreStock(g, v){
   if (job) return;
-  ++launchSeq;   // a launch that is still running stops here
+  ++launchSeq;
   job = {id: g.id, label: "Putting the stock files back", pct: 50}; render();
   try {
     await backend.task("restore", g, v);
@@ -593,7 +593,6 @@ async function restoreStock(g, v){
   }
 }
 
-/* ---------- remove the mods (all packs) ---------- */
 let uninstalling = false;
 async function askUninstall(g){
   if (!g || job || uninstalling || restoring) return;
@@ -615,7 +614,7 @@ async function askUninstall(g){
 }
 async function uninstallPack(g, v){
   if (job) return;
-  ++launchSeq;   // a launch that is still running stops here
+  ++launchSeq;
   job = {id: g.id, label: "Removing the mods", pct: 50}; render();
   try {
     await backend.task("uninstall", g, v || {version: installed[g.id]});
@@ -634,7 +633,6 @@ async function uninstallPack(g, v){
   }
 }
 
-/* ---------- problem sheet ---------- */
 function problem(code, kind, detail){
   const i = window.__ksRootInfo || {}, mgr = i.manager && i.manager !== "none found" ? i.manager : sys.manager && sys.manager !== "Simulated" && sys.manager !== "none found" ? sys.manager : "";
   let title, text, btns;
@@ -666,10 +664,10 @@ function problem(code, kind, detail){
   } else if (code === "NOKEY" || code === "KEYLOCK" || code === "KEYBAD"){
     title = code === "NOKEY" ? "No key on this headset" : code === "KEYLOCK" ? "Key is locked to another headset" : "Key is not valid";
     text = code === "NOKEY"
-      ? "Kestrel needs your key before mods can start. Paste the key from your email in System > License, or copy kestrel.key into the app folder on the headset. Then press Try again."
+      ? "Kestrel needs your key before mods can start. Paste your key from the Discord bot or your email in System > License. Then press Try again."
       : code === "KEYLOCK"
-        ? "This key belongs to a different headset. Paste your own key from your email in System > License."
-        : "The key file on this headset is damaged or is not a Kestrel key. Paste your key from your email again in System > License.";
+        ? "This key belongs to a different headset. Paste your own key from the Discord bot or your email in System > License."
+        : "The key was disabled, expired or is not valid. Paste a new key in System > License, then press Try again.";
     btns = code === "NOKEY" ? [["license", "Open License"], ["retry", "Try again"], ["close", "Close"]] : [["license", "Open License"], ["close", "Close"]];
   } else {
     title = FETCH.includes(kind) ? (code === "BADPACK" ? "This pack is broken" : kind === "extract" ? "Could not unpack" : "Download failed") : kind === "restore" ? "Could not restore the stock files" : kind === "uninstall" ? "Could not remove the mods" : "Start script failed";
@@ -696,7 +694,6 @@ function problem(code, kind, detail){
   });
 }
 
-// Back from another app: notice if root was switched off in the meantime.
 let checking = false, lastCheck = 0;
 async function watchRoot(){
   if (document.hidden || checking || !ready || !rooted || job || sheetOpen || !backend.checkRoot || Date.now() - lastCheck < 5000) return;
@@ -711,7 +708,6 @@ async function watchRoot(){
 }
 addEventListener("focus", watchRoot); document.addEventListener("visibilitychange", watchRoot);
 
-/* ---------- clicks ---------- */
 stage.addEventListener("click", async e => {
   const t = s => e.target.closest(s);
   let x;
@@ -728,7 +724,7 @@ stage.addEventListener("click", async e => {
   else if ((x = t("[data-act]"))){
     const a = x.dataset.act;
     if (a === "reset"){ installed = {}; restored = {}; running = null; save(); saveRestored(); render(); toast("Installed packs cleared."); }
-    else if (a === "reload"){ loadErr = false; loadManifest().then(m => { setCatalog(m); loadErr = false; render(); toast("Catalog reloaded."); }).catch(() => { loadErr = true; render(); toast("Could not load games.json."); }); }
+    else if (a === "reload"){ loadErr = false; loadManifest().then(m => { setCatalog(m); loadErr = false; render(); toast("Catalog reloaded."); }).catch(() => { loadErr = true; render(); toast("Could not load the catalog."); }); }
     else if (a === "manager"){ if (backend.openManager) backend.openManager(); }
     else if (a === "activate" || a === "keycheck"){
       if (a === "activate"){
@@ -738,19 +734,26 @@ stage.addEventListener("click", async e => {
         if (lic.state === "ok" && SERVER){
           const s = await serverCall("license/activate", {key: key, hwid: lic.hwid || ""});
           lic.server = s && s.state ? s.state : "offline";
+          if (lic.server === "revoked"){ lic.state = "bad"; lic.detail = (s && s.detail) || "This key is disabled or expired."; }
+        }
+        if (lic.state === "ok"){
+          try { setCatalog(await loadManifest()); loadErr = false; } catch(e){ loadErr = true; }
         }
         render();
-        if (lic.state === "ok") toast(lic.server === "revoked" ? "Key saved on this headset, but the server says it was revoked." : lic.server === "locked" ? "Key saved on this headset, but the server says it is locked to another headset." : lic.server === "offline" ? "Key locked to this headset. The license server did not answer." : "Key locked to this headset.");
-        else { const nb = $("keyin"); if (nb){ nb.value = key; nb.focus(); } toast(lic.state === "locked" ? "That key is locked to another headset." : "That key is not valid."); }
+        if (lic.state === "ok") toast(lic.server === "offline" ? "Key locked to this headset. The license server did not answer." : "Key locked to this headset.");
+        else { const nb = $("keyin"); if (nb){ nb.value = key; nb.focus(); } toast(lic.state === "locked" ? "That key is locked to another headset." : lic.detail ? "Key not accepted: " + lic.detail : "That key is not valid."); }
       } else {
-        await refreshLicense(); render();
-        toast(lic && lic.state === "ok" ? "Key is locked to this headset." : "No working key found.");
+        await refreshLicense();
+        if (lic && lic.state === "ok"){
+          try { setCatalog(await loadManifest()); loadErr = false; } catch(e){ loadErr = true; }
+        }
+        render();
+        toast(lic && lic.state === "ok" ? "Key is locked to this headset." : lic && lic.detail ? String(lic.detail) : "No working key found.");
       }
     }
   }
 });
 
-/* ---------- go ---------- */
 (async function(){
   fit();
   try { sys = await backend.info(); } catch(e){ sys = {}; }
@@ -778,6 +781,6 @@ stage.addEventListener("click", async e => {
   rooted = q.get("root") !== "0";
   route = {name:(s === "games" || s === "system") ? s : "home"};
   render(); ready = true;
-  try { setCatalog(await loadManifest()); loadErr = false; } catch(e){ loadErr = true; toast("Could not load games.json."); }
+  try { setCatalog(await loadManifest()); loadErr = false; } catch(e){ loadErr = true; toast("Could not load the catalog."); }
   if (route.name !== "game") render();
 })();

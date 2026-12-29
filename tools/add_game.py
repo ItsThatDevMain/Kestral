@@ -37,14 +37,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "games.json")
 CONFIG = os.path.join(ROOT, "app", "config.js")
 DEFAULT_REPO = "ItsThatDevMain/Kestral"
-# Games whose release tags use a shorter prefix than the game id: Orion Drift releases are
-# tagged "orion-v<version>" (for example orion-v1.0.0), so the catalog URL uses that tag.
 TAG_PREFIX = {"orion-drift": "orion"}
-
 
 def version_key(v):
     return [int(n) for n in re.findall(r"\d+", v)]
-
 
 def repo_from_config():
     """Read the catalog repo (owner/name) from app/config.js; fall back to DEFAULT_REPO."""
@@ -57,16 +53,13 @@ def repo_from_config():
         pass
     return DEFAULT_REPO
 
-
 def release_tag(game_id, version):
     """Release tag of one game version: "<id>-v<version>", or the TAG_PREFIX form."""
     return "%s-v%s" % (TAG_PREFIX.get(game_id, game_id), version)
 
-
 def release_url(repo, game_id, version):
     """The GitHub release asset URL the upload page and games.json use."""
     return "https://github.com/%s/releases/download/%s/mods-%s.zip" % (repo, release_tag(game_id, version), version)
-
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -122,14 +115,13 @@ def main():
 
     url = ""
     if a.zip:
-        # The zip is a release asset on GitHub, not a file in this repo: read it where it is.
         h = hashlib.sha256()
         with open(a.zip, "rb") as f:
             for chunk in iter(lambda: f.read(1 << 20), b""):
                 h.update(chunk)
         digest = h.hexdigest()
         try:
-            with zipfile.ZipFile(a.zip) as z:  # Kestrel lists these on the game's Mods tab
+            with zipfile.ZipFile(a.zip) as z:
                 files = [{"name": i.filename, "size": i.file_size} for i in z.infolist() if not i.is_dir()]
         except zipfile.BadZipFile:
             sys.exit("not a zip file: " + a.zip)
@@ -156,7 +148,6 @@ def main():
     else:
         print("%s listed with no mod packs yet (%d version%s listed). Add the first pack with --version and --zip. Commit and push to publish."
               % (game["name"], len(game["versions"]), "" if len(game["versions"]) == 1 else "s"))
-
 
 if __name__ == "__main__":
     main()

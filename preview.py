@@ -19,7 +19,7 @@ import webbrowser
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
-SHOTS = [  # (file name, page, virtual milliseconds to let it run[, window size])
+SHOTS = [
     ("1-home", "app/index.html?screen=home&shot=1", 5000),
     ("2-games", "app/index.html?screen=games&shot=1", 5000),
     ("3-game", "app/index.html?screen=game&sel=0&shot=1", 5000),
@@ -31,7 +31,6 @@ SHOTS = [  # (file name, page, virtual milliseconds to let it run[, window size]
     ("9-website", "index.html", 5000, "1280,2560"),
 ]
 
-
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -39,7 +38,6 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()
-
 
 def find_browser():
     """Edge or Chrome: both can open a chromeless app window and take headless screenshots."""
@@ -59,7 +57,6 @@ def find_browser():
         if p:
             return p
     return None
-
 
 def main():
     ap = argparse.ArgumentParser(description="Preview the Kestrel UI.")
@@ -107,7 +104,6 @@ def main():
     finally:
         server.shutdown()
         shutil.rmtree(profile, ignore_errors=True)
-
 
 if __name__ == "__main__":
     main()

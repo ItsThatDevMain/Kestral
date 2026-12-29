@@ -1,4 +1,3 @@
-/* Kestrel 2 - warm paper-and-ember theme. Bottom dock, shelf-first pages, paper side sheets. */
 :root{
   --bg:#17100d;--bg2:#110b09;--card:#231914;--card2:#2c2019;
   --line:rgba(244,232,215,.13);--line2:rgba(244,232,215,.25);
@@ -16,7 +15,6 @@ button,input{font:inherit;color:inherit;border:0;background:none;padding:0;outli
 button{cursor:pointer}
 svg{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
-/* The stage fills the screen at a 720px design height and is scaled by JS (--s, --w, --h). */
 #stage{position:fixed;left:0;top:0;width:var(--w,1280px);height:var(--h,720px);transform:scale(var(--s,1));transform-origin:0 0;
   font:500 14px/1.45 var(--ui);color:var(--text);overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-font-smoothing:antialiased;
   background:
@@ -34,7 +32,6 @@ svg{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-wi
 @keyframes pulse{0%,100%{box-shadow:0 0 0 2px var(--paper),0 0 0 2px rgba(255,123,71,.55)}50%{box-shadow:0 0 0 2px var(--paper),0 0 0 6px rgba(255,123,71,0)}}
 .spin{width:16px;height:16px;border-radius:50%;border:2.4px solid currentColor;border-top-color:transparent;animation:spin .7s linear infinite;flex:none}
 
-/* page */
 #page{position:absolute;inset:0;overflow-y:auto;padding:22px 34px 108px;scrollbar-width:thin;scrollbar-color:rgba(244,232,215,.18) transparent}
 #page::-webkit-scrollbar{width:8px}
 #page::-webkit-scrollbar-thumb{background:rgba(244,232,215,.16);border-radius:9px}
@@ -45,7 +42,6 @@ svg{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-wi
 #page.reveal>*:nth-child(4){animation-delay:.15s}
 #page.reveal .card{animation:rise .45s var(--ease) backwards;animation-delay:calc(var(--i,0)*55ms + .12s)}
 
-/* top brand row */
 .top{display:flex;align-items:center;gap:14px;height:48px}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 .mark{width:44px;height:44px;border-radius:12px;overflow:hidden;flex:none;box-shadow:0 6px 0 rgba(0,0,0,.35),0 0 0 1px rgba(244,232,215,.16)}
@@ -60,13 +56,11 @@ button.chip:hover{background:rgba(244,232,215,.07);border-color:rgba(244,232,215
 .chip.on{color:var(--sage);border-color:rgba(147,217,178,.4);cursor:default}
 .chip.on .dot{background:var(--sage);box-shadow:0 0 9px rgba(147,217,178,.85)}
 
-/* headline block used by sub pages */
 .pagehead{display:flex;align-items:flex-end;gap:22px;margin-top:14px}
 .big{margin:0;font:600 46px/1.02 var(--serif);color:var(--hi);letter-spacing:-.01em}
 .big em{font-style:italic;color:var(--ember2)}
 .lede{margin:9px 0 0;font-size:14.5px;color:var(--text);max-width:58ch}
 
-/* chunky letterpress buttons */
 .b{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 17px;border-radius:12px;
   border:1.5px solid var(--line2);color:var(--hi);font-weight:700;font-size:14px;white-space:nowrap;
   transition:transform .14s var(--ease),background .15s,border-color .15s,box-shadow .15s}
@@ -86,7 +80,6 @@ button.chip:hover{background:rgba(244,232,215,.07);border-color:rgba(244,232,215
 .lnk:hover{color:#fff3dc;border-color:var(--honey)}
 .lnk svg{width:15px;height:15px}
 
-/* home: spotlight */
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--honey)}
 .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--ember);flex:none}
 .spot{position:relative;display:flex;align-items:center;gap:28px;margin-top:16px;padding:22px 30px;border-radius:24px;border:1.5px solid var(--line2);overflow:hidden;
@@ -105,7 +98,6 @@ button.chip:hover{background:rgba(244,232,215,.07);border-color:rgba(244,232,215
 .polaroid .cap{display:flex;justify-content:space-between;align-items:center;gap:8px;height:38px;padding:0 2px;font:700 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#5f4738;white-space:nowrap}
 .polaroid .cap span:first-child{overflow:hidden;text-overflow:ellipsis}
 
-/* shelf + cards */
 .sec-head{display:flex;align-items:center;gap:12px;margin-top:20px}
 .sec-head h3{margin:0;font:600 24px/1 var(--serif);color:var(--hi)}
 .count{font:700 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding-top:4px}
@@ -148,7 +140,6 @@ button.chip:hover{background:rgba(244,232,215,.07);border-color:rgba(244,232,215
 .state span{font-size:13.5px;color:var(--dim);max-width:46ch}
 .state .b{margin-top:8px}
 
-/* stage (game page) */
 .back{display:inline-flex;align-items:center;gap:7px;margin-top:0;font:700 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding:11px 2px;transition:color .15s}
 .back:hover{color:var(--honey)}
 .back svg{width:15px;height:15px}
@@ -202,7 +193,6 @@ button.chip:hover{background:rgba(244,232,215,.07);border-color:rgba(244,232,215
 .ed .vn{margin-top:3px;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ed .vd{flex:none;text-align:right;font:11px/1.7 var(--mono);color:var(--dim);white-space:nowrap}
 
-/* system */
 .sys{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
 .panel{padding:18px 20px 20px;border-radius:18px;border:1.5px solid var(--line);background:var(--card)}
 .panel h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:700 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--honey)}
@@ -212,7 +202,7 @@ button.chip:hover{background:rgba(244,232,215,.07);border-color:rgba(244,232,215
 .rows span{color:var(--dim);font-size:13.5px}
 .rows b{color:var(--hi);font:600 12px var(--mono);text-align:right;overflow-wrap:anywhere}
 .panel .b{margin-top:12px;margin-right:8px}
-/* license panel: paste box + notes */
+
 .keybox{display:block;margin-top:12px}
 .keybox span{display:block;margin-bottom:5px;font:700 9.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
 .keybox textarea{display:block;width:100%;height:56px;resize:none;padding:9px 11px;border-radius:11px;border:1.5px dashed var(--line2);background:rgba(0,0,0,.24);color:var(--hi);font:12px/1.45 var(--mono);user-select:text;-webkit-user-select:text}
@@ -220,7 +210,6 @@ button.chip:hover{background:rgba(244,232,215,.07);border-color:rgba(244,232,215
 .keybox textarea::placeholder{color:var(--dim)}
 .licnote{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:var(--dim);overflow-wrap:anywhere}
 
-/* bottom dock */
 #dock{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;display:flex;gap:4px;padding:5px;border-radius:99px;background:var(--paper);
   box-shadow:0 18px 38px rgba(0,0,0,.6),0 5px 0 rgba(0,0,0,.3),inset 0 -2px 0 rgba(96,58,34,.16),0 0 0 1px rgba(0,0,0,.4)}
 .dbtn{position:relative;display:flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:99px;font-weight:700;font-size:14px;color:#4a3427;transition:background .16s,color .16s,transform .14s var(--ease)}
@@ -231,7 +220,6 @@ button.chip:hover{background:rgba(244,232,215,.07);border-color:rgba(244,232,215
 .dbtn.on svg{color:var(--ember2)}
 .dbtn .live{position:absolute;top:6px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 2px var(--paper);animation:pulse 1.5s infinite}
 
-/* paper side sheets: root request, errors */
 #sheetWrap{position:absolute;inset:0;z-index:30;display:none}
 #sheetWrap.on{display:block}
 .scrim{position:absolute;inset:0;background:rgba(10,6,4,.64);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:fade .2s}
@@ -266,7 +254,6 @@ button.chip:hover{background:rgba(244,232,215,.07);border-color:rgba(244,232,215
 .pb.go:hover{background:#ee6837}
 .pb svg{width:16px;height:16px}
 
-/* toast */
 #toast{position:absolute;left:34px;bottom:30px;z-index:40;max-width:430px;padding:11px 15px;border-radius:12px;background:var(--paper);color:var(--ink);font-weight:700;font-size:13.5px;
   box-shadow:6px 6px 0 rgba(0,0,0,.42),0 16px 34px rgba(0,0,0,.45);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .25s,transform .25s var(--ease)}
 #toast.on{opacity:1;transform:none}

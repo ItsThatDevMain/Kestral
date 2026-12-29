@@ -11,38 +11,17 @@ import java.util.Locale;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 
-/**
- * Offline license key checks. This class has no Android imports, so it can be
- * tested on a PC (see the checks in README.md).
- *
- * A key from the seller is one line of text:
- *   KST1.<payload>.<signature>
- *   payload   = base64url (no padding) of 5 lines:
- *               ks1 / 16-hex key id / issued unix time / hwid or empty / note
- *   signature = base64url of the DER ECDSA P-256 SHA-256 signature of "KST1.<payload>"
- * The seller signs keys with tools/kestrel_key.py. The app holds only the public key.
- *
- * On a headset a key is kept as a bound key file, so it cannot move to another headset:
- *   KESTREL-KEY-1
- *   key=KST1...
- *   hwid=<16-hex device code>
- *   lock=<base64url HMAC-SHA256(LOCK_SECRET, "kestrel-bind-v1|" + key + "|" + hwid)>
- * Changing the key, the device code or the lock makes the file invalid. A key file
- * from another headset is reported as locked. A missing key file means no key.
- */
 final class KeyCheck {
     static final String TAG = "KST1";
     static final String FILE_HEADER = "KESTREL-KEY-1";
     static final String LOCK_TAG = "kestrel-bind-v1";
 
-    // Made by tools/kestrel_key.py init. Change them only with a new key and a new APK build.
     static final String PUBLIC_KEY_B64 = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEhDm8aNxvh5euyFRGPqzZg1KIxFDB9EOEWLyjoxpSELmaTPz2w3ikc1iNWgwoH3H5iA/HmoCMvIC7WV59uB0T4g==";
     static final String LOCK_SECRET_B64 = "gIJk7nGf1QHkNf/7B6GwJl2EcicjStbnHkHurSnitJE=";
 
     private KeyCheck() {
     }
 
-    /** A key that is not valid (KEYBAD) or belongs to another headset (KEYLOCK). */
     static final class Bad extends Exception {
         final String code;
 
@@ -52,11 +31,10 @@ final class KeyCheck {
         }
     }
 
-    /** The data inside a seller-signed key. */
     static final class Info {
         final String id;
         final long issued;
-        final String hwid;   // empty when the key is not pre-bound to a headset
+        final String hwid;
         final String note;
 
         Info(String id, long issued, String hwid, String note) {
@@ -67,11 +45,10 @@ final class KeyCheck {
         }
     }
 
-    /** What a key file check found. state is "ok", "locked" or "bad". */
     static final class Result {
         final String state;
         final Info info;
-        final String hwid;     // device code the file is locked to, when known
+        final String hwid;
         final String detail;
 
         Result(String state, Info info, String hwid, String detail) {
@@ -82,7 +59,6 @@ final class KeyCheck {
         }
     }
 
-    /** Check the seller signature and read the key. Throws Bad(KEYBAD) when it is not a real key. */
     static Info verify(String keyText) throws Bad {
         String key = keyText == null ? "" : keyText.trim();
         String[] p = key.split("\\.", -1);
@@ -115,7 +91,6 @@ final class KeyCheck {
         return new Info(f[1], issued, f[3], f[4]);
     }
 
-    /** True when the text is one bare seller key line (not a bound key file). */
     static boolean looksLikeBareKey(String text) {
         String t = text == null ? "" : text.trim();
         if (t.isEmpty() || t.indexOf('\n') >= 0 || t.indexOf('\r') >= 0) {
@@ -125,7 +100,6 @@ final class KeyCheck {
         return p.length == 3 && TAG.equals(p[0]);
     }
 
-    /** The lock value for a key on a headset. */
     static String lockFor(String keyText, String hwid) {
         try {
             Mac mac = Mac.getInstance("HmacSHA256");
@@ -137,10 +111,6 @@ final class KeyCheck {
         }
     }
 
-    /**
-     * Lock a seller key to a headset and return the text of the bound key file.
-     * Throws Bad(KEYLOCK) when the key was pre-bound to another headset.
-     */
     static String bind(String keyText, String deviceHwid) throws Bad {
         String key = keyText == null ? "" : keyText.trim();
         Info info = verify(key);
@@ -150,7 +120,6 @@ final class KeyCheck {
         return FILE_HEADER + "\nkey=" + key + "\nhwid=" + deviceHwid + "\nlock=" + lockFor(key, deviceHwid) + "\n";
     }
 
-    /** Check the text of a kestrel.key file on this headset. Never throws. */
     static Result checkFile(String fileText, String deviceHwid) {
         String text = fileText == null ? "" : fileText.replace("\r\n", "\n").replace('\r', '\n').trim();
         String[] lines = text.split("\n", -1);
@@ -192,11 +161,6 @@ final class KeyCheck {
         return new Result("ok", info, bound, "");
     }
 
-    /**
-     * Device code: 16 hex characters from the Android ID with the board and model.
-     * The OS build fingerprint is left out on purpose: system updates change it and
-     * would lock a buyer out of their own headset.
-     */
     static String makeHwid(String androidId, String board, String model) {
         String raw = "kestrel-hwid-v2\n" + nz(androidId) + "\n" + nz(board) + "\n" + nz(model);
         try {
@@ -211,7 +175,6 @@ final class KeyCheck {
         }
     }
 
-    /** A1B2-C3D4-E5F6-0718 for a 16-hex code; anything else is returned as it is. */
     static String pretty(String hex) {
         String h = normalizeHwid(hex);
         if (!isHex16(h)) {

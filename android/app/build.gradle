@@ -17,7 +17,7 @@ android {
     buildTypes {
         release {
             minifyEnabled false
-            // Signed with the debug key so the release APK installs without a keystore.
+
             signingConfig signingConfigs.debug
         }
     }
@@ -28,11 +28,6 @@ android {
     }
 }
 
-// The app has no library dependencies: it serves its own assets and talks to
-// the page through the KestrelNative bridge.
-
-// Copy the shared web UI (repo /app) into the APK's assets at build time, so the
-// app and the website always show the same screens.
 tasks.register('copyWeb', Copy) {
     from("$rootDir/../app")
     into(layout.buildDirectory.dir("webAssets/app"))

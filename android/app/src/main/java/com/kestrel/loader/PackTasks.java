@@ -12,36 +12,16 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.security.MessageDigest;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Locale;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import org.json.JSONObject;
 
-/**
- * The mod-pack pipeline. Each step works on one PackJob:
- *   download -> verify (sha256) -> extract (zip) -> run (su -c "sh run.sh") -> wait
- *
- * A pack is a zip with a run.sh start script. It lives in
- * files/packs/<game>/mods-<version>.zip and is unpacked to files/packs/<game>/<version>/.
- * "run" is done when run.sh prints "armed" or "starting" or "injection".
- * "wait" is done when the log then shows "injection ok" or "injected".
- * "restore" is a separate step for packs that put stock files back: it runs
- * "sh run.sh --restore" as root and is done when the script exits 0.
- * "uninstall" removes the pack: it stops the game, runs "--restore" (when the
- * catalog version has "restore": true) and "--clean", removes the staged
- * files and logs Kestrel wrote in /data/local/tmp, and deletes the pack files
- * from the app. It needs root but no license key.
- */
 final class PackTasks {
-    /** Marker file for a fully extracted pack folder. */
+
     static final String READY = ".ks-ready";
 
-    /** The pack's run.sh prints one of these to show that injection started. */
     private static final String[] RUN_MARKERS = {"armed", "starting", "injection"};
-    /** ...and one of these to show that the mods are loaded. */
-    private static final String[] DONE_MARKERS = {"injection ok", "injected"};
 
     private final Context ctx;
     private final RootShell root;
@@ -51,9 +31,10 @@ final class PackTasks {
         this.ctx = ctx;
         this.root = root;
         this.license = license;
+        deleteTree(new File(ctx.getFilesDir(), "packs"));
+        deleteTree(new File(ctx.getFilesDir(), ".stage"));
     }
 
-    /** An error with a code prefix, for example "NOROOT: Root was refused". */
     static Exception err(String code, String message) {
         return new Exception(code + ": " + message);
     }
@@ -64,27 +45,67 @@ final class PackTasks {
         }
     }
 
-    private File packDir(String gid) {
-        File d = new File(ctx.getFilesDir(), "packs/" + safe(gid));
+    private File vaultDir(String gid) {
+        File d = new File(ctx.getFilesDir(), "vault/" + safe(gid));
         d.mkdirs();
         return d;
     }
 
-    /** Download the pack zip to files/packs/<game>/mods-<version>.zip through a .part file. */
+    private File blobFile(String gid, String ver) {
+        return new File(vaultDir(gid), "mods-" + safe(ver) + ".kpack");
+    }
+
+    private File wrapFile(String gid, String ver) {
+        return new File(vaultDir(gid), "mods-" + safe(ver) + ".wrap");
+    }
+
+    private File stageBase(String gid) {
+        return new File(ctx.getFilesDir(), ".stage/" + safe(gid));
+    }
+
+    private File stageDir(String gid, String ver) {
+        return new File(stageBase(gid), safe(ver));
+    }
+
     void download(PackJob j, String gid, JSONObject v) throws Exception {
+        license.ensure();
+        String key = license.rawKey();
+        if (key.isEmpty()) {
+            throw err("KEYBAD", "No key on this headset. Paste your key in System > License.");
+        }
         String url = v.getString("zip");
-        File zip = new File(packDir(gid), "mods-" + safe(v.getString("version")) + ".zip");
-        File part = new File(packDir(gid), zip.getName() + "." + System.nanoTime() + ".part");
+        String ver = v.getString("version");
+        File blob = blobFile(gid, ver);
+        File wrap = wrapFile(gid, ver);
+        File part = new File(blob.getParentFile(), blob.getName() + "." + System.nanoTime() + ".part");
+        File wpart = new File(wrap.getParentFile(), wrap.getName() + "." + System.nanoTime() + ".wpart");
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setInstanceFollowRedirects(true);
         c.setConnectTimeout(20000);
-        c.setReadTimeout(60000);
+        c.setReadTimeout(120000);
+        c.setRequestProperty("X-Kestrel-Key", key);
+        c.setRequestProperty("X-Kestrel-Device", license.hwid());
+        c.setRequestProperty("Accept", "application/octet-stream");
         c.connect();
         try {
-            if (c.getResponseCode() / 100 != 2) {
-                throw new Exception("Download failed (HTTP " + c.getResponseCode() + ")");
+            int code = c.getResponseCode();
+            if (code / 100 != 2) {
+                throw httpFailure(code, readError(c));
             }
-            try (InputStream in = c.getInputStream(); OutputStream out = new FileOutputStream(part)) {
+            String wrapped = c.getHeaderField("X-Kestrel-Wrap");
+            if (wrapped == null || wrapped.trim().isEmpty()) {
+                throw err("FAILED", "The server did not send a pack key");
+            }
+            byte[] wrapBytes;
+            try {
+                wrapBytes = VaultCrypto.b64(wrapped);
+            } catch (Exception e) {
+                throw err("FAILED", "The server sent a bad pack key");
+            }
+            if (wrapBytes.length < 28 || wrapBytes.length > 4096) {
+                throw err("FAILED", "The server sent a bad pack key");
+            }
+            try (InputStream in = c.getInputStream(); FileOutputStream out = new FileOutputStream(part)) {
                 byte[] buf = new byte[65536];
                 int r;
                 while ((r = in.read(buf)) > 0) {
@@ -92,59 +113,152 @@ final class PackTasks {
                     out.write(buf, 0, r);
                 }
                 out.flush();
+                out.getFD().sync();
+            }
+            try (FileOutputStream out = new FileOutputStream(wpart)) {
+                out.write(wrapBytes);
+                out.flush();
+                out.getFD().sync();
             }
             check(j);
-            zip.delete();
-            if (!part.renameTo(zip)) {
+            blob.delete();
+            wrap.delete();
+            if (!part.renameTo(blob) || !wpart.renameTo(wrap)) {
+                blob.delete();
+                wrap.delete();
                 throw new Exception("Could not save the download");
             }
-            j.zip = zip;
+            j.blob = blob;
+            j.wrap = wrap;
         } finally {
             part.delete();
+            wpart.delete();
             c.disconnect();
         }
     }
 
-    /** Compare the sha256 of the downloaded zip with the catalog value, when there is one. */
-    void verify(PackJob j, JSONObject v) throws Exception {
-        String want = v != null ? v.optString("sha256", "") : "";
-        if (want.isEmpty()) {
-            return;
+    private static String readError(HttpURLConnection c) {
+        try (InputStream in = c.getErrorStream()) {
+            if (in == null) {
+                return "";
+            }
+            byte[] buf = new byte[4096];
+            int n = 0;
+            int r;
+            while (n < buf.length && (r = in.read(buf, n, buf.length - n)) > 0) {
+                n += r;
+            }
+            return new String(buf, 0, n, "UTF-8");
+        } catch (Exception e) {
+            return "";
         }
-        if (j.zip == null || !j.zip.exists()) {
+    }
+
+    private static Exception httpFailure(int code, String body) {
+        String error = "", detail = "";
+        try {
+            JSONObject o = new JSONObject(body);
+            error = o.optString("error", "");
+            detail = o.optString("detail", "");
+        } catch (Exception e) {
+            detail = body == null ? "" : body.trim();
+        }
+        if (detail.length() > 260) {
+            detail = detail.substring(0, 260);
+        }
+        if ("locked".equals(error)) {
+            return err("KEYLOCK", detail.isEmpty() ? "This key is locked to another headset." : detail);
+        }
+        if ("bad_key".equals(error) || "key_disabled".equals(error) || "expired".equals(error)
+                || "no_license".equals(error) || "unauthorized".equals(error)) {
+            return err("KEYBAD", detail.isEmpty() ? "This key cannot be used." : detail);
+        }
+        if ("no_pack".equals(error) || code == 404) {
+            return err("FAILED", detail.isEmpty() ? "This pack is not in your plan." : detail);
+        }
+        return err("FAILED", "Download failed (HTTP " + code + ")" + (detail.isEmpty() ? "" : ": " + detail));
+    }
+
+    private byte[] contentKey(File wrap) throws Exception {
+        String key = license.rawKey();
+        if (key.isEmpty()) {
+            throw err("KEYBAD", "No key on this headset. Paste your key in System > License.");
+        }
+        byte[] wrapped = readSmall(wrap);
+        try {
+            return VaultCrypto.cipherKey(wrapped, key, license.hwid());
+        } catch (Exception e) {
+            throw err("KEYBAD", "This pack is locked to another key or headset. Press Try again.");
+        }
+    }
+
+    private static byte[] readSmall(File f) throws IOException {
+        long len = f.length();
+        if (len <= 0 || len > 4096) {
+            throw new IOException("The pack key file is not valid");
+        }
+        byte[] out = new byte[(int) len];
+        try (InputStream in = new FileInputStream(f)) {
+            int got = 0;
+            while (got < out.length) {
+                int r = in.read(out, got, out.length - got);
+                if (r < 0) {
+                    break;
+                }
+                got += r;
+            }
+            if (got != out.length) {
+                throw new IOException("The pack key file is not valid");
+            }
+        }
+        return out;
+    }
+
+    void verify(PackJob j, JSONObject v) throws Exception {
+        if (j.blob == null || !j.blob.isFile() || j.wrap == null || !j.wrap.isFile()) {
             throw new Exception("Nothing downloaded to verify");
         }
+        String want = v != null ? v.optString("sha256", "") : "";
+        byte[] ck = contentKey(j.wrap);
         MessageDigest md = MessageDigest.getInstance("SHA-256");
-        try (InputStream in = new FileInputStream(j.zip)) {
+        long total = 0;
+        try (InputStream in = VaultCrypto.decrypt(j.blob, ck)) {
             byte[] buf = new byte[65536];
             for (int r; (r = in.read(buf)) > 0; ) {
                 md.update(buf, 0, r);
+                total += r;
             }
+        } catch (IOException e) {
+            throw new Exception("The pack file is damaged; download may be corrupt");
         }
-        StringBuilder sb = new StringBuilder();
-        for (byte b : md.digest()) {
-            sb.append(String.format(Locale.US, "%02x", b));
+        if (total == 0) {
+            throw err("BADPACK", "The pack is empty");
         }
-        if (!sb.toString().equalsIgnoreCase(want)) {
+        if (!want.isEmpty() && !VaultCrypto.hex(md.digest()).equalsIgnoreCase(want)) {
             throw new Exception("Checksum does not match; download may be corrupt");
         }
     }
 
-    /** Unzip the pack into files/packs/<game>/<version>/ and find its run.sh. */
     void extract(PackJob j, String gid, JSONObject v) throws Exception {
-        if (j.zip == null || !j.zip.exists()) {
-            throw new Exception("Nothing downloaded to extract");
+        if (j.blob == null || !j.blob.isFile() || j.wrap == null || !j.wrap.isFile()) {
+            throw err("MISSING", "The pack is not on this device");
         }
-        j.dir = new File(packDir(gid), safe(v.getString("version")));
-        deleteTree(j.dir);
-        j.dir.mkdirs();
-        String rootPath = j.dir.getCanonicalPath() + File.separator;
-        try (ZipInputStream zin = new ZipInputStream(new FileInputStream(j.zip))) {
+        String ver = v.getString("version");
+        File dir = stageDir(gid, ver);
+        deleteTree(dir);
+        if (!dir.mkdirs()) {
+            throw new Exception("Could not make room for the pack");
+        }
+        lockDown(dir);
+        String rootPath = dir.getCanonicalPath() + File.separator;
+        byte[] ck = contentKey(j.wrap);
+        try (ZipInputStream zin = new ZipInputStream(VaultCrypto.decrypt(j.blob, ck))) {
             ZipEntry e;
             while ((e = zin.getNextEntry()) != null) {
                 check(j);
-                File out = new File(j.dir, e.getName());
+                File out = new File(dir, e.getName());
                 if (!out.getCanonicalPath().startsWith(rootPath)) {
+                    deleteTree(dir);
                     throw err("BADPACK", "Unsafe path in zip: " + e.getName());
                 }
                 if (e.isDirectory()) {
@@ -160,54 +274,78 @@ final class PackTasks {
                 }
                 zin.closeEntry();
             }
+        } catch (IOException e) {
+            deleteTree(dir);
+            throw err("BADPACK", "The pack file is damaged or was changed");
         }
         j.entry = v.optString("entry", "");
         if (j.entry.isEmpty()) {
-            j.entry = findRunSh(j.dir, j.dir.getPath().length() + 1);
+            j.entry = findRunSh(dir, dir.getPath().length() + 1);
         }
         if (j.entry == null || j.entry.isEmpty()) {
+            deleteTree(dir);
             throw err("BADPACK", "This pack has no run.sh");
         }
-        new File(j.dir, READY).createNewFile();
+        new File(dir, READY).createNewFile();
+        j.dir = dir;
+        j.stageRoot = stageBase(gid);
     }
 
-    /** Find the unpacked pack folder and its run.sh, unless this job already has them. */
+    private static void lockDown(File d) {
+        try {
+            d.setReadable(false, false);
+            d.setWritable(false, false);
+            d.setExecutable(false, false);
+            d.setReadable(true, true);
+            d.setWritable(true, true);
+            d.setExecutable(true, true);
+        } catch (Exception e) {
+
+        }
+    }
+
     private File resolvePack(PackJob j, String gid, JSONObject v) throws Exception {
-        if (j.dir == null || j.entry == null) {
-            File dir = new File(packDir(gid), safe(v.getString("version")));
-            if (!new File(dir, READY).exists()) {
+        String ver = v.getString("version");
+        File dir = stageDir(gid, ver);
+        j.stageRoot = stageBase(gid);
+        if (!new File(dir, READY).exists()) {
+            File blob = blobFile(gid, ver);
+            File wrap = wrapFile(gid, ver);
+            if (!blob.isFile() || !wrap.isFile()) {
                 throw err("MISSING", "The pack is not on this device");
             }
-            String entry = v.optString("entry", "");
-            if (entry.isEmpty()) {
-                entry = findRunSh(dir, dir.getPath().length() + 1);
-            }
-            if (entry == null || entry.isEmpty()) {
-                throw err("BADPACK", "This pack has no run.sh");
-            }
-            j.dir = dir;
-            j.entry = entry;
+            j.blob = blob;
+            j.wrap = wrap;
+            extract(j, gid, v);
+            dir = j.dir;
         }
-        File script = new File(j.dir, j.entry);
+        String entry = v.optString("entry", "");
+        if (entry.isEmpty()) {
+            entry = findRunSh(dir, dir.getPath().length() + 1);
+        }
+        if (entry == null || entry.isEmpty()) {
+            throw err("BADPACK", "This pack has no run.sh");
+        }
+        File script = new File(dir, entry);
         if (!script.exists()) {
             throw err("MISSING", "run.sh is missing from the pack");
         }
+        j.dir = dir;
+        j.entry = entry;
         return script;
     }
 
-    /**
-     * Start "su -c 'sh run.sh'" and wait up to 12 s for the first marker in its log.
-     * The license key is checked first: with no key, a key locked to another headset
-     * or a damaged key file, the mods do not start (NOKEY, KEYLOCK, KEYBAD).
-     */
     void run(PackJob j, String gid, JSONObject v) throws Exception {
         license.ensure();
-        File script = resolvePack(j, gid, v);
         if (!root.hasRoot()) {
             throw err("NOROOT", "Root was refused");
         }
         check(j);
-        kill(j);
+        if (j.proc != null && j.proc.isAlive()) {
+            kill(j);
+        }
+        File script = resolvePack(j, gid, v);
+        check(j);
         final StringBuilder log = j.log;
         synchronized (log) {
             log.setLength(0);
@@ -224,8 +362,26 @@ final class PackTasks {
             check(j);
         }
         final Process p = j.proc;
+        final File stageRoot = stageBase(gid);
         Thread reader = logThread(j, p);
         reader.start();
+        Thread cleaner = new Thread(() -> {
+            try {
+                p.waitFor();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            synchronized (PackTasks.this) {
+                if (j.proc == p) {
+                    deleteTree(stageRoot);
+                    j.dir = null;
+                    j.entry = null;
+                    j.stageRoot = null;
+                }
+            }
+        });
+        cleaner.setDaemon(true);
+        cleaner.start();
         long deadline = System.currentTimeMillis() + 12000;
         while (System.currentTimeMillis() < deadline) {
             check(j);
@@ -243,23 +399,17 @@ final class PackTasks {
         }
     }
 
-    /**
-     * Put the stock game files back: run "sh run.sh --restore" as root and wait
-     * for it to finish. Only catalog versions with "restore": true show this
-     * in the app. No license check: restoring must always work.
-     * Done when the script exits 0; gives up with STUCK after 60 s without
-     * output or 120 s in total, and with NOROOT when root is gone.
-     */
     void restore(PackJob j, String gid, JSONObject v) throws Exception {
         if (v == null || !v.optBoolean("restore", false)) {
             throw err("BADPACK", "This pack cannot restore stock files");
         }
-        File script = resolvePack(j, gid, v);
         if (!root.hasRoot()) {
             throw err("NOROOT", "Root was refused");
         }
         check(j);
         kill(j);
+        File script = resolvePack(j, gid, v);
+        check(j);
         final StringBuilder log = j.log;
         synchronized (log) {
             log.setLength(0);
@@ -305,27 +455,39 @@ final class PackTasks {
         if (p.exitValue() != 0) {
             throw scriptFailure(j);
         }
+        synchronized (this) {
+            deleteTree(j.stageRoot);
+            j.dir = null;
+            j.entry = null;
+            j.stageRoot = null;
+            if (j.proc == p) {
+                j.proc = null;
+            }
+        }
     }
 
-    /**
-     * Remove the mod pack from the headset and from the app: stop the game,
-     * put stock files back when the catalog version says "restore": true
-     * (run.sh --restore, must pass), run the pack's own cleanup (run.sh --clean,
-     * best effort), remove Kestrel's staged files and logs in /data/local/tmp,
-     * then delete files/packs/<game>. No license check: uninstalling must always
-     * work. Fails with NOROOT when root is gone, FAILED/STUCK when --restore
-     * fails (the pack files stay so the user can try again).
-     */
     void uninstall(PackJob j, String gid, JSONObject v, String pkg) throws Exception {
         if (!root.hasRoot()) {
             throw err("NOROOT", "Root was refused");
         }
         check(j);
         kill(j);
-        File script = findPackScript(j, gid, v);
+        String ver = v != null ? v.optString("version", "") : "";
+        File script = null;
+        if (!ver.isEmpty()) {
+            try {
+                j.blob = blobFile(gid, ver);
+                j.wrap = wrapFile(gid, ver);
+                if (j.blob.isFile() && j.wrap.isFile()) {
+                    extract(j, gid, v);
+                    script = new File(j.dir, j.entry);
+                }
+            } catch (Exception e) {
+                script = null;
+            }
+        }
         boolean restore = v != null && v.optBoolean("restore", false);
         if (pkg != null && pkg.matches("[A-Za-z0-9_.]+")) {
-            // Stop the game and any injector started for it ([i]njector cannot match this shell).
             runRoot("am force-stop " + pkg + "; pkill -f '[i]njector.*" + pkg + "' 2>/dev/null; true", 15000L);
             check(j);
         }
@@ -339,46 +501,16 @@ final class PackTasks {
         check(j);
         runRoot(cleanupCommand(), 30000L);
         check(j);
+        deleteTree(stageBase(gid));
+        deleteTree(vaultDir(gid));
         deleteTree(new File(ctx.getFilesDir(), "packs/" + safe(gid)));
+        j.dir = null;
+        j.entry = null;
+        j.stageRoot = null;
+        j.blob = null;
+        j.wrap = null;
     }
 
-    /** The unpacked pack's run.sh on this device, or null when the pack files are gone. */
-    private File findPackScript(PackJob j, String gid, JSONObject v) {
-        File base = new File(ctx.getFilesDir(), "packs/" + safe(gid));
-        List<File> dirs = new ArrayList<>();
-        if (v != null) {
-            dirs.add(new File(base, safe(v.optString("version", ""))));
-        }
-        File[] kids = base.listFiles();
-        if (kids != null) {
-            for (File k : kids) {
-                if (k.isDirectory()) {
-                    dirs.add(k);
-                }
-            }
-        }
-        for (File d : dirs) {
-            if (!new File(d, READY).exists()) {
-                continue;
-            }
-            String entry = v != null ? v.optString("entry", "") : "";
-            if (entry.isEmpty()) {
-                entry = findRunSh(d, d.getPath().length() + 1);
-            }
-            if (entry == null || entry.isEmpty()) {
-                continue;
-            }
-            File s = new File(d, entry);
-            if (s.exists()) {
-                j.dir = d;
-                j.entry = entry;
-                return s;
-            }
-        }
-        return null;
-    }
-
-    /** Run one root shell command and wait for it; the output is not kept. */
     private void runRoot(String cmd, long waitMs) throws Exception {
         Process p;
         try {
@@ -396,12 +528,6 @@ final class PackTasks {
         }
     }
 
-    /**
-     * Run "sh run.sh <arg>" as root and wait for it to exit. With mustPass a
-     * non-zero exit throws FAILED; otherwise the exit code is ignored (the
-     * --clean step is best effort: not every pack version knows the option and
-     * the game lib folder may already be clean).
-     */
     private void runScript(PackJob j, File script, String arg, boolean mustPass) throws Exception {
         final StringBuilder log = j.log;
         synchronized (log) {
@@ -450,7 +576,6 @@ final class PackTasks {
         }
     }
 
-    /** Shell command (as root) that removes Kestrel's staged files and logs in /data/local/tmp. */
     private static String cleanupCommand() {
         String t = "/data/local/tmp";
         return "rm -rf " + t + "/kestrel_rootbypass " + t + "/orion_paks_stage; "
@@ -465,7 +590,6 @@ final class PackTasks {
                 + "rm -f " + t + "/*.run.log " + t + "/.*.inj " + t + "/.kestrel_diag.* " + t + "/.kestrel_menu.*; true";
     }
 
-    /** Copy stdout+stderr of p into j.log until the stream closes. */
     private Thread logThread(final PackJob j, final Process p) {
         Thread t = new Thread(() -> {
             try (BufferedReader br = new BufferedReader(new InputStreamReader(p.getInputStream()))) {
@@ -477,62 +601,24 @@ final class PackTasks {
                     j.lastOutput = System.currentTimeMillis();
                 }
             } catch (Exception e) {
-                // the script closed its output
+
             }
         });
         t.setDaemon(true);
         return t;
     }
 
-    /**
-     * Wait until the log shows "injection ok" or "injected".
-     * Gives up with STUCK after 60 s without output or 180 s in total,
-     * and with NOROOT when root is gone.
-     */
-    void awaitReady(PackJob j) throws Exception {
-        Process p = j.proc;
-        if (p == null) {
-            return;
-        }
-        long start = System.currentTimeMillis();
-        long rootCheck = start;
-        while (true) {
-            check(j);
-            if (marked(j.log, DONE_MARKERS)) {
-                return;
-            }
-            if (!p.isAlive()) {
-                Thread.sleep(300L);
-                if (marked(j.log, DONE_MARKERS)) {
-                    return;
-                }
-                if (p.exitValue() == 0) {
-                    return;
-                }
-                throw scriptFailure(j);
-            }
-            long now = System.currentTimeMillis();
-            if (now - rootCheck > 20000L) {
-                rootCheck = now;
-                if (!root.hasRoot()) {
-                    throw err("NOROOT", "Root went away while run.sh was running");
-                }
-            }
-            long idle = now - Math.max(j.lastOutput, start);
-            if (idle > 60000L || now - start > 180000L) {
-                boolean quiet;
-                synchronized (j.log) {
-                    quiet = j.log.toString().trim().isEmpty();
-                }
-                throw err("STUCK", quiet ? "No output from run.sh" : tail(j.log));
-            }
-            Thread.sleep(300L);
-        }
-    }
-
-    /** Stop the script of this job, if it is still running. */
     void kill(PackJob j) {
         root.killTree(j.proc, j.dir, j.entry);
+        j.proc = null;
+        synchronized (this) {
+            if (j.stageRoot != null) {
+                deleteTree(j.stageRoot);
+            }
+            j.dir = null;
+            j.entry = null;
+            j.stageRoot = null;
+        }
     }
 
     private Exception scriptFailure(PackJob j) {
@@ -540,8 +626,6 @@ final class PackTasks {
                 ? err("FAILED", tail(j.log))
                 : err("NOROOT", "Root went away while run.sh was running");
     }
-
-    // ---- small helpers ------------------------------------------------------
 
     private static boolean marked(StringBuilder log, String[] needles) {
         synchronized (log) {
@@ -555,7 +639,6 @@ final class PackTasks {
         }
     }
 
-    /** Last 3 log lines joined with " / ", at most 300 characters. */
     private static String tail(StringBuilder log) {
         String s;
         synchronized (log) {
@@ -576,7 +659,6 @@ final class PackTasks {
         return t.length() > 300 ? t.substring(t.length() - 300) : t;
     }
 
-    /** Find run.sh in the pack folder (top level or any sub folder). */
     private static String findRunSh(File dir, int cut) {
         File[] kids = dir.listFiles();
         if (kids == null) {
