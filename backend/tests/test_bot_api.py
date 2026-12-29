@@ -6,7 +6,7 @@ from werkzeug.serving import make_server
 
 from conftest import BACKEND
 
-BOT_DIR = BACKEND.parent / "bot"
+BOT_DIR = BACKEND.parent.parent / "kestrel-bot"
 if str(BOT_DIR) not in sys.path:
     sys.path.insert(0, str(BOT_DIR))
 

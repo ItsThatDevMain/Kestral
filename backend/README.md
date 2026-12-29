@@ -163,8 +163,8 @@ Errors on these endpoints look like `{"ok": false, "error": "payment_used", "det
 
 ```
 cd kestrel/backend
-python -m pytest tests -q          # 17 tests: tiers, catalog, vault, webhooks, bot API, Java crypto cross-check
-cd ../bot
+python -m pytest tests -q          # 23 tests: tiers, catalog, vault, webhooks, bot API, Java crypto cross-check
+cd ../../kestrel-bot             # the bot lives in its own folder, outside the kestrel repo
 python -m pytest tests -q          # 12 tests: claim channel flow, delete timing, admin checks, plans, notifications
 ```
 

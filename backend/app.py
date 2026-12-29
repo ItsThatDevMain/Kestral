@@ -44,7 +44,7 @@ PUBLIC_KEY_B64 = (
 
 TAG = "KST1"
 SERVICE = "kestrel-license"
-VERSION = "1.0"
+VERSION = "2.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_DB = os.path.join(HERE, "kestrel_license.sqlite3")
 MAX_BODY = 16 * 1024
